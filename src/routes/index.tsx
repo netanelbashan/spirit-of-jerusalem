@@ -1,7 +1,6 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import bouquet from "@/assets/bridal-bouquet.jpg.asset.json";
 import hero from "@/assets/hero-botanical-resin.jpg.asset.json";
 import collection from "@/assets/jewelry-collection.jpg.asset.json";
 import moulds from "@/assets/studio-moulds.jpg.asset.json";
@@ -140,11 +139,7 @@ function Index() {
         </Reveal>
         <div className="mt-12 grid gap-20 md:grid-cols-2 md:gap-12">
           <div>
-            <Reveal variant="img" className="aspect-[4/5]">
-              <img src={bouquet.url} alt="" loading="lazy" width={1152} height={1440} className="size-full object-cover" />
-            </Reveal>
-            <p className="mt-3 text-[0.65rem] tracking-[0.18em] text-muted-foreground uppercase">{t.common.illustrative}</p>
-            <Reveal className="mt-6">
+            <Reveal>
               <h2 className="text-4xl md:text-5xl">{t.home.pathCustomTitle}</h2>
               <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{t.home.pathCustomBody}</p>
               <Link to="/custom-preservation" className="btn btn-line mt-8">
