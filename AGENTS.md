@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Shop runs on Lovable Cloud tables (`products`, `orders`, `order_items`), not Shopify: the owner chose a built-in shop.
+- Orders are created only through the `place_order` database function called from `placeOrder` (server): it re-reads prices and locks stock, so the browser never sets totals.
+- Prices are stored in ILS integers; other currencies are display-only via `formatPrice` in `src/lib/site.ts`.
+- All public copy lives in `src/i18n/en.ts` and `src/i18n/he.ts` (same shape); layout uses logical classes (`ms-`, `ps-`, `start-`) so Hebrew RTL works. The saved language is applied after hydration; the server renders English.
+- Forms store submissions from server functions with the admin client; tables have no anonymous policies.
+- Product photos uploaded in the admin go to the private `product-images` bucket and are served by `/api/media/$`: the workspace blocks public buckets.
+- Admin access is the `admin` row in `user_roles` (first account created gets it); UI checks are cosmetic, RLS enforces.
+- App images are Lovable asset pointers in `src/assets/*.asset.json`; seeded product rows store those asset URLs.

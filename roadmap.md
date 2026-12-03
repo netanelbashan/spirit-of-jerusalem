@@ -1,0 +1,8 @@
+# Roadmap
+
+- [x] Design system, header, footer, WhatsApp button (0506782192), EN/HE + ILS/USD switch
+- [x] Logo in header/footer and browser-tab icon
+- [x] Home, Custom Preservation (inquiry form), About, FAQ & Care, Contact, Shipping & Returns
+- [x] Use the uploaded product/studio photos across the site
+- [x] Built-in boutique: products, filtering, search, product pages, bag, checkout (orders stored; card payments later)
+- [x] Admin area: products, stock, orders, inquiries (sign-in + admin role)

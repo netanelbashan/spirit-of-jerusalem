@@ -1,0 +1,141 @@
+import { Link } from "@tanstack/react-router";
+import { Menu, ShoppingBag } from "lucide-react";
+import { useEffect, useState } from "react";
+import logo from "@/assets/logo-round.jpg.asset.json";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { useI18n } from "@/i18n";
+import { useCart } from "@/lib/cart";
+import { cn } from "@/lib/utils";
+
+export function SiteHeader() {
+  const { t, locale, setLocale, currency, setCurrency } = useI18n();
+  const { count } = useCart();
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const links = [
+    { to: "/custom-preservation", label: t.nav.custom },
+    { to: "/shop", label: t.nav.shop },
+    { to: "/about", label: t.nav.about },
+    { to: "/faq", label: t.nav.faq },
+    { to: "/contact", label: t.nav.contact },
+  ] as const;
+
+  const toggles = (
+    <div className="flex items-center gap-4 text-xs tracking-[0.14em]">
+      <button
+        type="button"
+        onClick={() => setCurrency(currency === "ILS" ? "USD" : "ILS")}
+        aria-label={`${t.nav.currency}: ${currency}`}
+        className="link-line cursor-pointer py-1"
+      >
+        {currency === "ILS" ? "₪ ILS" : "$ USD"}
+      </button>
+      <button
+        type="button"
+        onClick={() => setLocale(locale === "en" ? "he" : "en")}
+        lang={locale === "en" ? "he" : "en"}
+        className="link-line cursor-pointer py-1"
+      >
+        {t.nav.language}
+      </button>
+    </div>
+  );
+
+  return (
+    <header
+      className={cn(
+        "sticky top-0 z-30 border-b transition-all duration-700",
+        scrolled ? "border-border bg-background/92 backdrop-blur-md" : "border-transparent bg-background",
+      )}
+    >
+      <div
+        className={cn(
+          "mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-all duration-700 md:px-10",
+          scrolled ? "py-2.5" : "py-4",
+        )}
+      >
+        <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Spirit of Jerusalem">
+          <img
+            src={logo.url}
+            alt=""
+            width={96}
+            height={96}
+            className={cn("shrink-0 rounded-full transition-all duration-700", scrolled ? "size-11" : "size-14")}
+          />
+          <span className="min-w-0 leading-tight">
+            <span className="block truncate font-serif text-xl tracking-wide">Spirit of Jerusalem</span>
+            <span className="eyebrow block truncate text-[0.6rem]">{t.common.tagline}</span>
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          {links.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              className="link-line py-1 text-[0.8rem] tracking-[0.08em] text-foreground/80"
+              activeProps={{ className: "text-gold-deep" }}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex shrink-0 items-center gap-4">
+          <div className="hidden md:block">{toggles}</div>
+          <Link
+            to="/cart"
+            aria-label={`${t.nav.bag} (${count})`}
+            className="relative flex size-10 items-center justify-center rounded-full transition-colors duration-500 hover:bg-secondary"
+          >
+            <ShoppingBag className="size-5" strokeWidth={1.4} />
+            {count > 0 && (
+              <span className="absolute -end-0.5 -top-0.5 flex size-4.5 items-center justify-center rounded-full bg-gold-deep text-[0.62rem] font-medium text-background">
+                {count}
+              </span>
+            )}
+          </Link>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                aria-label={t.nav.menu}
+                className="flex size-10 cursor-pointer items-center justify-center rounded-full hover:bg-secondary lg:hidden"
+              >
+                <Menu className="size-5" strokeWidth={1.4} />
+              </button>
+            </SheetTrigger>
+            <SheetContent side={locale === "he" ? "left" : "right"} className="bg-background px-8 pt-16">
+              <SheetTitle className="sr-only">{t.nav.menu}</SheetTitle>
+              <nav className="flex flex-col gap-5" aria-label="Mobile">
+                {[{ to: "/", label: t.nav.home } as const, ...links, { to: "/shipping-returns", label: t.nav.shipping } as const].map(
+                  (link) => (
+                    <Link
+                      key={link.to}
+                      to={link.to}
+                      onClick={() => setOpen(false)}
+                      className="font-serif text-2xl"
+                      activeOptions={{ exact: true }}
+                      activeProps={{ className: "text-gold-deep" }}
+                    >
+                      {link.label}
+                    </Link>
+                  ),
+                )}
+              </nav>
+              <div className="mt-10 border-t border-border pt-6">{toggles}</div>
+            </SheetContent>
+          </Sheet>
+        </div>
+      </div>
+    </header>
+  );
+}
