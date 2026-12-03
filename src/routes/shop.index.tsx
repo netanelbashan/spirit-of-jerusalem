@@ -32,7 +32,7 @@ export const Route = createFileRoute("/shop/")({
   }),
   component: Shop,
   errorComponent: ({ error }: ErrorComponentProps) => (
-    <p className="px-5 py-32 text-center text-muted-foreground">{error.message}</p>
+    <p className="px-5 py-32 text-center text-muted-foreground">{error instanceof Error ? error.message : "Something went wrong."}</p>
   ),
   notFoundComponent: () => <p className="px-5 py-32 text-center">Not found</p>,
 });
