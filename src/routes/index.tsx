@@ -1,8 +1,8 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+import { ArrowRight } from "lucide-react";
 import hero from "@/assets/hero-botanical-resin.jpg.asset.json";
-import collection from "@/assets/jewelry-collection.jpg.asset.json";
 import moulds from "@/assets/studio-moulds.jpg.asset.json";
 import shells from "@/assets/studio-shells.jpg.asset.json";
 import { Sprig } from "@/components/site/Botanical";
@@ -137,35 +137,45 @@ function Index() {
         <Reveal>
           <p className="eyebrow">{t.home.pathsEyebrow}</p>
         </Reveal>
-        <div className="mt-12 grid gap-20 md:grid-cols-2 md:gap-12">
-          <div>
-            <Reveal>
-              <h2 className="text-4xl md:text-5xl">{t.home.pathCustomTitle}</h2>
-              <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{t.home.pathCustomBody}</p>
-              <Link to="/custom-preservation" className="btn btn-line mt-8">
-                {t.home.pathCustomCta}
-              </Link>
-            </Reveal>
-          </div>
-          <div className="md:mt-28">
-            <Reveal variant="img" className="aspect-[4/5]">
-              <img
-                src={collection.url}
-                alt={t.categories.jewelry.name}
-                loading="lazy"
-                width={1599}
-                height={1600}
-                className="size-full object-cover"
-              />
-            </Reveal>
-            <Reveal className="mt-9">
-              <h2 className="text-4xl md:text-5xl">{t.home.pathShopTitle}</h2>
-              <p className="mt-4 max-w-md leading-relaxed text-muted-foreground">{t.home.pathShopBody}</p>
-              <Link to="/shop" className="btn btn-line mt-8">
-                {t.home.pathShopCta}
-              </Link>
-            </Reveal>
-          </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2">
+          <Reveal>
+            <Link
+              to="/custom-preservation"
+              className="group flex min-h-[23rem] flex-col border border-border bg-card p-8 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-[0_1.25rem_3rem_-1.5rem_oklch(0.292_0.045_251/0.35)] md:p-10"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-sm text-gold-deep">01</span>
+                <span className="text-[0.68rem] tracking-[0.18em] text-muted-foreground uppercase">{t.home.pathCustomLabel}</span>
+              </div>
+              <div className="mt-auto pt-16">
+                <h2 className="text-4xl md:text-5xl">{t.home.pathCustomTitle}</h2>
+                <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathCustomBody}</p>
+                <span className="mt-8 flex items-center gap-3 text-sm font-medium tracking-[0.12em] uppercase">
+                  {t.home.pathCustomCta}
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
+          <Reveal delay={120}>
+            <Link
+              to="/shop"
+              className="group flex min-h-[23rem] flex-col border border-border bg-card p-8 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-[0_1.25rem_3rem_-1.5rem_oklch(0.292_0.045_251/0.35)] md:p-10"
+            >
+              <div className="flex items-center justify-between">
+                <span className="font-serif text-sm text-gold-deep">02</span>
+                <span className="text-[0.68rem] tracking-[0.18em] text-muted-foreground uppercase">{t.home.pathShopLabel}</span>
+              </div>
+              <div className="mt-auto pt-16">
+                <h2 className="text-4xl md:text-5xl">{t.home.pathShopTitle}</h2>
+                <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathShopBody}</p>
+                <span className="mt-8 flex items-center gap-3 text-sm font-medium tracking-[0.12em] uppercase">
+                  {t.home.pathShopCta}
+                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          </Reveal>
         </div>
       </section>
 

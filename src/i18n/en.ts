@@ -56,10 +56,12 @@ export const en = {
       },
     ],
     pathsEyebrow: "Two ways to begin",
+    pathCustomLabel: "Custom",
     pathCustomTitle: "Custom Memory Preservation",
     pathCustomBody:
       "Send us what you cannot bear to lose — your bouquet, the broken glass, an invitation, a photograph — and we will shape it into a piece made only for you.",
     pathCustomCta: "Start a custom piece",
+    pathShopLabel: "Ready to ship",
     pathShopTitle: "The Ready-to-Ship Boutique",
     pathShopBody:
       "Jewelry, bookmarks, coasters and Judaica made in the studio from the flowers, sand and shells of Israel. Ready to wear, give and keep.",
