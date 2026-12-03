@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/logo-round.jpg.asset.json";
+import { logo } from "@/lib/images";
 import { useI18n } from "@/i18n";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 

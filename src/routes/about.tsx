@@ -1,7 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import collection from "@/assets/jewelry-collection.jpg.asset.json";
-import moulds from "@/assets/studio-moulds.jpg.asset.json";
-import shells from "@/assets/studio-shells.jpg.asset.json";
+import { collection, moulds, shells } from "@/lib/images";
 import { PageHero, PlaceholderTag } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { useI18n } from "@/i18n";

@@ -6,6 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { CATEGORIES } from "@/lib/catalog";
 import { en } from "@/i18n/en";
+import { resolveSiteImage } from "@/lib/images";
 
 type ProductRow = Database["public"]["Tables"]["products"]["Row"];
 type ProductInsert = Database["public"]["Tables"]["products"]["Insert"];
@@ -31,7 +32,7 @@ export function ProductsPanel() {
     queryFn: async () => {
       const { data, error } = await supabase.from("products").select("*").order("created_at", { ascending: true });
       if (error) throw new Error(error.message);
-      return data;
+      return data.map((product) => ({ ...product, images: product.images.map(resolveSiteImage) }));
     },
   });
 

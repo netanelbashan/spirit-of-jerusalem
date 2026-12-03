@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { PRODUCT_COLUMNS, type Product } from "./catalog";
 import { createPublicClient } from "./public-db.server";
 import { orderSchema } from "./shop.schemas";
+import { resolveSiteImage } from "./images";
 
 export const listProducts = createServerFn({ method: "GET" }).handler(async (): Promise<Product[]> => {
   const { data, error } = await createPublicClient()
@@ -14,7 +15,7 @@ export const listProducts = createServerFn({ method: "GET" }).handler(async (): 
     console.error("listProducts failed", error.message);
     throw new Error("Could not load the boutique");
   }
-  return data;
+  return data.map((product) => ({ ...product, images: product.images.map(resolveSiteImage) }));
 });
 
 export type PlaceOrderResult =

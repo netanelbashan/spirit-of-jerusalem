@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
-import logo from "@/assets/logo-round.jpg.asset.json";
+import { logo } from "@/lib/images";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useI18n } from "@/i18n";
 import { useCart } from "@/lib/cart";

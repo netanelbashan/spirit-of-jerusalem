@@ -38,4 +38,4 @@ use the editor.
 - Forms store submissions from server functions with the admin client; tables have no anonymous policies.
 - Product photos uploaded in the admin go to the private `product-images` bucket and are served by `/api/media/$`: the workspace blocks public buckets.
 - Admin access is the `admin` row in `user_roles` (first account created gets it); UI checks are cosmetic, RLS enforces.
-- App images are Lovable asset pointers in `src/assets/*.asset.json`; seeded product rows store those asset URLs.
+- Existing site images are static files in `public/images`, referenced through `src/lib/images.ts`; resolve historical product asset URLs on public/admin reads so existing and older deployments keep working. Retain unused CDN pointers only for historical deployments; new admin uploads still use private storage because the deployed filesystem is not writable.

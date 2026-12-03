@@ -1,0 +1,37 @@
+/** Existing site photographs are static files deployed with the application. */
+export const bouquet = { url: "/images/bridal-bouquet.jpg" };
+export const glass = { url: "/images/chuppah-glass.jpg" };
+export const goldenSand = { url: "/images/golden-sand-pendant.jpg" };
+export const hero = { url: "/images/hero-botanical-resin.jpg" };
+export const collection = { url: "/images/jewelry-collection.jpg" };
+export const logo = { url: "/images/logo-round.jpg" };
+export const pressedBloom = { url: "/images/pressed-bloom-pendant.jpg" };
+export const botanicals = { url: "/images/pressed-botanicals.jpg" };
+export const seaFoam = { url: "/images/sea-foam-earrings.jpg" };
+export const seaShore = { url: "/images/sea-shore-pendant.jpg" };
+export const hands = { url: "/images/studio-hands.jpg" };
+export const moulds = { url: "/images/studio-moulds.jpg" };
+export const shells = { url: "/images/studio-shells.jpg" };
+
+export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells] as const;
+
+// Resolve historical product URLs without changing shared data or older deployments.
+const legacyImages = new Map<string, string>([
+  ["/__l5e/assets-v1/2b9e477f-936f-4968-ba68-836818c8204d/bridal-bouquet.jpg", bouquet.url],
+  ["/__l5e/assets-v1/1db2c268-6454-4ce2-93d3-ff843b22511c/chuppah-glass.jpg", glass.url],
+  ["/__l5e/assets-v1/9b1f07b1-4394-4ac3-9041-b1acd300e6a7/golden-sand-pendant.jpg", goldenSand.url],
+  ["/__l5e/assets-v1/357c2f09-f3b7-4b09-aa91-95081229cea2/hero-botanical-resin.jpg", hero.url],
+  ["/__l5e/assets-v1/e000e254-3aef-4cb7-b07d-4f9fb279878d/jewelry-collection.jpg", collection.url],
+  ["/__l5e/assets-v1/31933284-fb86-46d6-81cf-73b68287025e/logo-round.jpg", logo.url],
+  ["/__l5e/assets-v1/2c6b66a0-5442-4c2e-8673-fec1817a06b1/pressed-bloom-pendant.jpg", pressedBloom.url],
+  ["/__l5e/assets-v1/11a3495b-5f7f-4fdc-b61a-737f8b139176/pressed-botanicals.jpg", botanicals.url],
+  ["/__l5e/assets-v1/c19b48db-3644-475f-a032-cc43c91d1814/sea-foam-earrings.jpg", seaFoam.url],
+  ["/__l5e/assets-v1/8c203d50-9c8f-4dd8-8a28-0a2f2b1e27c8/sea-shore-pendant.jpg", seaShore.url],
+  ["/__l5e/assets-v1/8d9067e5-3d78-4b74-90f6-a7623cce8cf6/studio-hands.jpg", hands.url],
+  ["/__l5e/assets-v1/545e591d-0335-45fb-b469-7840470fd4ee/studio-moulds.jpg", moulds.url],
+  ["/__l5e/assets-v1/c4495e47-e5f2-4a63-a1b0-fc0bed6031b5/studio-shells.jpg", shells.url],
+]);
+
+export function resolveSiteImage(url: string): string {
+  return legacyImages.get(url) ?? url;
+}
