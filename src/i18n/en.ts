@@ -26,6 +26,7 @@ export const en = {
     sending: "Sending…",
     error: "Something went wrong. Please try again, or write to us on WhatsApp.",
     rights: "All rights reserved.",
+    announcement: "Made by hand, one piece at a time. Have something to preserve?",
     footerLine: "Handcrafted resin keepsakes, jewelry and Judaica.",
     explore: "Explore",
     studio: "Studio",
@@ -40,6 +41,32 @@ export const en = {
     lead: "Bridal bouquets, chuppah glass, photographs and the wild nature of Israel — set by hand in clear resin and kept as keepsakes, jewelry and Judaica.",
     ctaCustom: "Preserve Your Memories",
     ctaShop: "Shop the Boutique",
+    heroAlt: "Teardrop resin pendant with a dried wildflower and golden sand",
+    necklacesAlt: "Resin pendants with sand, shells and flowers hanging in a row",
+    whyEyebrow: "Why Spirit of Jerusalem",
+    whyTitle: "Why have it made here?",
+    why: [
+      {
+        title: "It begins with what is yours",
+        body: "Your petals, your glass, the card from your table. What you send us becomes the piece itself, so nobody else can have the same one.",
+        alt: "Standing resin plaque holding white petals and a wedding thank-you card",
+      },
+      {
+        title: "The land is inside it",
+        body: "Sand, small shells, stones and dried wildflowers. The colours come from the nature of Israel, held in clear resin.",
+        alt: "Two round resin pieces with small shells set in sea blue and white",
+      },
+      {
+        title: "One at a time, by hand",
+        body: "Every piece is arranged, poured and left to cure slowly. Look closely at a pair of earrings and you will see two small shorelines, never quite the same.",
+        alt: "Pair of oval earrings, half sea blue and half golden sand",
+      },
+      {
+        title: "You speak to the studio",
+        body: "Send a photo, ask a question, change your mind about a colour. We reply personally, and you receive a clear quote before any work begins.",
+        alt: "Clear bowl with a blue rim and dried flowers around its sides",
+      },
+    ],
     valuesEyebrow: "What we hold on to",
     values: [
       {
@@ -130,9 +157,15 @@ export const en = {
     priceBody:
       "Most custom preservation falls between {min} and {max}, and larger compositions can be more. You will receive a clear quote before any work begins.",
     galleryEyebrow: "Portfolio",
-    galleryTitle: "A feeling for the work",
+    galleryTitle: "One wedding, kept in one piece",
     galleryNote:
-      "These images are illustrative and mark where photographs of finished custom pieces will be shown.",
+      "White petals, rosebuds and the couple's thank-you card, set together in a standing resin plaque. Beside it, dried flowers kept in pendants and around a bowl.",
+    galleryAlts: [
+      "Standing resin plaque with petals and a thank-you card, on dark wood",
+      "Teardrop pendant with a dried wildflower and golden sand",
+      "Clear teardrop pendant with wildflowers and small stones",
+      "Clear bowl with a blue rim and dried flowers",
+    ],
     prepareEyebrow: "Preparing & sending",
     prepareTitle: "How to look after your memories until they reach us",
     prepare: [
@@ -206,6 +239,24 @@ export const en = {
     empty: "Pieces for this collection are being made. Please look again soon.",
     noMatch: "No pieces match your search.",
     count: "{n} pieces",
+    lookEyebrow: "From the studio",
+    lookTitle: "More pieces we have made",
+    lookBody: "These are not listed in the boutique. If one speaks to you, write to us and we will tell you whether it is available or can be made for you.",
+    lookAsk: "Ask on WhatsApp",
+    look: {
+      botanicalTeardrop: "Wildflower and sand teardrop",
+      goldLeaf: "Gold leaf and stone pendant",
+      seaShoreEarrings: "Sea and shore earrings",
+      botanicalDiamond: "Wildflower diamond with a sand frame",
+      pearlNecklace: "Pearl-tone bead necklace",
+      stoneTeardrop: "Three stones on sparkling blue",
+      sandEarrings: "Golden sand drop earrings",
+      botanicalDrop: "Wildflower and stone teardrop",
+      shellRounds: "Shell and sea rounds",
+      pearlEarrings: "Pearl-tone chain earrings",
+      sandHeart: "Sand heart keyring",
+      pearlDrop: "Pearl-tone drop pendant",
+    },
     onlyOne: "One of a kind — 1 available",
     inStock: "{n} available",
     quantity: "Quantity",

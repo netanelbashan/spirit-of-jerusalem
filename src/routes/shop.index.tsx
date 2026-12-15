@@ -3,6 +3,7 @@ import { createFileRoute, type ErrorComponentProps } from "@tanstack/react-route
 import { Search } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
 import { ProductCard } from "@/components/site/ProductCard";
+import { Lookbook } from "@/components/site/Lookbook";
 import { Reveal } from "@/components/site/Reveal";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
@@ -124,6 +125,7 @@ function Shop() {
         )}
         <p className="mt-16 text-xs text-muted-foreground">{t.common.approxUsd}</p>
       </section>
+      <Lookbook />
     </>
   );
 }

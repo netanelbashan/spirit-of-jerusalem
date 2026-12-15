@@ -13,7 +13,25 @@ export const hands = { url: "/images/studio-hands.jpg" };
 export const moulds = { url: "/images/studio-moulds.jpg" };
 export const shells = { url: "/images/studio-shells.jpg" };
 
-export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells] as const;
+// Studio photographs of finished pieces.
+export const botanicalTeardrop = { url: "/images/botanical-teardrop.jpg" };
+export const shellRounds = { url: "/images/shell-sea-rounds.jpg" };
+export const seaShoreEarrings = { url: "/images/sea-shore-earrings.jpg" };
+export const sandHeart = { url: "/images/sand-heart-keyring.jpg" };
+export const sandEarrings = { url: "/images/golden-sand-earrings.jpg" };
+export const goldLeaf = { url: "/images/gold-leaf-pendant.jpg" };
+export const pearlNecklace = { url: "/images/pearl-necklace.jpg" };
+export const pearlDrop = { url: "/images/pearl-drop-pendant.jpg" };
+export const pearlEarrings = { url: "/images/pearl-chain-earrings.jpg" };
+export const stoneTeardrop = { url: "/images/stone-teardrop.jpg" };
+export const botanicalDiamond = { url: "/images/botanical-diamond.jpg" };
+export const botanicalDrop = { url: "/images/botanical-drop.jpg" };
+export const plaqueWood = { url: "/images/keepsake-plaque-wood.jpg" };
+export const plaqueSatin = { url: "/images/keepsake-plaque-satin.jpg" };
+export const bowl = { url: "/images/botanical-bowl.jpg" };
+export const necklaces = { url: "/images/necklace-collection.jpg" };
+
+export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, bowl, necklaces] as const;
 
 // Resolve historical product URLs without changing shared data or older deployments.
 const legacyImages = new Map<string, string>([

@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useRef, useState, type FormEvent } from "react";
-import { bouquet, glass, hero, botanicals, hands } from "@/lib/images";
+import { botanicalDrop, botanicalTeardrop, bowl, plaqueWood } from "@/lib/images";
 import { Sprig } from "@/components/site/Botanical";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -27,11 +27,10 @@ export const Route = createFileRoute("/custom-preservation")({
 });
 
 const GALLERY = [
-  { src: glass.url, className: "aspect-[4/5]" },
-  { src: hero.url, className: "aspect-[4/5] md:mt-16" },
-  { src: bouquet.url, className: "aspect-[4/5]" },
-  { src: botanicals.url, className: "aspect-[3/2] md:col-span-2" },
-  { src: hands.url, className: "aspect-[3/2] md:aspect-auto" },
+  { src: plaqueWood.url, className: "aspect-[4/3] md:col-span-2" },
+  { src: botanicalTeardrop.url, className: "aspect-[4/5] md:aspect-auto" },
+  { src: botanicalDrop.url, className: "aspect-[4/5] md:aspect-auto" },
+  { src: bowl.url, className: "aspect-[4/3] md:col-span-2" },
 ];
 
 function CustomPreservation() {
@@ -85,14 +84,14 @@ function CustomPreservation() {
         <Reveal>
           <p className="eyebrow">{c.galleryEyebrow}</p>
           <h2 className="mt-4 text-4xl md:text-6xl">{c.galleryTitle}</h2>
-          <p className="mt-5 max-w-xl border-s border-dashed border-gold-deep/60 ps-4 text-sm text-muted-foreground">
+          <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
             {c.galleryNote}
           </p>
         </Reveal>
         <div className="mt-14 grid gap-5 md:grid-cols-3 md:gap-7">
           {GALLERY.map((image, index) => (
             <Reveal key={image.src} variant="img" delay={(index % 3) * 140} className={image.className}>
-              <img src={image.src} alt="" loading="lazy" className="size-full object-cover" />
+              <img src={image.src} alt={c.galleryAlts[index] ?? ""} loading="lazy" className="size-full object-cover" />
             </Reveal>
           ))}
         </div>

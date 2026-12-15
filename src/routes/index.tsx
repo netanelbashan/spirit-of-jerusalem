@@ -2,10 +2,11 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { ArrowRight } from "lucide-react";
-import { hero, moulds, shells } from "@/lib/images";
+import { botanicalTeardrop, moulds, necklaces, plaqueWood, seaShore, shells } from "@/lib/images";
 import { Sprig } from "@/components/site/Botanical";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
+import { WhyUs } from "@/components/site/WhyUs";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
@@ -98,17 +99,14 @@ function Index() {
           <div className="aspect-[4/5] overflow-hidden rounded-t-full bg-secondary">
             <img
               ref={heroRef}
-              src={hero.url}
-              alt=""
-              width={1152}
-              height={1440}
+              src={botanicalTeardrop.url}
+              alt={t.home.heroAlt}
+              width={1400}
+              height={1750}
               fetchPriority="high"
               className="size-full scale-[1.08] object-cover"
             />
           </div>
-          <p className="mt-3 text-end text-[0.65rem] tracking-[0.18em] text-muted-foreground uppercase">
-            {t.common.illustrative}
-          </p>
         </div>
       </section>
 
@@ -136,38 +134,38 @@ function Index() {
           <p className="eyebrow">{t.home.pathsEyebrow}</p>
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <Reveal>
+          <Reveal className="h-full">
             <Link
               to="/custom-preservation"
-              className="group flex min-h-[23rem] flex-col border border-border bg-card p-8 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-[0_1.25rem_3rem_-1.5rem_oklch(0.292_0.045_251/0.35)] md:p-10"
+              className="group flex h-full flex-col border border-border bg-card transition-[border-color] duration-500 hover:border-gold"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-serif text-sm text-gold-deep">01</span>
-                <span className="text-[0.68rem] tracking-[0.18em] text-muted-foreground uppercase">{t.home.pathCustomLabel}</span>
+              <div className="aspect-[4/3] overflow-hidden bg-secondary">
+                <img src={plaqueWood.url} alt="" loading="lazy" className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105" />
               </div>
-              <div className="mt-auto pt-16">
+              <div className="flex flex-1 flex-col p-8 md:p-10">
+                <p className="mb-4 text-sm text-gold-deep">{t.home.pathCustomLabel}</p>
                 <h2 className="text-4xl md:text-5xl">{t.home.pathCustomTitle}</h2>
                 <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathCustomBody}</p>
-                <span className="mt-8 flex items-center gap-3 text-sm font-medium tracking-[0.12em] uppercase">
+                <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium tracking-[0.12em] uppercase">
                   {t.home.pathCustomCta}
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
                 </span>
               </div>
             </Link>
           </Reveal>
-          <Reveal delay={120}>
+          <Reveal delay={120} className="h-full">
             <Link
               to="/shop"
-              className="group flex min-h-[23rem] flex-col border border-border bg-card p-8 transition-[transform,box-shadow,border-color] duration-500 hover:-translate-y-1 hover:border-gold hover:shadow-[0_1.25rem_3rem_-1.5rem_oklch(0.292_0.045_251/0.35)] md:p-10"
+              className="group flex h-full flex-col border border-border bg-card transition-[border-color] duration-500 hover:border-gold"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-serif text-sm text-gold-deep">02</span>
-                <span className="text-[0.68rem] tracking-[0.18em] text-muted-foreground uppercase">{t.home.pathShopLabel}</span>
+              <div className="aspect-[4/3] overflow-hidden bg-secondary">
+                <img src={seaShore.url} alt="" loading="lazy" className="size-full object-cover object-[50%_85%] transition-transform duration-[1600ms] ease-out group-hover:scale-105" />
               </div>
-              <div className="mt-auto pt-16">
+              <div className="flex flex-1 flex-col p-8 md:p-10">
+                <p className="mb-4 text-sm text-gold-deep">{t.home.pathShopLabel}</p>
                 <h2 className="text-4xl md:text-5xl">{t.home.pathShopTitle}</h2>
                 <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathShopBody}</p>
-                <span className="mt-8 flex items-center gap-3 text-sm font-medium tracking-[0.12em] uppercase">
+                <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium tracking-[0.12em] uppercase">
                   {t.home.pathShopCta}
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
                 </span>
@@ -177,9 +175,19 @@ function Index() {
         </div>
       </section>
 
+      <WhyUs />
+
       {/* Collections */}
       <section className="bg-navy text-background">
-        <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-28">
+        <img
+          src={necklaces.url}
+          alt={t.home.necklacesAlt}
+          width={2200}
+          height={1333}
+          loading="lazy"
+          className="h-[56vw] max-h-[52rem] min-h-72 w-full object-cover object-bottom"
+        />
+        <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
           <Reveal>
             <p className="text-[0.72rem] tracking-[0.26em] text-gold uppercase">{t.home.collectionsEyebrow}</p>
             <h2 className="mt-4 max-w-2xl text-4xl md:text-6xl">{t.home.collectionsTitle}</h2>
