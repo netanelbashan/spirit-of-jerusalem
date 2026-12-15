@@ -166,11 +166,12 @@ export const en = {
     galleryEyebrow: "Portfolio",
     questionsTitle: "Good to know",
     allQuestions: "All questions and care tips",
-    galleryTitle: "One wedding, kept in one piece",
+    galleryTitle: "Each wedding, kept in one piece",
     galleryNote:
-      "White petals, rosebuds and the couple's thank-you card, set together in a standing resin plaque. Beside it, dried flowers kept in pendants and around a bowl.",
+      "One couple chose white petals, rosebuds and their thank-you card. Another chose a photograph from the day, their invitation and dried flowers on turquoise. Below them, dried flowers kept in pendants and around a bowl.",
     galleryAlts: [
       "Standing resin plaque with petals and a thank-you card, on dark wood",
+      "Turquoise resin plaque with a wedding photograph, the invitation and dried flowers",
       "Teardrop pendant with a dried wildflower and golden sand",
       "Clear teardrop pendant with wildflowers and small stones",
       "Clear bowl with a blue rim and dried flowers",

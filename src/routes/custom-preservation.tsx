@@ -3,7 +3,14 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ImagePlus } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { botanicalDrop, botanicalTeardrop, bowl, plaqueSatin, plaqueWood } from "@/lib/images";
+import {
+  botanicalDrop,
+  botanicalTeardrop,
+  bowl,
+  plaquePhoto,
+  plaqueSatin,
+  plaqueWood,
+} from "@/lib/images";
 import { Sprig } from "@/components/site/Botanical";
 import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { QuestionList } from "@/components/site/QuestionList";
@@ -38,10 +45,11 @@ export const Route = createFileRoute("/custom-preservation")({
 });
 
 const GALLERY = [
-  { src: plaqueSatin.url, className: "col-span-2 aspect-[4/3] md:aspect-auto" },
-  { src: botanicalTeardrop.url, className: "aspect-[4/5]" },
-  { src: botanicalDrop.url, className: "aspect-[4/5]" },
-  { src: bowl.url, className: "col-span-2 aspect-[16/9] md:col-span-4 md:aspect-[21/9]" },
+  { src: plaqueSatin.url, className: "col-span-2 aspect-[5/4]" },
+  { src: plaquePhoto.url, className: "col-span-2 aspect-[5/4]" },
+  { src: botanicalTeardrop.url, className: "aspect-[4/5] md:aspect-auto" },
+  { src: botanicalDrop.url, className: "aspect-[4/5] md:aspect-auto" },
+  { src: bowl.url, className: "col-span-2 aspect-[16/9] md:aspect-auto" },
 ];
 
 function CustomPreservation() {

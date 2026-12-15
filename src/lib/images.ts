@@ -28,6 +28,7 @@ export const botanicalDiamond = { url: "/images/botanical-diamond.jpg" };
 export const botanicalDrop = { url: "/images/botanical-drop.jpg" };
 export const plaqueWood = { url: "/images/keepsake-plaque-wood.jpg" };
 export const plaqueSatin = { url: "/images/keepsake-plaque-satin.jpg" };
+export const plaquePhoto = { url: "/images/wedding-photo-plaque.jpg" };
 export const bowl = { url: "/images/botanical-bowl.jpg" };
 export const necklaces = { url: "/images/necklace-collection.jpg" };
 
@@ -51,7 +52,7 @@ export const seaShoreCutout = { url: "/images/sea-shore-pendant-cutout.webp", wi
 export const goldenSandCutout = { url: "/images/golden-sand-pendant-cutout.webp", width: 600, height: 627 };
 export const stoneTeardropCutout = { url: "/images/stone-teardrop-cutout.webp", width: 520, height: 690 };
 
-export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, bowl, necklaces, stall, bookmarks, petalBlock, goldFlowers, roseHearts, jewelryTree, mouldsFlowers, mouldsTeardrops, shellsInMould, curingPieces, botanicalTeardropCutout, botanicalDiamondCutout, goldLeafCutout, seaShoreCutout, goldenSandCutout, stoneTeardropCutout] as const;
+export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, plaquePhoto, bowl, necklaces, stall, bookmarks, petalBlock, goldFlowers, roseHearts, jewelryTree, mouldsFlowers, mouldsTeardrops, shellsInMould, curingPieces, botanicalTeardropCutout, botanicalDiamondCutout, goldLeafCutout, seaShoreCutout, goldenSandCutout, stoneTeardropCutout] as const;
 
 // Resolve historical product URLs without changing shared data or older deployments.
 const legacyImages = new Map<string, string>([
