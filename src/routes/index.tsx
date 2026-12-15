@@ -1,9 +1,10 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
+import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import { botanicalTeardrop, moulds, necklaces, plaqueWood, seaShore, shells } from "@/lib/images";
+import { moulds, necklaces, plaqueWood, seaShore, shells } from "@/lib/images";
 import { Sprig } from "@/components/site/Botanical";
+import { HangingPendants } from "@/components/site/HangingPendants";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
 import { WhyUs } from "@/components/site/WhyUs";
@@ -42,88 +43,37 @@ const RANGES: Record<(typeof CATEGORIES)[number], [number, number]> = {
   keepsakes: [450, 1200],
 };
 
-/** Moves the hero image a little slower than the page, for depth. */
-function useParallax() {
-  const ref = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      node.style.transform = `translate3d(0, ${Math.min(window.scrollY * 0.08, 60)}px, 0) scale(1.08)`;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-  return ref;
-}
-
 function Index() {
   const { t, price } = useI18n();
   const { data: products } = useSuspenseQuery(productsQuery);
   const featured = products.filter((product) => product.is_featured).slice(0, 4);
-  const heroRef = useParallax();
 
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pt-8 pb-20 md:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 lg:pt-14 lg:pb-28">
-        <div className="order-2 lg:order-1">
-          <p className="eyebrow">{t.home.eyebrow}</p>
-          <h1 className="mt-6 text-6xl leading-[0.98] md:text-8xl">
-            <span className="block italic">{t.home.title}</span>
-          </h1>
-          <p className="mt-5 max-w-xl font-serif text-3xl leading-tight text-foreground/85 text-balance md:text-4xl">
-            {t.home.subtitle}
-          </p>
-          <Sprig className="mt-8" />
-          <p className="mt-6 max-w-lg leading-relaxed text-muted-foreground text-pretty">{t.home.lead}</p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link to="/custom-preservation" className="btn btn-solid">
-              {t.home.ctaCustom}
-            </Link>
-            <Link to="/shop" className="btn btn-line">
-              {t.home.ctaShop}
-            </Link>
-          </div>
-        </div>
-        <div className="relative order-1 lg:order-2">
-          <div className="aspect-[4/5] overflow-hidden rounded-t-full bg-secondary">
-            <img
-              ref={heroRef}
-              src={botanicalTeardrop.url}
-              alt={t.home.heroAlt}
-              width={1400}
-              height={1750}
-              fetchPriority="high"
-              className="size-full scale-[1.08] object-cover"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Souvenir · Forever · Love */}
-      <section className="border-y border-border bg-card">
-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
-          <Reveal>
-            <p className="eyebrow text-center">{t.home.valuesEyebrow}</p>
-          </Reveal>
-          <div className="mt-14 grid gap-14 md:grid-cols-3 md:gap-10">
-            {t.home.values.map((value, index) => (
-              <Reveal key={value.title} delay={index * 160} className="text-center">
-                <p className="font-serif text-sm text-gold-deep">0{index + 1}</p>
-                <h2 className="mt-3 text-5xl italic md:text-6xl">{value.title}</h2>
-                <p className="mx-auto mt-5 max-w-xs leading-relaxed text-muted-foreground">{value.body}</p>
-              </Reveal>
-            ))}
+      <section className="overflow-clip bg-stone">
+        <div className="grid lg:ps-[max(0px,calc((100vw-80rem)/2))] lg:h-[min(50rem,calc(100svh-8rem))] lg:min-h-[36rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+          <HangingPendants products={products} className="h-[max(15.5rem,32svh)] max-h-80 lg:order-2 lg:h-full lg:max-h-none" />
+          <div className="relative z-10 px-5 pt-1 pb-10 md:px-10 lg:self-center lg:py-12">
+            <h1 className="text-[clamp(2.75rem,5.1vw,5.75rem)] leading-[1.02]">
+              {t.home.heroLines.map((line, index) => (
+                <span key={line} className="rise block" style={{ "--delay": `${index * 110}ms` } as CSSProperties}>
+                  {line}
+                </span>
+              ))}
+            </h1>
+            <div className="rise" style={{ "--delay": "360ms" } as CSSProperties}>
+              <p className="mt-4 max-w-lg text-lg leading-relaxed md:mt-5 text-pretty md:text-xl">{t.home.lead}</p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link to="/custom-preservation" className="btn btn-solid sm:whitespace-nowrap">
+                  {t.home.ctaCustom}
+                </Link>
+                <Link to="/shop" className="btn btn-line sm:whitespace-nowrap">
+                  {t.home.ctaShop}
+                </Link>
+              </div>
+              <p className="mt-5 text-base text-foreground/75">{t.home.heroNote.replace("{min}", price(450))}</p>
+            </div>
           </div>
         </div>
       </section>
@@ -146,7 +96,7 @@ function Index() {
                 <p className="mb-4 text-sm text-gold-deep">{t.home.pathCustomLabel}</p>
                 <h2 className="text-4xl md:text-5xl">{t.home.pathCustomTitle}</h2>
                 <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathCustomBody}</p>
-                <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium tracking-[0.12em] uppercase">
+                <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium">
                   {t.home.pathCustomCta}
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
                 </span>
@@ -165,7 +115,7 @@ function Index() {
                 <p className="mb-4 text-sm text-gold-deep">{t.home.pathShopLabel}</p>
                 <h2 className="text-4xl md:text-5xl">{t.home.pathShopTitle}</h2>
                 <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathShopBody}</p>
-                <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium tracking-[0.12em] uppercase">
+                <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium">
                   {t.home.pathShopCta}
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
                 </span>
@@ -174,6 +124,28 @@ function Index() {
           </Reveal>
         </div>
       </section>
+
+      {/* Featured pieces */}
+      {featured.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pb-24 md:px-10 md:pb-32">
+          <Reveal className="flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p className="eyebrow">{t.home.featuredEyebrow}</p>
+              <h2 className="mt-4 max-w-xl text-4xl md:text-5xl">{t.home.featuredTitle}</h2>
+            </div>
+            <Link to="/shop" className="link-line pb-1 text-sm">
+              {t.home.featuredAll}
+            </Link>
+          </Reveal>
+          <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
+            {featured.map((product, index) => (
+              <Reveal key={product.id} delay={index * 120}>
+                <ProductCard product={product} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       <WhyUs />
 
@@ -189,7 +161,7 @@ function Index() {
         />
         <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
           <Reveal>
-            <p className="text-[0.72rem] tracking-[0.26em] text-gold uppercase">{t.home.collectionsEyebrow}</p>
+            <p className="text-sm text-gold">{t.home.collectionsEyebrow}</p>
             <h2 className="mt-4 max-w-2xl text-4xl md:text-6xl">{t.home.collectionsTitle}</h2>
           </Reveal>
           <ul className="mt-14 border-t border-background/20">
@@ -198,22 +170,22 @@ function Index() {
                 <Reveal delay={index * 80}>
                   {(() => {
                     const rowClass =
-                      "group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-7 md:grid-cols-[4rem_minmax(0,1.2fr)_minmax(0,1fr)_auto]";
+                      "group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-7 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto]";
                     const row = (
                       <>
-                        <span className="hidden font-serif text-gold md:block">0{index + 1}</span>
-                        <span className="font-serif text-3xl transition-all duration-700 group-hover:ps-3 group-hover:text-gold md:text-4xl">
+                        <span className="font-serif text-3xl transition-colors duration-200 group-hover:text-gold md:text-4xl">
                           {t.categories[category].name}
                         </span>
                         <span className="col-span-2 text-sm text-background/60 md:col-span-1">
                           {t.categories[category].desc}
                         </span>
                         <span
-                          className="col-start-2 row-start-1 text-sm whitespace-nowrap text-background/80 md:col-start-4"
+                          className="col-start-2 row-start-1 text-sm whitespace-nowrap text-background/80 md:col-start-3"
                           dir="ltr"
                         >
-                          {price(RANGES[category][0])}–{price(RANGES[category][1])}
-                          {category === "keepsakes" ? "+" : ""}
+                          {category === "keepsakes" || products.some((product) => product.category === category)
+                            ? `${price(RANGES[category][0])}–${price(RANGES[category][1])}${category === "keepsakes" ? "+" : ""}`
+                            : t.home.collectionSoon}
                         </span>
                       </>
                     );
@@ -233,28 +205,6 @@ function Index() {
           </ul>
         </div>
       </section>
-
-      {/* Featured pieces */}
-      {featured.length > 0 && (
-        <section className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow">{t.home.featuredEyebrow}</p>
-              <h2 className="mt-4 max-w-xl text-4xl md:text-5xl">{t.home.featuredTitle}</h2>
-            </div>
-            <Link to="/shop" className="link-line pb-1 text-sm tracking-[0.14em] uppercase">
-              {t.home.featuredAll}
-            </Link>
-          </Reveal>
-          <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
-            {featured.map((product, index) => (
-              <Reveal key={product.id} delay={index * 120}>
-                <ProductCard product={product} />
-              </Reveal>
-            ))}
-          </div>
-        </section>
-      )}
 
       {/* Process */}
       <section className="border-y border-border bg-card">
@@ -305,11 +255,28 @@ function Index() {
         </div>
       </section>
 
+      {/* Souvenir · Forever · Love */}
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
+          <Reveal>
+            <p className="eyebrow text-center">{t.home.valuesEyebrow}</p>
+          </Reveal>
+          <div className="mt-14 grid gap-14 md:grid-cols-3 md:gap-10">
+            {t.home.values.map((value, index) => (
+              <Reveal key={value.title} delay={index * 160} className="text-center">
+                <h2 className="mt-3 text-5xl md:text-6xl">{value.title}</h2>
+                <p className="mx-auto mt-5 max-w-xs leading-relaxed text-muted-foreground">{value.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Final call */}
-      <section className="mx-auto max-w-7xl px-5 md:px-10">
+      <section className="mx-auto mt-20 max-w-7xl px-5 md:mt-28 md:px-10">
         <Reveal className="bg-turquoise-soft/45 px-6 py-20 text-center md:py-28">
           <Sprig className="mx-auto text-gold-deep" />
-          <h2 className="mx-auto mt-6 max-w-3xl text-5xl leading-tight italic text-balance md:text-7xl">{t.home.finalTitle}</h2>
+          <h2 className="mx-auto mt-6 max-w-3xl text-5xl leading-tight text-balance md:text-7xl">{t.home.finalTitle}</h2>
           <p className="mx-auto mt-6 max-w-md text-muted-foreground">{t.home.finalBody}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link to="/custom-preservation" className="btn btn-solid">

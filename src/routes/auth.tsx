@@ -77,7 +77,7 @@ function Auth() {
     void navigate({ to: "/admin", replace: true });
   }
 
-  const label = "block text-xs tracking-[0.14em] text-muted-foreground uppercase";
+  const label = "block text-sm text-muted-foreground";
   return (
     <div className="mx-auto max-w-md px-5 py-20" dir="ltr">
       <p className="eyebrow text-center">Studio</p>
@@ -94,7 +94,7 @@ function Auth() {
         Continue with Google
       </button>
 
-      <div className="my-8 flex items-center gap-4 text-xs text-muted-foreground">
+      <div className="my-8 flex items-center gap-4 text-sm text-muted-foreground">
         <span className="h-px flex-1 bg-border" />
         or
         <span className="h-px flex-1 bg-border" />

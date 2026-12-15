@@ -8,3 +8,4 @@
 - [x] Admin area: products, stock, orders, inquiries (sign-in + admin role)
 - [x] Serve all existing site and product images from local project files instead of Lovable asset storage
 - [x] Studio photographs of finished pieces, "Why us" checkerboard on the home page, and a WhatsApp lookbook under the boutique
+- [x] Hanging-pendant hero with pendulum motion, Bellefair + Assistant type, shorter path to the boutique

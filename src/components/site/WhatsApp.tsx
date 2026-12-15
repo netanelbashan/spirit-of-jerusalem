@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n";
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -13,13 +14,25 @@ export function WhatsAppIcon({ className }: { className?: string }) {
 /** Floating consultation button, on every public page. */
 export function WhatsAppFab() {
   const { t } = useI18n();
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShown(window.scrollY > 480);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <a
       href={whatsappLink(t.common.whatsappGreeting)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t.common.whatsapp}
-      className="group fixed end-5 bottom-5 z-40 flex items-center gap-0 rounded-full bg-whatsapp p-3.5 text-background shadow-lg shadow-navy/20 transition-all duration-500 hover:gap-2 hover:pe-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className={cn(
+        "group fixed end-4 bottom-4 z-40 flex items-center rounded-full bg-whatsapp p-3 text-background shadow-lg shadow-navy/20 transition-all duration-300 hover:gap-2 hover:pe-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy md:end-5 md:bottom-5 md:p-3.5",
+        shown ? "visible" : "invisible translate-y-4 opacity-0",
+      )}
     >
       <WhatsAppIcon className="size-6" />
       <span className="max-w-0 overflow-hidden text-sm font-medium whitespace-nowrap transition-all duration-500 group-hover:max-w-48">

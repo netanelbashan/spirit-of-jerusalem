@@ -30,7 +30,7 @@ export function SiteHeader() {
   ] as const;
 
   const toggles = (
-    <div className="flex items-center gap-4 text-xs tracking-[0.14em]">
+    <div className="flex items-center gap-4 text-sm">
       <button
         type="button"
         onClick={() => setCurrency(currency === "ILS" ? "USD" : "ILS")}
@@ -52,8 +52,9 @@ export function SiteHeader() {
 
   return (
     <>
-      <p className="bg-navy px-5 py-2 text-center text-xs text-background/85">
-        {t.common.announcement}{" "}
+      <p className="bg-navy px-5 py-2 text-center text-sm text-background/90">
+        <span className="hidden sm:inline">{t.common.announcement} </span>
+        {t.common.announcementAsk}{" "}
         <a
           href={whatsappLink(t.common.whatsappGreeting)}
           target="_blank"
@@ -65,7 +66,7 @@ export function SiteHeader() {
       </p>
       <header
         className={cn(
-          "sticky top-0 z-30 border-b transition-all duration-700",
+          "sticky top-0 z-30 border-b transition-all duration-300",
           scrolled
             ? "border-border bg-background/92 backdrop-blur-md"
             : "border-transparent bg-background",
@@ -73,26 +74,26 @@ export function SiteHeader() {
       >
         <div
           className={cn(
-            "mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-all duration-700 md:px-10",
+            "mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-all duration-300 md:px-10",
             scrolled ? "py-2.5" : "py-4",
           )}
         >
-          <Link to="/" className="flex min-w-0 items-center gap-3" aria-label="Spirit of Jerusalem">
+          <Link to="/" className="flex min-w-0 items-center gap-2 md:gap-3" aria-label="Spirit of Jerusalem">
             <img
               src={logo.url}
               alt=""
               width={96}
               height={96}
               className={cn(
-                "shrink-0 rounded-full transition-all duration-700",
-                scrolled ? "size-11" : "size-14",
+                "shrink-0 rounded-full transition-all duration-300",
+                scrolled ? "size-11" : "size-11 md:size-14",
               )}
             />
             <span className="min-w-0 leading-tight">
-              <span className="block truncate font-serif text-xl tracking-wide">
+              <span className="block truncate font-serif text-lg md:text-xl">
                 Spirit of Jerusalem
               </span>
-              <span className="eyebrow block truncate text-[0.6rem]">{t.common.tagline}</span>
+              <span className="eyebrow block truncate text-base">{t.common.tagline}</span>
             </span>
           </Link>
 
@@ -101,7 +102,7 @@ export function SiteHeader() {
               <Link
                 key={link.to}
                 to={link.to}
-                className="link-line py-1 text-[0.8rem] tracking-[0.08em] text-foreground/80"
+                className="link-line py-1 text-base text-foreground/80"
                 activeProps={{ className: "text-gold-deep" }}
               >
                 {link.label}
@@ -109,8 +110,16 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <div className="flex shrink-0 items-center gap-4">
-            <div className="hidden md:block">{toggles}</div>
+          <div className="flex shrink-0 items-center gap-1 md:gap-4">
+              <div className="hidden md:block">{toggles}</div>
+              <button
+                type="button"
+                onClick={() => setLocale(locale === "en" ? "he" : "en")}
+                lang={locale === "en" ? "he" : "en"}
+                className="min-h-11 cursor-pointer px-2 text-base md:hidden"
+              >
+                {locale === "en" ? "עב" : "EN"}
+              </button>
             <Link
               to="/cart"
               aria-label={`${t.nav.bag} (${count})`}
@@ -118,7 +127,7 @@ export function SiteHeader() {
             >
               <ShoppingBag className="size-5" strokeWidth={1.4} />
               {count > 0 && (
-                <span className="absolute -end-0.5 -top-0.5 flex size-4.5 items-center justify-center rounded-full bg-gold-deep text-[0.62rem] font-medium text-background">
+                <span className="absolute -end-0.5 -top-0.5 flex size-4.5 items-center justify-center rounded-full bg-gold-deep text-base font-medium text-background">
                   {count}
                 </span>
               )}

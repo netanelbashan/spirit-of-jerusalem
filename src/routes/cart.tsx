@@ -36,7 +36,7 @@ function Cart() {
     return (
       <div className="mx-auto max-w-4xl px-5 py-32 text-center md:px-10">
         <h1 className="text-5xl md:text-6xl">{t.cart.title}</h1>
-        <p className="mt-6 font-serif text-2xl text-muted-foreground italic">{t.cart.empty}</p>
+        <p className="mt-6 font-serif text-2xl text-muted-foreground">{t.cart.empty}</p>
         <Link to="/shop" className="btn btn-solid mt-10">
           {t.cart.continue}
         </Link>
@@ -59,7 +59,7 @@ function Cart() {
                 <span>
                   {product ? productText(product, "name", locale) : "—"} · {t.cart.unavailable}
                 </span>
-                <button type="button" className="link-line cursor-pointer text-xs tracking-[0.14em] uppercase" onClick={() => cart.remove(line.productId)}>
+                <button type="button" className="link-line cursor-pointer text-sm" onClick={() => cart.remove(line.productId)}>
                   {t.cart.remove}
                 </button>
               </li>
@@ -98,7 +98,7 @@ function Cart() {
                       <Plus className="size-3.5" strokeWidth={1.4} />
                     </button>
                   </div>
-                  <button type="button" className="link-line cursor-pointer text-xs tracking-[0.14em] uppercase" onClick={() => cart.remove(product.id)}>
+                  <button type="button" className="link-line cursor-pointer text-sm" onClick={() => cart.remove(product.id)}>
                     {t.cart.remove}
                   </button>
                 </div>
@@ -113,13 +113,13 @@ function Cart() {
 
       <div className="mt-10 flex flex-col items-end gap-3">
         <p className="flex items-baseline gap-6">
-          <span className="text-xs tracking-[0.14em] text-muted-foreground uppercase">{t.cart.subtotal}</span>
+          <span className="text-sm text-muted-foreground">{t.cart.subtotal}</span>
           <span className="font-serif text-4xl" dir="ltr" data-testid="bag-total">
             {price(total)}
           </span>
         </p>
         <p className="text-sm text-muted-foreground">{t.cart.shippingNote}</p>
-        <p className="text-xs text-muted-foreground">{t.common.approxUsd}</p>
+        <p className="text-sm text-muted-foreground">{t.common.approxUsd}</p>
         {purchasable && (
           <Link to="/checkout" className="btn btn-solid mt-5">
             {t.cart.checkout}

@@ -74,7 +74,7 @@ function Checkout() {
   if (lines.length === 0) {
     return (
       <div className="mx-auto max-w-4xl px-5 py-32 text-center md:px-10">
-        <p className="font-serif text-2xl text-muted-foreground italic">{t.cart.empty}</p>
+        <p className="font-serif text-2xl text-muted-foreground">{t.cart.empty}</p>
         <Link to="/shop" className="btn btn-solid mt-10">
           {t.cart.continue}
         </Link>
@@ -106,7 +106,7 @@ function Checkout() {
     });
   }
 
-  const label = "block text-xs tracking-[0.14em] text-muted-foreground uppercase";
+  const label = "block text-sm text-muted-foreground";
   const input = "field mt-1 text-foreground normal-case tracking-normal";
   const problem = mutation.data && !mutation.data.ok ? mutation.data.reason : mutation.isError ? "failed" : null;
 
@@ -159,7 +159,7 @@ function Checkout() {
           </fieldset>
 
           <div className="border border-dashed border-gold-deep/60 p-6">
-            <p className="text-xs tracking-[0.14em] text-gold-deep uppercase">{c.paymentNoticeTitle}</p>
+            <p className="text-sm text-gold-deep">{c.paymentNoticeTitle}</p>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.paymentNotice}</p>
           </div>
 
@@ -186,13 +186,13 @@ function Checkout() {
             ))}
           </ul>
           <p className="mt-6 flex items-baseline justify-between">
-            <span className="text-xs tracking-[0.14em] text-muted-foreground uppercase">{c.total}</span>
+            <span className="text-sm text-muted-foreground">{c.total}</span>
             <span className="font-serif text-3xl" dir="ltr">
               {price(cartTotal(cart.lines, products))}
             </span>
           </p>
-          <p className="mt-4 text-xs text-muted-foreground">{t.cart.shippingNote}</p>
-          <p className="mt-2 text-xs text-muted-foreground">{t.common.approxUsd}</p>
+          <p className="mt-4 text-sm text-muted-foreground">{t.cart.shippingNote}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{t.common.approxUsd}</p>
         </aside>
       </div>
     </div>

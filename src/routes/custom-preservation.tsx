@@ -69,9 +69,9 @@ function CustomPreservation() {
       {/* Starting price */}
       <section className="bg-navy text-background">
         <Reveal className="mx-auto max-w-4xl px-5 py-20 text-center md:px-10 md:py-24">
-          <p className="text-[0.72rem] tracking-[0.26em] text-gold uppercase">{c.priceEyebrow}</p>
+          <p className="text-sm text-gold">{c.priceEyebrow}</p>
           <h2 className="mt-5 text-4xl md:text-6xl">
-            {c.priceTitle} <span className="text-gold italic" dir="ltr">{price(450)}</span>
+            {c.priceTitle} <span className="text-gold" dir="ltr">{price(450)}</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl leading-relaxed text-background/70">
             {c.priceBody.replace("{min}", price(450)).replace("{max}", price(1200))}
@@ -173,7 +173,7 @@ function InquiryForm() {
 
   const failed = mutation.isError || mutation.data?.ok === false;
   const legend = "font-serif text-2xl";
-  const label = "block text-xs tracking-[0.14em] text-muted-foreground uppercase";
+  const label = "block text-sm text-muted-foreground";
 
   return (
     <form ref={formRef} onSubmit={onSubmit} className="space-y-14" noValidate={false}>
@@ -256,9 +256,9 @@ function InquiryForm() {
             multiple
             accept={REFERENCE_IMAGE_TYPES.join(",")}
             onChange={() => setFileError(null)}
-            className="mt-3 block w-full text-sm text-foreground normal-case tracking-normal file:me-4 file:cursor-pointer file:border file:border-navy file:bg-transparent file:px-4 file:py-2 file:text-xs file:tracking-[0.14em] file:text-navy file:uppercase"
+            className="mt-3 block w-full text-sm text-foreground normal-case tracking-normal file:me-4 file:cursor-pointer file:border file:border-navy file:bg-transparent file:px-4 file:py-2 file:text-sm file: file:text-navy file:uppercase"
           />
-          <span className="mt-2 block text-xs normal-case tracking-normal">{f.imagesHint}</span>
+          <span className="mt-2 block text-sm normal-case tracking-normal">{f.imagesHint}</span>
         </label>
         {fileError && (
           <p role="alert" className="text-sm text-destructive">

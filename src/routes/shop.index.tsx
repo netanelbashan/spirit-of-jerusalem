@@ -39,7 +39,7 @@ export const Route = createFileRoute("/shop/")({
 });
 
 function Shop() {
-  const { t } = useI18n();
+  const { t, currency } = useI18n();
   const { category, q } = Route.useSearch();
   const navigate = Route.useNavigate();
   const { data: products } = useSuspenseQuery(productsQuery);
@@ -56,7 +56,7 @@ function Shop() {
 
   const chip = (active: boolean) =>
     cn(
-      "cursor-pointer border px-4 py-2 text-xs tracking-[0.12em] uppercase transition-colors duration-500",
+      "min-h-11 cursor-pointer rounded-full border px-5 text-base transition-colors duration-200",
       active ? "border-navy bg-navy text-background" : "border-border hover:border-navy",
     );
 
@@ -74,7 +74,7 @@ function Shop() {
             >
               {t.categories.all}
             </button>
-            {CATEGORIES.map((item) => (
+            {CATEGORIES.filter((item) => item === category || products.some((product) => product.category === item)).map((item) => (
               <button
                 key={item}
                 type="button"
@@ -106,16 +106,19 @@ function Shop() {
           </label>
         </div>
 
-        <p className="mt-6 text-xs tracking-[0.14em] text-muted-foreground uppercase">
+        <p className="mt-6 text-sm text-muted-foreground">
           {t.shop.count.replace("{n}", String(visible.length))}
         </p>
 
         {visible.length === 0 ? (
-          <p className="py-28 text-center font-serif text-2xl text-muted-foreground italic">
-            {term ? t.shop.noMatch : t.shop.empty}
-          </p>
+          <div className="py-20 text-center">
+            <p className="mx-auto max-w-md font-serif text-2xl">{term ? t.shop.noMatch : t.shop.empty}</p>
+            <button type="button" className="btn btn-line mt-7" onClick={() => void navigate({ to: ".", search: {} })}>
+              {t.categories.all}
+            </button>
+          </div>
         ) : (
-          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
+          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
             {visible.map((product, index) => (
               <Reveal key={product.id} delay={(index % 3) * 120}>
                 <ProductCard product={product} />
@@ -123,7 +126,7 @@ function Shop() {
             ))}
           </div>
         )}
-        <p className="mt-16 text-xs text-muted-foreground">{t.common.approxUsd}</p>
+        {currency === "USD" && <p className="mt-16 text-sm text-muted-foreground">{t.common.approxUsd}</p>}
       </section>
       <Lookbook />
     </>

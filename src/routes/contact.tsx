@@ -49,7 +49,7 @@ function Contact() {
     });
   }
 
-  const label = "block text-xs tracking-[0.14em] text-muted-foreground uppercase";
+  const label = "block text-sm text-muted-foreground";
   const input = "field mt-1 text-foreground normal-case tracking-normal";
   const failed = mutation.isError || mutation.data?.ok === false;
 

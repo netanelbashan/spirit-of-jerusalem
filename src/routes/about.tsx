@@ -35,7 +35,7 @@ function About() {
               {paragraph}
             </p>
           ))}
-          <p className="mt-10 font-serif text-3xl text-gold-deep italic">Souvenir · Forever · Love</p>
+          <p className="mt-10 font-serif text-3xl text-gold-deep">Souvenir · Forever · Love</p>
         </Reveal>
       </section>
 

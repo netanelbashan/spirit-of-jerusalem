@@ -1,5 +1,5 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, notFound, type ErrorComponentProps } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
 import { ArrowLeft, Minus, Plus, ZoomIn } from "lucide-react";
 import { useState, type MouseEvent } from "react";
 import { toast } from "sonner";
@@ -44,7 +44,7 @@ function ProductNotFound() {
   const { t } = useI18n();
   return (
     <div className="px-5 py-32 text-center">
-      <p className="font-serif text-3xl italic">{t.shop.notFound}</p>
+      <p className="font-serif text-3xl">{t.shop.notFound}</p>
       <Link to="/shop" className="btn btn-line mt-8">
         {t.shop.back}
       </Link>
@@ -56,6 +56,7 @@ function ProductPage() {
   const { slug } = Route.useParams();
   const { t, locale, price } = useI18n();
   const cart = useCart();
+  const navigate = useNavigate();
   const { data: products } = useSuspenseQuery(productsQuery);
   const product = products.find((item) => item.slug === slug);
   const [active, setActive] = useState(0);
@@ -80,7 +81,7 @@ function ProductPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-8 md:px-10">
-      <Link to="/shop" className="link-line inline-flex items-center gap-2 text-xs tracking-[0.14em] uppercase">
+      <Link to="/shop" className="link-line inline-flex items-center gap-2 text-sm">
         <ArrowLeft className="size-4 rtl:rotate-180" strokeWidth={1.4} />
         {t.shop.back}
       </Link>
@@ -142,7 +143,7 @@ function ProductPage() {
           </p>
           <p className="mt-7 leading-relaxed text-muted-foreground">{productText(product, "description", locale)}</p>
 
-          <p className="mt-8 text-xs tracking-[0.14em] uppercase">
+          <p className="mt-8 text-sm">
             {soldOut ? t.common.soldOut : product.stock === 1 ? t.shop.onlyOne : t.shop.inStock.replace("{n}", String(product.stock))}
           </p>
 
@@ -178,7 +179,10 @@ function ProductPage() {
                 onClick={() => {
                   cart.add(product.id, quantity, product.stock);
                   setQuantity(1);
-                  toast(t.shop.added, { description: name });
+                  toast(t.shop.added, {
+                    description: name,
+                    action: { label: t.shop.viewBag, onClick: () => void navigate({ to: "/cart" }) },
+                  });
                 }}
               >
                 {t.shop.add}
@@ -186,7 +190,7 @@ function ProductPage() {
             </div>
           )}
           {inBag > 0 && (
-            <Link to="/cart" className="link-line mt-5 inline-block text-xs tracking-[0.14em] uppercase">
+            <Link to="/cart" className="link-line mt-5 inline-block text-sm">
               {t.shop.viewBag} ({inBag})
             </Link>
           )}
@@ -194,20 +198,20 @@ function ProductPage() {
           <dl className="mt-10 divide-y divide-border border-y border-border">
             {product.materials_en && (
               <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
-                <dt className="text-xs tracking-[0.14em] text-muted-foreground uppercase">{t.shop.materials}</dt>
+                <dt className="text-sm text-muted-foreground">{t.shop.materials}</dt>
                 <dd className="text-sm leading-relaxed">{productText(product, "materials", locale)}</dd>
               </div>
             )}
             {product.care_en && (
               <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
-                <dt className="text-xs tracking-[0.14em] text-muted-foreground uppercase">{t.shop.care}</dt>
+                <dt className="text-sm text-muted-foreground">{t.shop.care}</dt>
                 <dd className="text-sm leading-relaxed">{productText(product, "care", locale)}</dd>
               </div>
             )}
           </dl>
 
           <WhatsAppButton message={`${t.shop.askMessage}${name}`} className="mt-8" />
-          <p className="mt-6 text-xs text-muted-foreground">{t.common.approxUsd}</p>
+          <p className="mt-6 text-sm text-muted-foreground">{t.common.approxUsd}</p>
         </div>
       </div>
 

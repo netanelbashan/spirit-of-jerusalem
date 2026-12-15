@@ -31,7 +31,14 @@ export const plaqueSatin = { url: "/images/keepsake-plaque-satin.jpg" };
 export const bowl = { url: "/images/botanical-bowl.jpg" };
 export const necklaces = { url: "/images/necklace-collection.jpg" };
 
-export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, bowl, necklaces] as const;
+// Pendants cut out of their photographs, for the hanging display on the home page.
+export const botanicalTeardropCutout = { url: "/images/botanical-teardrop-cutout.webp", width: 720, height: 913 };
+export const goldLeafCutout = { url: "/images/gold-leaf-pendant-cutout.webp", width: 440, height: 640 };
+export const seaShoreCutout = { url: "/images/sea-shore-pendant-cutout.webp", width: 600, height: 800 };
+export const goldenSandCutout = { url: "/images/golden-sand-pendant-cutout.webp", width: 600, height: 627 };
+export const stoneTeardropCutout = { url: "/images/stone-teardrop-cutout.webp", width: 520, height: 690 };
+
+export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, bowl, necklaces, botanicalTeardropCutout, goldLeafCutout, seaShoreCutout, goldenSandCutout, stoneTeardropCutout] as const;
 
 // Resolve historical product URLs without changing shared data or older deployments.
 const legacyImages = new Map<string, string>([

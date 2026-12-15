@@ -18,7 +18,7 @@ export function ProductCard({ product }: { product: Product }) {
           />
         )}
         {soldOut && (
-          <span className="absolute start-3 top-3 bg-background/90 px-3 py-1 text-[0.62rem] tracking-[0.2em] uppercase">
+          <span className="absolute start-3 top-3 bg-background/90 px-3 py-1 text-sm">
             {t.common.soldOut}
           </span>
         )}
