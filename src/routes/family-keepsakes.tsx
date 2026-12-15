@@ -1,0 +1,124 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { KeepsakeDrawing } from "@/components/site/KeepsakeDrawing";
+import { PageHero } from "@/components/site/PageHero";
+import { ProcessSteps } from "@/components/site/ProcessSteps";
+import { Reveal } from "@/components/site/Reveal";
+import { WhatsAppButton } from "@/components/site/WhatsApp";
+import { useI18n } from "@/i18n";
+import { en } from "@/i18n/en";
+import { FAMILY_PIECES } from "@/lib/catalog";
+import { curingPieces, mouldsTeardrops } from "@/lib/images";
+
+export const Route = createFileRoute("/family-keepsakes")({
+  head: () => ({
+    meta: [
+      { title: en.family.metaTitle },
+      { name: "description", content: en.family.metaDescription },
+      { property: "og:title", content: en.family.metaTitle },
+      { property: "og:description", content: en.family.metaDescription },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: FamilyKeepsakes,
+});
+
+function FamilyKeepsakes() {
+  const { t } = useI18n();
+  const f = t.family;
+  return (
+    <>
+      <PageHero title={f.title} lead={f.lead} pendants="family">
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <Link to="/custom-preservation" hash="inquiry" className="btn btn-solid">
+            {f.cta}
+          </Link>
+          <WhatsAppButton message={f.waMessage} />
+        </div>
+      </PageHero>
+
+      <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+        <ul className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:gap-x-12 lg:gap-y-20">
+          {FAMILY_PIECES.map((piece, index) => {
+            const item = f.items[piece];
+            return (
+              <li key={piece} id={piece} className="scroll-mt-28">
+                <Reveal delay={(index % 2) * 80} className="flex h-full flex-col">
+                  <div className="flex justify-center bg-stone px-6 py-8">
+                    <KeepsakeDrawing piece={piece} className="max-w-64" />
+                  </div>
+                  <h2 className="mt-6 text-3xl md:text-4xl">{item.title}</h2>
+                  <p className="mt-3 text-lg leading-relaxed">{item.body}</p>
+                  <dl className="mt-5 space-y-4 border-t border-border pt-5">
+                    <div>
+                      <dt className="font-semibold">{f.ideasLabel}</dt>
+                      <dd className="mt-1 leading-relaxed text-muted-foreground">{item.ideas}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold">{f.keepLabel}</dt>
+                      <dd className="mt-1 leading-relaxed text-muted-foreground">{item.keep}</dd>
+                    </div>
+                  </dl>
+                  <div className="mt-auto pt-6">
+                    <Link
+                      to="/custom-preservation"
+                      search={{ piece }}
+                      hash="inquiry"
+                      className="btn btn-line"
+                    >
+                      {item.cta}
+                    </Link>
+                  </div>
+                </Reveal>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="mt-12 text-muted-foreground">{f.drawingNote}</p>
+      </section>
+
+      <section className="border-y border-border bg-card">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+          <Reveal>
+            <h2 className="text-4xl md:text-5xl">{f.benchTitle}</h2>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
+              {f.benchBody}
+            </p>
+          </Reveal>
+          <div className="grid grid-cols-[1.5fr_1fr] gap-4 md:gap-6">
+            <Reveal variant="img">
+              <img
+                src={curingPieces.url}
+                alt={f.benchAlts[0]}
+                loading="lazy"
+                width={1088}
+                height={725}
+                className="size-full object-cover"
+              />
+            </Reveal>
+            <Reveal variant="img" delay={100} className="aspect-[4/5]">
+              <img
+                src={mouldsTeardrops.url}
+                alt={f.benchAlts[1]}
+                loading="lazy"
+                width={1200}
+                height={1500}
+                className="size-full object-cover"
+              />
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 pt-14 md:px-10 md:pt-20">
+        <Reveal>
+          <h2 className="mb-10 text-4xl md:text-5xl">{t.home.processTitle}</h2>
+        </Reveal>
+        <ProcessSteps />
+        <Link to="/custom-preservation" hash="inquiry" className="btn btn-solid mt-12">
+          {f.cta}
+        </Link>
+      </section>
+    </>
+  );
+}

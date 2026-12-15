@@ -31,6 +31,9 @@ export function SiteFooter() {
           <Link to="/custom-preservation" className="link-line w-fit text-background/90">
             {t.nav.custom}
           </Link>
+          <Link to="/family-keepsakes" className="link-line w-fit text-background/90">
+            {t.nav.family}
+          </Link>
           <Link to="/shop" className="link-line w-fit text-background/90">
             {t.nav.shop}
           </Link>
@@ -56,7 +59,9 @@ export function SiteFooter() {
             className="link-line w-fit text-background/90"
           >
             WhatsApp{" "}
-            <span dir="ltr" className="whitespace-nowrap">{WHATSAPP_DISPLAY}</span>
+            <span dir="ltr" className="whitespace-nowrap">
+              {WHATSAPP_DISPLAY}
+            </span>
           </a>
         </nav>
       </div>

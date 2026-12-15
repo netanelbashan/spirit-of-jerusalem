@@ -17,6 +17,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomPreservationRouteImport } from './routes/custom-preservation'
+import { Route as FamilyKeepsakesRouteImport } from './routes/family-keepsakes'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ShippingReturnsRouteImport } from './routes/shipping-returns'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
@@ -63,6 +64,11 @@ const CustomPreservationRoute = CustomPreservationRouteImport.update({
   path: '/custom-preservation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FamilyKeepsakesRoute = FamilyKeepsakesRouteImport.update({
+  id: '/family-keepsakes',
+  path: '/family-keepsakes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
@@ -102,6 +108,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/custom-preservation': typeof CustomPreservationRoute
+  '/family-keepsakes': typeof FamilyKeepsakesRoute
   '/faq': typeof FaqRoute
   '/shipping-returns': typeof ShippingReturnsRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -117,6 +124,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/custom-preservation': typeof CustomPreservationRoute
+  '/family-keepsakes': typeof FamilyKeepsakesRoute
   '/faq': typeof FaqRoute
   '/shipping-returns': typeof ShippingReturnsRoute
   '/admin': typeof AuthenticatedAdminRoute
@@ -134,6 +142,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
   '/custom-preservation': typeof CustomPreservationRoute
+  '/family-keepsakes': typeof FamilyKeepsakesRoute
   '/faq': typeof FaqRoute
   '/shipping-returns': typeof ShippingReturnsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/custom-preservation'
+    | '/family-keepsakes'
     | '/faq'
     | '/shipping-returns'
     | '/admin'
@@ -166,6 +176,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/custom-preservation'
+    | '/family-keepsakes'
     | '/faq'
     | '/shipping-returns'
     | '/admin'
@@ -182,6 +193,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/contact'
     | '/custom-preservation'
+    | '/family-keepsakes'
     | '/faq'
     | '/shipping-returns'
     | '/_authenticated/admin'
@@ -199,6 +211,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
   CustomPreservationRoute: typeof CustomPreservationRoute
+  FamilyKeepsakesRoute: typeof FamilyKeepsakesRoute
   FaqRoute: typeof FaqRoute
   ShippingReturnsRoute: typeof ShippingReturnsRoute
   ShopSlugRoute: typeof ShopSlugRoute
@@ -262,6 +275,13 @@ declare module '@tanstack/react-router' {
       path: '/custom-preservation'
       fullPath: '/custom-preservation'
       preLoaderRoute: typeof CustomPreservationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/family-keepsakes': {
+      id: '/family-keepsakes'
+      path: '/family-keepsakes'
+      fullPath: '/family-keepsakes'
+      preLoaderRoute: typeof FamilyKeepsakesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/faq': {
@@ -329,6 +349,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
   CustomPreservationRoute: CustomPreservationRoute,
+  FamilyKeepsakesRoute: FamilyKeepsakesRoute,
   FaqRoute: FaqRoute,
   ShippingReturnsRoute: ShippingReturnsRoute,
   ShopSlugRoute: ShopSlugRoute,

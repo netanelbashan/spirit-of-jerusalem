@@ -10,6 +10,7 @@ import { QuestionList } from "@/components/site/QuestionList";
 import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
+import { FAMILY_PIECES, type FamilyPiece } from "@/lib/catalog";
 import { en } from "@/i18n/en";
 import { submitInquiry } from "@/lib/inquiries.functions";
 import {
@@ -19,6 +20,10 @@ import {
 } from "@/lib/shop.schemas";
 
 export const Route = createFileRoute("/custom-preservation")({
+  validateSearch: (search: Record<string, unknown>): { piece?: FamilyPiece } => {
+    const piece = FAMILY_PIECES.find((item) => item === search["piece"]);
+    return piece ? { piece } : {};
+  },
   head: () => ({
     meta: [
       { title: en.custom.metaTitle },
@@ -180,6 +185,14 @@ function CustomPreservation() {
 function InquiryForm() {
   const { t, locale } = useI18n();
   const f = t.custom.form;
+  const { piece } = Route.useSearch();
+  const chosen = piece && t.family.items[piece].title;
+  // "Something else" stays last.
+  const options = [
+    ...f.products.slice(0, -1),
+    ...FAMILY_PIECES.map((item) => t.family.items[item].title),
+    ...f.products.slice(-1),
+  ];
   const [fileError, setFileError] = useState<string | null>(null);
   const [fileNames, setFileNames] = useState<string[]>([]);
   const submit = useServerFn(submitInquiry);
@@ -296,12 +309,13 @@ function InquiryForm() {
         <fieldset>
           <legend className={label}>{f.product} *</legend>
           <div className="mt-3 flex flex-wrap gap-2.5">
-            {f.products.map((option) => (
+            {options.map((option) => (
               <label key={option} className="choice">
                 <input
                   type="radio"
                   name="desired_product"
                   value={option}
+                  defaultChecked={option === chosen}
                   required
                   className="pointer-events-none absolute inset-0 opacity-0"
                 />

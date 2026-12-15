@@ -23,6 +23,7 @@ export function SiteHeader() {
 
   const links = [
     { to: "/custom-preservation", label: t.nav.custom },
+    { to: "/family-keepsakes", label: t.nav.family },
     { to: "/shop", label: t.nav.shop },
     { to: "/about", label: t.nav.about },
     { to: "/faq", label: t.nav.faq },
@@ -101,7 +102,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          <nav className="hidden items-center gap-6 xl:flex" aria-label="Main">
             {links.map((link) => (
               <Link
                 key={link.to}
@@ -141,7 +142,7 @@ export function SiteHeader() {
                 <button
                   type="button"
                   aria-label={t.nav.menu}
-                  className="flex size-10 cursor-pointer items-center justify-center rounded-full hover:bg-secondary lg:hidden"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-full hover:bg-secondary xl:hidden"
                 >
                   <Menu className="size-5" strokeWidth={1.4} />
                 </button>

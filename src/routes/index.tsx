@@ -2,9 +2,10 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import { moulds, necklaces, plaqueWood, seaShore, shells } from "@/lib/images";
+import { jewelryTree, mouldsFlowers, mouldsTeardrops, necklaces, plaqueWood } from "@/lib/images";
 import { Sprig } from "@/components/site/Botanical";
 import { HangingPendants } from "@/components/site/HangingPendants";
+import { KeepsakeDrawing } from "@/components/site/KeepsakeDrawing";
 import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -12,7 +13,7 @@ import { WhyUs } from "@/components/site/WhyUs";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
-import { CATEGORIES, inStockFirst } from "@/lib/catalog";
+import { CATEGORIES, FAMILY_PIECES, inStockFirst } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 
 // The home route ships no og:image, so serve-time hosting can inject the
@@ -31,7 +32,9 @@ export const Route = createFileRoute("/")({
   }),
   component: Index,
   errorComponent: ({ error }: ErrorComponentProps) => (
-    <p className="px-5 py-32 text-center text-muted-foreground">{error instanceof Error ? error.message : "Something went wrong."}</p>
+    <p className="px-5 py-32 text-center text-muted-foreground">
+      {error instanceof Error ? error.message : "Something went wrong."}
+    </p>
   ),
   notFoundComponent: () => <p className="px-5 py-32 text-center">Not found</p>,
 });
@@ -47,24 +50,37 @@ const RANGES: Record<(typeof CATEGORIES)[number], [number, number]> = {
 function Index() {
   const { t, price } = useI18n();
   const { data: products } = useSuspenseQuery(productsQuery);
-  const featured = products.filter((product) => product.is_featured).sort(inStockFirst).slice(0, 4);
+  const featured = products
+    .filter((product) => product.is_featured)
+    .sort(inStockFirst)
+    .slice(0, 4);
 
   return (
     <>
       {/* Hero */}
       <section className="overflow-clip bg-stone">
         <div className="grid lg:ps-[max(0px,calc((100vw-80rem)/2))] lg:h-[min(50rem,calc(100svh-8rem))] lg:min-h-[36rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <HangingPendants set="home" products={products} className="h-[max(15.5rem,32svh)] max-h-80 lg:order-2 lg:h-full lg:max-h-none" />
+          <HangingPendants
+            set="home"
+            products={products}
+            className="h-[max(15.5rem,32svh)] max-h-80 lg:order-2 lg:h-full lg:max-h-none"
+          />
           <div className="relative z-10 px-5 pt-1 pb-10 md:px-10 lg:self-center lg:py-12">
             <h1 className="text-[clamp(2.75rem,5.1vw,5.75rem)] leading-[1.02]">
               {t.home.heroLines.map((line, index) => (
-                <span key={line} className="rise block" style={{ "--delay": `${index * 110}ms` } as CSSProperties}>
+                <span
+                  key={line}
+                  className="rise block"
+                  style={{ "--delay": `${index * 110}ms` } as CSSProperties}
+                >
                   {line}
                 </span>
               ))}
             </h1>
             <div className="rise" style={{ "--delay": "360ms" } as CSSProperties}>
-              <p className="mt-4 max-w-lg text-lg leading-relaxed md:mt-5 text-pretty md:text-xl">{t.home.lead}</p>
+              <p className="mt-4 max-w-lg text-lg leading-relaxed md:mt-5 text-pretty md:text-xl">
+                {t.home.lead}
+              </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link to="/custom-preservation" className="btn btn-solid sm:whitespace-nowrap">
                   {t.home.ctaCustom}
@@ -73,7 +89,9 @@ function Index() {
                   {t.home.ctaShop}
                 </Link>
               </div>
-              <p className="mt-5 text-base text-foreground/75">{t.home.heroNote.replace("{min}", price(450))}</p>
+              <p className="mt-5 text-base text-foreground/75">
+                {t.home.heroNote.replace("{min}", price(450))}
+              </p>
             </div>
           </div>
         </div>
@@ -91,15 +109,25 @@ function Index() {
               className="group flex h-full flex-col border border-border bg-card transition-[border-color] duration-500 hover:border-gold"
             >
               <div className="aspect-[4/3] overflow-hidden bg-secondary">
-                <img src={plaqueWood.url} alt="" loading="lazy" className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105" />
+                <img
+                  src={plaqueWood.url}
+                  alt=""
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
+                />
               </div>
               <div className="flex flex-1 flex-col p-8 md:p-10">
                 <p className="mb-4 text-sm text-gold-deep">{t.home.pathCustomLabel}</p>
                 <h3 className="text-3xl md:text-4xl">{t.home.pathCustomTitle}</h3>
-                <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathCustomBody}</p>
+                <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
+                  {t.home.pathCustomBody}
+                </p>
                 <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium">
                   {t.home.pathCustomCta}
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+                  <ArrowRight
+                    className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
             </Link>
@@ -110,15 +138,25 @@ function Index() {
               className="group flex h-full flex-col border border-border bg-card transition-[border-color] duration-500 hover:border-gold"
             >
               <div className="aspect-[4/3] overflow-hidden bg-secondary">
-                <img src={seaShore.url} alt="" loading="lazy" className="size-full object-cover object-[50%_85%] transition-transform duration-[1600ms] ease-out group-hover:scale-105" />
+                <img
+                  src={jewelryTree.url}
+                  alt=""
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
+                />
               </div>
               <div className="flex flex-1 flex-col p-8 md:p-10">
                 <p className="mb-4 text-sm text-gold-deep">{t.home.pathShopLabel}</p>
                 <h3 className="text-3xl md:text-4xl">{t.home.pathShopTitle}</h3>
-                <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathShopBody}</p>
+                <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
+                  {t.home.pathShopBody}
+                </p>
                 <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium">
                   {t.home.pathShopCta}
-                  <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" aria-hidden="true" />
+                  <ArrowRight
+                    className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                    aria-hidden="true"
+                  />
                 </span>
               </div>
             </Link>
@@ -147,6 +185,36 @@ function Index() {
           </div>
         </section>
       )}
+
+      {/* Family keepsakes */}
+      <section className="bg-stone">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+          <Reveal>
+            <h2 className="text-4xl md:text-5xl">{t.family.homeTitle}</h2>
+            <p className="mt-4 max-w-md text-lg leading-relaxed">{t.family.homeBody}</p>
+            <Link to="/family-keepsakes" className="btn btn-solid mt-7">
+              {t.family.homeCta}
+            </Link>
+          </Reveal>
+          <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4">
+            {FAMILY_PIECES.map((piece, index) => (
+              <li key={piece}>
+                <Reveal delay={index * 80}>
+                  <Link to="/family-keepsakes" hash={piece} className="group block text-center">
+                    <KeepsakeDrawing
+                      piece={piece}
+                      className="transition-transform duration-300 group-hover:-translate-y-1"
+                    />
+                    <span className="mt-3 block font-serif text-xl leading-snug group-hover:text-gold-deep">
+                      {t.family.items[piece].title}
+                    </span>
+                  </Link>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <WhyUs />
 
@@ -184,7 +252,8 @@ function Index() {
                           className="col-start-2 row-start-1 text-sm whitespace-nowrap text-background/80 md:col-start-3"
                           dir="ltr"
                         >
-                          {category === "keepsakes" || products.some((product) => product.category === category)
+                          {category === "keepsakes" ||
+                          products.some((product) => product.category === category)
                             ? `${price(RANGES[category][0])}–${price(RANGES[category][1])}${category === "keepsakes" ? "+" : ""}`
                             : t.home.collectionSoon}
                         </span>
@@ -227,17 +296,33 @@ function Index() {
           <Reveal>
             <p className="eyebrow">{t.home.studioEyebrow}</p>
             <h2 className="mt-4 text-4xl md:text-6xl">{t.home.studioTitle}</h2>
-            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">{t.home.studioBody}</p>
+            <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">
+              {t.home.studioBody}
+            </p>
             <Link to="/about" className="btn btn-line mt-9">
               {t.nav.about}
             </Link>
           </Reveal>
           <div className="grid grid-cols-5 items-end gap-4">
             <Reveal variant="img" className="col-span-3 aspect-[8/5]">
-              <img src={moulds.url} alt={t.home.studioEyebrow} loading="lazy" width={1600} height={1000} className="size-full object-cover" />
+              <img
+                src={mouldsFlowers.url}
+                alt={t.home.studioEyebrow}
+                loading="lazy"
+                width={1600}
+                height={1000}
+                className="size-full object-cover"
+              />
             </Reveal>
             <Reveal variant="img" delay={200} className="col-span-2 aspect-[3/4]">
-              <img src={shells.url} alt={t.home.studioEyebrow} loading="lazy" width={1200} height={1600} className="size-full object-cover" />
+              <img
+                src={mouldsTeardrops.url}
+                alt={t.home.studioEyebrow}
+                loading="lazy"
+                width={1200}
+                height={1600}
+                className="size-full object-cover"
+              />
             </Reveal>
           </div>
         </div>
@@ -247,7 +332,9 @@ function Index() {
       <section className="mx-auto mt-20 max-w-7xl px-5 md:mt-28 md:px-10">
         <Reveal className="bg-turquoise-soft/45 rounded-3xl px-6 py-14 text-center md:py-20">
           <Sprig className="mx-auto text-gold-deep" />
-          <h2 className="mx-auto mt-6 max-w-3xl text-5xl leading-tight text-balance md:text-7xl">{t.home.finalTitle}</h2>
+          <h2 className="mx-auto mt-6 max-w-3xl text-5xl leading-tight text-balance md:text-7xl">
+            {t.home.finalTitle}
+          </h2>
           <p className="mx-auto mt-6 max-w-md text-muted-foreground">{t.home.finalBody}</p>
           <div className="mt-10 flex flex-wrap justify-center gap-4">
             <Link to="/custom-preservation" className="btn btn-solid">

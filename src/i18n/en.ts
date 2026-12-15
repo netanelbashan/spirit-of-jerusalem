@@ -2,6 +2,7 @@ export const en = {
   nav: {
     home: "Home",
     custom: "Custom Preservation",
+    family: "Family Keepsakes",
     shop: "Boutique",
     about: "The Artist",
     faq: "FAQ & Care",
@@ -153,6 +154,10 @@ export const en = {
         title: "Personalized Candlesticks & Mezuzahs",
         body: "Judaica for your home that carries your flowers, your glass, your story.",
       },
+      {
+        title: "Family Keepsakes",
+        body: "Chalaka hair, baby teeth, trip mementos, and the ultrasound with the hospital bracelet.",
+      },
     ],
     priceEyebrow: "Starting prices",
     priceTitle: "Custom pieces begin at",
@@ -233,6 +238,54 @@ export const en = {
       fileType: "Images must be JPG, PNG or WebP.",
     },
   },
+  family: {
+    metaTitle: "Family Keepsakes — Spirit of Jerusalem",
+    metaDescription:
+      "First haircut (chalaka) hair, baby teeth, family trip mementos, and ultrasound pictures with the hospital bracelet, kept by hand in clear resin.",
+    title: "The first of everything",
+    lead: "Hair from the chalaka, a baby tooth, shells from a family trip, the ultrasound picture beside the hospital bracelet. Small things that are easy to lose, kept in clear resin.",
+    cta: "Tell us what you kept",
+    waMessage: "Hello, I would like to ask about a family keepsake.",
+    ideasLabel: "What it can become",
+    keepLabel: "Until it reaches us",
+    items: {
+      hair: {
+        title: "Hair from the chalaka",
+        body: "One lock from the first haircut, tied with a thin thread and held in clear resin.",
+        ideas: "A pendant for a mother or grandmother, a keyring, a block with a name and date.",
+        keep: "Tie the lock with thread, make sure it is dry, and keep it in a paper envelope.",
+        cta: "Start with chalaka hair",
+      },
+      teeth: {
+        title: "Baby teeth",
+        body: "The first tooth that fell out, or a small collection of them, instead of a box forgotten in a drawer.",
+        ideas: "A small heart with one tooth, a pendant, a block that holds them all.",
+        keep: "Rinse with water, dry well, and keep in a small rigid box.",
+        cta: "Start with baby teeth",
+      },
+      trip: {
+        title: "Family trip mementos",
+        body: "Sand from the beach, a shell, a small stone, a flower dried inside a book, an entry ticket. A whole trip you can hold.",
+        ideas: "A sea and sand pendant, a bookmark, coasters, a small tray.",
+        keep: "Collect only where it is allowed, dry everything before packing, and write down where each thing came from.",
+        cta: "Start with a family trip",
+      },
+      ultrasound: {
+        title: "Ultrasound and hospital bracelet",
+        body: "The first picture and the first bracelet, side by side in one piece.",
+        ideas: "A standing block, a resin frame, a small plaque for the child's room.",
+        keep: "Ultrasound pictures are often printed on thermal paper, which fades over the years. Photograph or scan yours now and send us a copy. Tell us if there are details on the bracelet you would like hidden.",
+        cta: "Start with an ultrasound",
+      },
+    },
+    drawingNote: "The drawings show ideas. We plan the piece itself together with you.",
+    benchTitle: "Made on the same workbench",
+    benchBody: "These are pieces from the studio while they are being made: shells, sand, petals and small stones, each placed by hand before the resin sets.",
+    benchAlts: ["Dozens of small resin pieces with shells, sand and petals laid out on paper", "Teardrop pendants with dried flowers and stones curing in a mould"],
+    homeTitle: "From the first years",
+    homeBody: "Chalaka hair, baby teeth, family trips, and the ultrasound beside the hospital bracelet.",
+    homeCta: "See family keepsakes",
+  },
   shop: {
     metaTitle: "The Boutique — Spirit of Jerusalem",
     metaDescription:
@@ -249,6 +302,10 @@ export const en = {
     lookBody: "These are not listed in the boutique. If one speaks to you, write to us and we will tell you whether it is available or can be made for you.",
     lookAsk: "Ask on WhatsApp",
     look: {
+      bookmarks: "Resin bookmarks with tassels",
+      petalBlock: "Petal and gold leaf block",
+      goldFlowers: "Flower and gold leaf jewelry",
+      roseHearts: "Rose-toned hearts",
       botanicalTeardrop: "Wildflower and sand teardrop",
       goldLeaf: "Gold leaf and stone pendant",
       seaShoreEarrings: "Sea and shore earrings",
@@ -328,7 +385,8 @@ export const en = {
       "Here, wedding memories — a bridal bouquet, the glass broken under the chuppah, an invitation, a photograph — are gathered with the natural elements of Israel and transformed, by hand, into timeless keepsakes, jewelry and Judaica.",
       "Three words guide every piece that leaves the workbench: Souvenir, Forever, Love.",
     ],
-    photosTitle: "From the workbench",
+    stallAlt: "The Spirit of Jerusalem stall at an outdoor fair",
+    benchAlts: ["Resin pieces with flowers, shells and sand curing in moulds", "Shells and beads laid in a mould before pouring"],
   },
   faq: {
     metaTitle: "FAQ & Care Guide — Spirit of Jerusalem",
@@ -339,7 +397,7 @@ export const en = {
     items: [
       {
         q: "What can be preserved?",
-        a: "Chuppah glass, bridal bouquets and dried flowers, wedding invitations, photographs, and natural elements such as sand, shells and petals.",
+        a: "Chuppah glass, bridal bouquets and dried flowers, wedding invitations, photographs, and natural elements such as sand, shells and petals. We also keep family mementos: first haircut hair, baby teeth, ultrasound pictures and hospital bracelets.",
       },
       {
         q: "How does a custom piece begin?",

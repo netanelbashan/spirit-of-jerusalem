@@ -7,6 +7,10 @@ export function isCategory(value: string): value is Category {
   return (CATEGORIES as readonly string[]).includes(value);
 }
 
+/** Family keepsakes, in page order. Also used in links that preselect the inquiry form. */
+export const FAMILY_PIECES = ["hair", "teeth", "trip", "ultrasound"] as const;
+export type FamilyPiece = (typeof FAMILY_PIECES)[number];
+
 export interface Product {
   id: string;
   slug: string;

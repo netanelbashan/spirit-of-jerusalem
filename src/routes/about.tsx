@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { collection, moulds, shells } from "@/lib/images";
+import { mouldsFlowers, shellsInMould, stall } from "@/lib/images";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { useI18n } from "@/i18n";
@@ -27,11 +27,20 @@ function About() {
       <PageHero title={a.title} lead={a.lead} pendants="about" />
       <section className="mx-auto mt-14 grid max-w-7xl items-center gap-10 px-5 md:mt-20 md:px-10 lg:grid-cols-2 lg:gap-20">
         <Reveal variant="img" className="aspect-square">
-          <img src={collection.url} alt={t.categories.jewelry.name} width={1599} height={1600} className="size-full object-cover" />
+          <img
+            src={stall.url}
+            alt={a.stallAlt}
+            width={1200}
+            height={1200}
+            className="size-full object-cover"
+          />
         </Reveal>
         <Reveal>
           {a.body.map((paragraph) => (
-            <p key={paragraph} className="mb-6 font-serif text-2xl leading-relaxed md:text-3xl md:leading-relaxed">
+            <p
+              key={paragraph}
+              className="mb-6 font-serif text-2xl leading-relaxed md:text-3xl md:leading-relaxed"
+            >
               {paragraph}
             </p>
           ))}
@@ -56,10 +65,24 @@ function About() {
         </Reveal>
         <div className="mt-10 grid gap-4 sm:grid-cols-[1.9fr_1fr] md:gap-6">
           <Reveal variant="img" className="aspect-[8/5] sm:aspect-auto">
-            <img src={moulds.url} alt={a.photosTitle} loading="lazy" width={1600} height={1000} className="size-full object-cover" />
+            <img
+              src={mouldsFlowers.url}
+              alt={a.benchAlts[0]}
+              loading="lazy"
+              width={1600}
+              height={1000}
+              className="size-full object-cover"
+            />
           </Reveal>
           <Reveal variant="img" delay={100} className="aspect-[4/5]">
-            <img src={shells.url} alt={a.photosTitle} loading="lazy" width={1200} height={1600} className="size-full object-cover" />
+            <img
+              src={shellsInMould.url}
+              alt={a.benchAlts[1]}
+              loading="lazy"
+              width={1200}
+              height={1600}
+              className="size-full object-cover"
+            />
           </Reveal>
         </div>
         <div className="mt-12 flex flex-col gap-3 sm:flex-row">

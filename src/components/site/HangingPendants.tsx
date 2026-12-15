@@ -79,6 +79,10 @@ const SETS = {
     { ...seaShore, wide: [28, 14, 46], narrow: null },
     { ...goldLeaf, wide: [70, 26, 44], narrow: [50, 14, 72] },
   ],
+  family: [
+    { ...seaShore, wide: [28, 34, 42], narrow: null },
+    { ...teardrop, wide: [70, 10, 60], narrow: [50, 12, 88] },
+  ],
   shipping: [
     { ...diamond, wide: [28, 30, 44], narrow: null },
     { ...stones, wide: [70, 12, 54], narrow: [50, 10, 80] },

@@ -5,6 +5,10 @@ import { whatsappLink } from "@/lib/site";
 import { Reveal } from "./Reveal";
 
 const PIECES = [
+  "bookmarks",
+  "petalBlock",
+  "goldFlowers",
+  "roseHearts",
   "botanicalTeardrop",
   "goldLeaf",
   "seaShoreEarrings",
