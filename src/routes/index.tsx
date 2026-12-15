@@ -5,13 +5,14 @@ import { ArrowRight } from "lucide-react";
 import { moulds, necklaces, plaqueWood, seaShore, shells } from "@/lib/images";
 import { Sprig } from "@/components/site/Botanical";
 import { HangingPendants } from "@/components/site/HangingPendants";
+import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
 import { WhyUs } from "@/components/site/WhyUs";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
-import { CATEGORIES } from "@/lib/catalog";
+import { CATEGORIES, inStockFirst } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 
 // The home route ships no og:image, so serve-time hosting can inject the
@@ -46,14 +47,14 @@ const RANGES: Record<(typeof CATEGORIES)[number], [number, number]> = {
 function Index() {
   const { t, price } = useI18n();
   const { data: products } = useSuspenseQuery(productsQuery);
-  const featured = products.filter((product) => product.is_featured).slice(0, 4);
+  const featured = products.filter((product) => product.is_featured).sort(inStockFirst).slice(0, 4);
 
   return (
     <>
       {/* Hero */}
       <section className="overflow-clip bg-stone">
         <div className="grid lg:ps-[max(0px,calc((100vw-80rem)/2))] lg:h-[min(50rem,calc(100svh-8rem))] lg:min-h-[36rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <HangingPendants products={products} className="h-[max(15.5rem,32svh)] max-h-80 lg:order-2 lg:h-full lg:max-h-none" />
+          <HangingPendants set="home" products={products} className="h-[max(15.5rem,32svh)] max-h-80 lg:order-2 lg:h-full lg:max-h-none" />
           <div className="relative z-10 px-5 pt-1 pb-10 md:px-10 lg:self-center lg:py-12">
             <h1 className="text-[clamp(2.75rem,5.1vw,5.75rem)] leading-[1.02]">
               {t.home.heroLines.map((line, index) => (
@@ -79,9 +80,9 @@ function Index() {
       </section>
 
       {/* Two experiences */}
-      <section className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
         <Reveal>
-          <p className="eyebrow">{t.home.pathsEyebrow}</p>
+          <h2 className="text-4xl md:text-5xl">{t.home.pathsEyebrow}</h2>
         </Reveal>
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           <Reveal className="h-full">
@@ -94,7 +95,7 @@ function Index() {
               </div>
               <div className="flex flex-1 flex-col p-8 md:p-10">
                 <p className="mb-4 text-sm text-gold-deep">{t.home.pathCustomLabel}</p>
-                <h2 className="text-4xl md:text-5xl">{t.home.pathCustomTitle}</h2>
+                <h3 className="text-3xl md:text-4xl">{t.home.pathCustomTitle}</h3>
                 <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathCustomBody}</p>
                 <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium">
                   {t.home.pathCustomCta}
@@ -113,7 +114,7 @@ function Index() {
               </div>
               <div className="flex flex-1 flex-col p-8 md:p-10">
                 <p className="mb-4 text-sm text-gold-deep">{t.home.pathShopLabel}</p>
-                <h2 className="text-4xl md:text-5xl">{t.home.pathShopTitle}</h2>
+                <h3 className="text-3xl md:text-4xl">{t.home.pathShopTitle}</h3>
                 <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">{t.home.pathShopBody}</p>
                 <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium">
                   {t.home.pathShopCta}
@@ -127,11 +128,11 @@ function Index() {
 
       {/* Featured pieces */}
       {featured.length > 0 && (
-        <section className="mx-auto max-w-7xl px-5 pb-24 md:px-10 md:pb-32">
+        <section className="mx-auto max-w-7xl px-5 pb-16 md:px-10 md:pb-24">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <p className="eyebrow">{t.home.featuredEyebrow}</p>
-              <h2 className="mt-4 max-w-xl text-4xl md:text-5xl">{t.home.featuredTitle}</h2>
+              <h2 className="mt-4 text-4xl md:text-5xl">{t.home.featuredTitle}</h2>
             </div>
             <Link to="/shop" className="link-line pb-1 text-sm">
               {t.home.featuredAll}
@@ -159,7 +160,7 @@ function Index() {
           loading="lazy"
           className="h-[56vw] max-h-[52rem] min-h-72 w-full object-cover object-bottom"
         />
-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-24">
+        <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
           <Reveal>
             <p className="text-sm text-gold">{t.home.collectionsEyebrow}</p>
             <h2 className="mt-4 max-w-2xl text-4xl md:text-6xl">{t.home.collectionsTitle}</h2>
@@ -208,33 +209,20 @@ function Index() {
 
       {/* Process */}
       <section className="border-y border-border bg-card">
-        <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-20">
           <Reveal className="text-center">
             <p className="eyebrow">{t.home.processEyebrow}</p>
             <h2 className="mt-4 text-4xl md:text-6xl">{t.home.processTitle}</h2>
             <Sprig className="mx-auto mt-6" />
           </Reveal>
-          <ol className="mt-16 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {t.home.process.map((step, index) => (
-              <li key={step.title}>
-                <Reveal delay={index * 150}>
-                  <div className="flex items-center gap-4">
-                    <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-gold font-serif text-xl text-gold-deep">
-                      {index + 1}
-                    </span>
-                    <span className="h-px flex-1 bg-border" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-6 text-2xl">{step.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+          <div className="mt-12">
+            <ProcessSteps />
+          </div>
         </div>
       </section>
 
       {/* Studio */}
-      <section className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
+      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <Reveal>
             <p className="eyebrow">{t.home.studioEyebrow}</p>
@@ -255,26 +243,9 @@ function Index() {
         </div>
       </section>
 
-      {/* Souvenir · Forever · Love */}
-      <section className="border-y border-border bg-card">
-        <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
-          <Reveal>
-            <p className="eyebrow text-center">{t.home.valuesEyebrow}</p>
-          </Reveal>
-          <div className="mt-14 grid gap-14 md:grid-cols-3 md:gap-10">
-            {t.home.values.map((value, index) => (
-              <Reveal key={value.title} delay={index * 160} className="text-center">
-                <h2 className="mt-3 text-5xl md:text-6xl">{value.title}</h2>
-                <p className="mx-auto mt-5 max-w-xs leading-relaxed text-muted-foreground">{value.body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Final call */}
       <section className="mx-auto mt-20 max-w-7xl px-5 md:mt-28 md:px-10">
-        <Reveal className="bg-turquoise-soft/45 px-6 py-20 text-center md:py-28">
+        <Reveal className="bg-turquoise-soft/45 rounded-3xl px-6 py-14 text-center md:py-20">
           <Sprig className="mx-auto text-gold-deep" />
           <h2 className="mx-auto mt-6 max-w-3xl text-5xl leading-tight text-balance md:text-7xl">{t.home.finalTitle}</h2>
           <p className="mx-auto mt-6 max-w-md text-muted-foreground">{t.home.finalBody}</p>

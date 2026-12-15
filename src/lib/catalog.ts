@@ -50,3 +50,8 @@ export function cartTotal(lines: CartLine[], products: Pick<Product, "id" | "pri
     return sum + product.price_ils * Math.min(line.quantity, product.stock);
   }, 0);
 }
+
+/** Sort helper: pieces that can be bought come before sold-out ones; otherwise order is kept. */
+export function inStockFirst(a: Pick<Product, "stock">, b: Pick<Product, "stock">): number {
+  return Number(b.stock > 0) - Number(a.stock > 0);
+}

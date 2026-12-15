@@ -7,7 +7,7 @@ import { Lookbook } from "@/components/site/Lookbook";
 import { Reveal } from "@/components/site/Reveal";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
-import { CATEGORIES, isCategory } from "@/lib/catalog";
+import { CATEGORIES, inStockFirst, isCategory } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +33,9 @@ export const Route = createFileRoute("/shop/")({
   }),
   component: Shop,
   errorComponent: ({ error }: ErrorComponentProps) => (
-    <p className="px-5 py-32 text-center text-muted-foreground">{error instanceof Error ? error.message : "Something went wrong."}</p>
+    <p className="px-5 py-32 text-center text-muted-foreground">
+      {error instanceof Error ? error.message : "Something went wrong."}
+    </p>
   ),
   notFoundComponent: () => <p className="px-5 py-32 text-center">Not found</p>,
 });
@@ -44,15 +46,30 @@ function Shop() {
   const navigate = Route.useNavigate();
   const { data: products } = useSuspenseQuery(productsQuery);
 
+  // With a small collection, filters and search only get in the way.
+  const filters = CATEGORIES.filter(
+    (item) => item === category || products.some((product) => product.category === item),
+  );
+  const searchable = products.length > 8 || q !== undefined;
+
   const term = (q ?? "").trim().toLowerCase();
-  const visible = products.filter((product) => {
-    if (category && product.category !== category) return false;
-    if (!term) return true;
-    return [product.name_en, product.name_he, product.description_en, product.description_he, product.materials_en, product.materials_he]
-      .join(" ")
-      .toLowerCase()
-      .includes(term);
-  });
+  const visible = products
+    .filter((product) => {
+      if (category && product.category !== category) return false;
+      if (!term) return true;
+      return [
+        product.name_en,
+        product.name_he,
+        product.description_en,
+        product.description_he,
+        product.materials_en,
+        product.materials_he,
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(term);
+    })
+    .sort(inStockFirst);
 
   const chip = (active: boolean) =>
     cn(
@@ -62,63 +79,88 @@ function Shop() {
 
   return (
     <>
-      <PageHero eyebrow={t.shop.eyebrow} title={t.shop.title} lead={t.shop.lead} />
-      <section className="mx-auto max-w-7xl px-5 md:px-10">
-        <div className="flex flex-col gap-6 border-y border-border py-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t.home.collectionsEyebrow}>
-            <button
-              type="button"
-              aria-pressed={!category}
-              className={chip(!category)}
-              onClick={() => void navigate({ to: ".", search: (prev) => ({ ...(prev.q ? { q: prev.q } : {}) }) })}
-            >
-              {t.categories.all}
-            </button>
-            {CATEGORIES.filter((item) => item === category || products.some((product) => product.category === item)).map((item) => (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={category === item}
-                className={chip(category === item)}
-                onClick={() => void navigate({ to: ".", search: (prev) => ({ ...prev, category: item }) })}
+      <PageHero title={t.shop.title} lead={t.shop.lead} pendants="shop" />
+      <section className="mx-auto mt-10 max-w-7xl px-5 md:mt-14 md:px-10">
+        {(filters.length > 1 || searchable) && (
+          <div className="flex flex-col gap-6 pb-8 lg:flex-row lg:items-center lg:justify-between">
+            {filters.length > 1 && (
+              <div
+                className="flex flex-wrap gap-2"
+                role="group"
+                aria-label={t.home.collectionsEyebrow}
               >
-                {t.categories[item].name}
-              </button>
-            ))}
+                <button
+                  type="button"
+                  aria-pressed={!category}
+                  className={chip(!category)}
+                  onClick={() =>
+                    void navigate({
+                      to: ".",
+                      search: (prev) => ({ ...(prev.q ? { q: prev.q } : {}) }),
+                    })
+                  }
+                >
+                  {t.categories.all}
+                </button>
+                {filters.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={category === item}
+                    className={chip(category === item)}
+                    onClick={() =>
+                      void navigate({ to: ".", search: (prev) => ({ ...prev, category: item }) })
+                    }
+                  >
+                    {t.categories[item].name}
+                  </button>
+                ))}
+              </div>
+            )}
+            {searchable && (
+              <label className="relative block w-full lg:w-72">
+                <span className="sr-only">{t.shop.search}</span>
+                <Search
+                  className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                  strokeWidth={1.4}
+                />
+                <input
+                  type="search"
+                  value={q ?? ""}
+                  placeholder={t.shop.search}
+                  className="field ps-11"
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    void navigate({
+                      to: ".",
+                      replace: true,
+                      search: (prev) => ({
+                        ...(prev.category ? { category: prev.category } : {}),
+                        ...(value ? { q: value } : {}),
+                      }),
+                    });
+                  }}
+                />
+              </label>
+            )}
           </div>
-          <label className="relative block w-full lg:w-72">
-            <span className="sr-only">{t.shop.search}</span>
-            <Search className="pointer-events-none absolute start-0 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" strokeWidth={1.4} />
-            <input
-              type="search"
-              value={q ?? ""}
-              placeholder={t.shop.search}
-              className="field ps-7"
-              onChange={(event) => {
-                const value = event.target.value;
-                void navigate({
-                  to: ".",
-                  replace: true,
-                  search: (prev) => ({ ...(prev.category ? { category: prev.category } : {}), ...(value ? { q: value } : {}) }),
-                });
-              }}
-            />
-          </label>
-        </div>
-
-        <p className="mt-6 text-sm text-muted-foreground">
-          {t.shop.count.replace("{n}", String(visible.length))}
-        </p>
+        )}
 
         {visible.length === 0 ? (
           <div className="py-20 text-center">
-            <p className="mx-auto max-w-md font-serif text-2xl">{term ? t.shop.noMatch : t.shop.empty}</p>
-            <button type="button" className="btn btn-line mt-7" onClick={() => void navigate({ to: ".", search: {} })}>
+            <p className="mx-auto max-w-md font-serif text-2xl">
+              {term ? t.shop.noMatch : t.shop.empty}
+            </p>
+            <button
+              type="button"
+              className="btn btn-line mt-7"
+              onClick={() => void navigate({ to: ".", search: {} })}
+            >
               {t.categories.all}
             </button>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-4 lg:gap-x-8">
             {visible.map((product, index) => (
               <Reveal key={product.id} delay={(index % 3) * 120}>
                 <ProductCard product={product} />
@@ -126,7 +168,9 @@ function Shop() {
             ))}
           </div>
         )}
-        {currency === "USD" && <p className="mt-16 text-sm text-muted-foreground">{t.common.approxUsd}</p>}
+        {currency === "USD" && (
+          <p className="mt-16 text-sm text-muted-foreground">{t.common.approxUsd}</p>
+        )}
       </section>
       <Lookbook />
     </>

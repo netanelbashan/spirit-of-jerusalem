@@ -33,7 +33,9 @@ function Checkout() {
   const queryClient = useQueryClient();
   const { data: products } = useQuery(productsQuery);
   const place = useServerFn(placeOrder);
-  const [confirmed, setConfirmed] = useState<{ orderNumber: string; totalIls: number } | null>(null);
+  const [confirmed, setConfirmed] = useState<{ orderNumber: string; totalIls: number } | null>(
+    null,
+  );
 
   const mutation = useMutation({
     mutationFn: (data: OrderInput) => place({ data }),
@@ -51,9 +53,11 @@ function Checkout() {
       <div role="status" className="mx-auto max-w-2xl px-5 py-28 text-center md:px-10">
         <Sprig className="mx-auto" />
         <h1 className="mt-6 text-5xl md:text-6xl">{c.successTitle}</h1>
-        <p className="mt-6 leading-relaxed text-muted-foreground">{c.successBody.replace("{n}", confirmed.orderNumber)}</p>
-        <p className="mt-4 font-serif text-3xl" dir="ltr">
-          {price(confirmed.totalIls)}
+        <p className="mt-6 leading-relaxed text-muted-foreground">
+          {c.successBody.replace("{n}", confirmed.orderNumber)}
+        </p>
+        <p className="mt-4 font-serif text-3xl">
+          <span dir="ltr">{price(confirmed.totalIls)}</span>
         </p>
         <Link to="/shop" className="btn btn-line mt-10">
           {c.backToShop}
@@ -68,7 +72,9 @@ function Checkout() {
 
   const lines = cart.lines.flatMap((line) => {
     const product = products.find((item) => item.id === line.productId);
-    return product && product.stock > 0 ? [{ product, quantity: Math.min(line.quantity, product.stock) }] : [];
+    return product && product.stock > 0
+      ? [{ product, quantity: Math.min(line.quantity, product.stock) }]
+      : [];
   });
 
   if (lines.length === 0) {
@@ -106,50 +112,94 @@ function Checkout() {
     });
   }
 
-  const label = "block text-sm text-muted-foreground";
-  const input = "field mt-1 text-foreground normal-case tracking-normal";
-  const problem = mutation.data && !mutation.data.ok ? mutation.data.reason : mutation.isError ? "failed" : null;
+  const label = "field-label";
+  const input = "field mt-2";
+  const problem =
+    mutation.data && !mutation.data.ok ? mutation.data.reason : mutation.isError ? "failed" : null;
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-16 md:px-10 md:pt-24">
+    <div className="mx-auto max-w-7xl px-5 pt-10 md:px-10 md:pt-14">
       <h1 className="text-5xl md:text-6xl">{c.title}</h1>
-      <div className="mt-12 grid gap-16 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20">
-        <form onSubmit={onSubmit} className="space-y-12">
-          <fieldset className="space-y-7">
-            <legend className="font-serif text-2xl">{c.contact}</legend>
+      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16">
+        <form onSubmit={onSubmit} className="space-y-10">
+          <fieldset className="space-y-5">
+            <legend className="mb-5 font-serif text-3xl">{c.contact}</legend>
             <label className={label}>
               {c.name} *
               <input name="name" required maxLength={120} autoComplete="name" className={input} />
             </label>
-            <div className="grid gap-7 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2">
               <label className={label}>
                 {c.email} *
-                <input name="email" type="email" required maxLength={255} autoComplete="email" dir="ltr" className={input} />
+                <input
+                  name="email"
+                  type="email"
+                  required
+                  maxLength={255}
+                  autoComplete="email"
+                  dir="ltr"
+                  className={input}
+                />
               </label>
               <label className={label}>
                 {c.phone} *
-                <input name="phone" type="tel" required minLength={5} maxLength={40} autoComplete="tel" dir="ltr" className={input} />
+                <input
+                  name="phone"
+                  type="tel"
+                  required
+                  minLength={5}
+                  maxLength={40}
+                  autoComplete="tel"
+                  dir="ltr"
+                  className={input}
+                />
               </label>
             </div>
           </fieldset>
-          <fieldset className="space-y-7">
-            <legend className="font-serif text-2xl">{c.delivery}</legend>
+          <fieldset className="space-y-5">
+            <legend className="mb-5 font-serif text-3xl">{c.delivery}</legend>
             <label className={label}>
               {c.address} *
-              <input name="address_line" required maxLength={200} autoComplete="street-address" className={input} />
+              <input
+                name="address_line"
+                required
+                maxLength={200}
+                autoComplete="street-address"
+                className={input}
+              />
             </label>
-            <div className="grid gap-7 sm:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-3">
               <label className={label}>
                 {c.city} *
-                <input name="city" required maxLength={100} autoComplete="address-level2" className={input} />
+                <input
+                  name="city"
+                  required
+                  maxLength={100}
+                  autoComplete="address-level2"
+                  className={input}
+                />
               </label>
               <label className={label}>
-                {c.postal}
-                <input name="postal_code" maxLength={20} autoComplete="postal-code" dir="ltr" className={input} />
+                {c.postal} <span className="font-normal text-muted-foreground">({c.optional})</span>
+                <input
+                  name="postal_code"
+                  maxLength={20}
+                  autoComplete="postal-code"
+                  dir="ltr"
+                  className={input}
+                />
               </label>
               <label className={label}>
                 {c.country} *
-                <input name="country" required maxLength={80} autoComplete="country-name" className={input} />
+                <input
+                  key={locale}
+                  name="country"
+                  defaultValue={c.countryDefault}
+                  required
+                  maxLength={80}
+                  autoComplete="country-name"
+                  className={input}
+                />
               </label>
             </div>
             <label className={label}>
@@ -158,9 +208,9 @@ function Checkout() {
             </label>
           </fieldset>
 
-          <div className="border border-dashed border-gold-deep/60 p-6">
-            <p className="text-sm text-gold-deep">{c.paymentNoticeTitle}</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{c.paymentNotice}</p>
+          <div className="rounded-2xl bg-turquoise-soft/45 p-5 md:p-6">
+            <p className="font-serif text-2xl">{c.paymentNoticeTitle}</p>
+            <p className="mt-1 leading-relaxed">{c.paymentNotice}</p>
           </div>
 
           {problem && (
@@ -168,31 +218,40 @@ function Checkout() {
               {problem === "out_of_stock" ? c.outOfStock : t.common.error}
             </p>
           )}
-          <button type="submit" className="btn btn-solid w-full sm:w-auto" disabled={mutation.isPending}>
+          <button
+            type="submit"
+            className="btn btn-solid w-full sm:w-auto"
+            disabled={mutation.isPending}
+          >
             {mutation.isPending ? c.placing : c.place}
           </button>
         </form>
 
-        <aside className="h-fit bg-card p-8 lg:sticky lg:top-28">
+        <aside className="order-first h-fit rounded-3xl bg-stone p-5 md:p-8 lg:sticky lg:top-24 lg:order-none">
           <h2 className="font-serif text-2xl">{c.summary}</h2>
-          <ul className="mt-6 divide-y divide-border border-y border-border">
+          <ul className="mt-4 space-y-4">
             {lines.map(({ product, quantity }) => (
-              <li key={product.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-4 py-4 text-sm">
+              <li
+                key={product.id}
+                className="grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-4"
+              >
+                <img src={product.images[0]} alt="" className="aspect-[4/5] w-full object-cover" />
                 <span className="min-w-0">
-                  {productText(product, "name", locale)} <span className="text-muted-foreground">× {quantity}</span>
+                  {productText(product, "name", locale)}
+                  {quantity > 1 && <span className="text-muted-foreground"> × {quantity}</span>}
                 </span>
                 <span dir="ltr">{price(product.price_ils * quantity)}</span>
               </li>
             ))}
           </ul>
-          <p className="mt-6 flex items-baseline justify-between">
-            <span className="text-sm text-muted-foreground">{c.total}</span>
+          <p className="mt-5 flex items-baseline justify-between border-t border-foreground/20 pt-4">
+            <span className="text-lg">{c.total}</span>
             <span className="font-serif text-3xl" dir="ltr">
               {price(cartTotal(cart.lines, products))}
             </span>
           </p>
-          <p className="mt-4 text-sm text-muted-foreground">{t.cart.shippingNote}</p>
-          <p className="mt-2 text-sm text-muted-foreground">{t.common.approxUsd}</p>
+          <p className="mt-2">{t.cart.shippingNote}</p>
+          {currency === "USD" && <p className="mt-2 text-sm">{t.common.approxUsd}</p>}
         </aside>
       </div>
     </div>

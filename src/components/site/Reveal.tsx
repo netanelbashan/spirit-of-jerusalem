@@ -34,7 +34,11 @@ export function Reveal({ children, className, delay = 0, variant = "fade" }: Rev
   const style: CSSProperties = delay ? { transitionDelay: `${delay}ms` } : {};
 
   return (
-    <div ref={ref} className={cn(variant === "img" ? "reveal-img overflow-hidden" : "reveal", className)} style={style}>
+    <div
+      ref={ref}
+      className={cn(variant === "img" ? "reveal-img overflow-hidden" : "reveal", className)}
+      style={style}
+    >
       {children}
     </div>
   );

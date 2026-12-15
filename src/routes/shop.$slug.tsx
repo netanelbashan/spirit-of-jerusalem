@@ -1,14 +1,20 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { createFileRoute, Link, notFound, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
+import {
+  createFileRoute,
+  Link,
+  notFound,
+  useNavigate,
+  type ErrorComponentProps,
+} from "@tanstack/react-router";
 import { ArrowLeft, Minus, Plus, ZoomIn } from "lucide-react";
-import { useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { toast } from "sonner";
 import { ProductCard } from "@/components/site/ProductCard";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useI18n } from "@/i18n";
 import { useCart } from "@/lib/cart";
-import { isCategory, productText } from "@/lib/catalog";
+import { inStockFirst, isCategory, productText } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 import { cn } from "@/lib/utils";
 
@@ -20,7 +26,8 @@ export const Route = createFileRoute("/shop/$slug")({
     return { name: product.name_en, description: product.description_en };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Spirit of Jerusalem" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData)
+      return { meta: [{ title: "Spirit of Jerusalem" }, { name: "robots", content: "noindex" }] };
     const title = `${loaderData.name} — Spirit of Jerusalem`;
     return {
       meta: [
@@ -35,7 +42,9 @@ export const Route = createFileRoute("/shop/$slug")({
   },
   component: ProductPage,
   errorComponent: ({ error }: ErrorComponentProps) => (
-    <p className="px-5 py-32 text-center text-muted-foreground">{error instanceof Error ? error.message : "Something went wrong."}</p>
+    <p className="px-5 py-32 text-center text-muted-foreground">
+      {error instanceof Error ? error.message : "Something went wrong."}
+    </p>
   ),
   notFoundComponent: ProductNotFound,
 });
@@ -54,7 +63,7 @@ function ProductNotFound() {
 
 function ProductPage() {
   const { slug } = Route.useParams();
-  const { t, locale, price } = useI18n();
+  const { t, locale, price, currency } = useI18n();
   const cart = useCart();
   const navigate = useNavigate();
   const { data: products } = useSuspenseQuery(productsQuery);
@@ -65,6 +74,28 @@ function ProductPage() {
   const [origin, setOrigin] = useState("50% 50%");
   const [lightbox, setLightbox] = useState(false);
 
+  const buyRef = useRef<HTMLDivElement>(null);
+  const [buyBar, setBuyBar] = useState(false);
+  const purchasable = (product?.stock ?? 0) > 0;
+
+  useEffect(() => {
+    const node = buyRef.current;
+    if (!node || !purchasable) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setBuyBar(entry ? !entry.isIntersecting : false),
+    );
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      setBuyBar(false);
+    };
+  }, [purchasable, slug]);
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-buybar", buyBar);
+    return () => document.documentElement.removeAttribute("data-buybar");
+  }, [buyBar]);
+
   if (!product) return <ProductNotFound />;
 
   const name = productText(product, "name", locale);
@@ -72,11 +103,26 @@ function ProductPage() {
   const inBag = cart.lines.find((line) => line.productId === product.id)?.quantity ?? 0;
   const available = Math.max(product.stock - inBag, 0);
   const soldOut = product.stock < 1;
-  const related = products.filter((item) => item.id !== product.id && item.category === product.category).slice(0, 3);
+  const related = products
+    .filter((item) => item.id !== product.id && item.category === product.category)
+    .sort(inStockFirst)
+    .slice(0, 3);
+
+  function addToBag() {
+    if (!product) return;
+    cart.add(product.id, quantity, product.stock);
+    setQuantity(1);
+    toast(t.shop.added, {
+      description: name,
+      action: { label: t.shop.viewBag, onClick: () => void navigate({ to: "/cart" }) },
+    });
+  }
 
   function onMove(event: MouseEvent<HTMLButtonElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
-    setOrigin(`${((event.clientX - rect.left) / rect.width) * 100}% ${((event.clientY - rect.top) / rect.height) * 100}%`);
+    setOrigin(
+      `${((event.clientX - rect.left) / rect.width) * 100}% ${((event.clientY - rect.top) / rect.height) * 100}%`,
+    );
   }
 
   return (
@@ -86,7 +132,7 @@ function ProductPage() {
         {t.shop.back}
       </Link>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
+      <div className="mt-5 grid gap-7 lg:grid-cols-2 lg:gap-16">
         <div>
           {image && (
             <button
@@ -137,86 +183,110 @@ function ProductPage() {
           <p className="eyebrow">
             {isCategory(product.category) ? t.categories[product.category].name : product.category}
           </p>
-          <h1 className="mt-4 text-5xl leading-[1.05] md:text-6xl">{name}</h1>
-          <p className="mt-5 font-serif text-3xl text-gold-deep" dir="ltr">
-            {price(product.price_ils)}
+          <h1 className="mt-2 text-4xl leading-[1.05] md:text-5xl">{name}</h1>
+          <p className="mt-4 font-serif text-4xl text-gold-deep">
+            <span dir="ltr">{price(product.price_ils)}</span>
           </p>
-          <p className="mt-7 leading-relaxed text-muted-foreground">{productText(product, "description", locale)}</p>
-
-          <p className="mt-8 text-sm">
-            {soldOut ? t.common.soldOut : product.stock === 1 ? t.shop.onlyOne : t.shop.inStock.replace("{n}", String(product.stock))}
+          <p className="mt-7 leading-relaxed text-muted-foreground">
+            {productText(product, "description", locale)}
           </p>
 
+          <p className="mt-7 font-semibold">
+            {soldOut
+              ? t.common.soldOut
+              : product.stock === 1
+                ? t.shop.onlyOne
+                : t.shop.inStock.replace("{n}", String(product.stock))}
+          </p>
+
+          <div ref={buyRef} className="mt-4 flex flex-wrap items-center gap-3">
+            {soldOut ? (
+              <WhatsAppButton
+                message={`${t.shop.askMessage}${name}`}
+                label={t.shop.askSimilar}
+                className="btn-solid w-full"
+              />
+            ) : (
+              <>
+                {available > 1 && (
+                  <div
+                    className="flex items-center rounded-full border border-navy"
+                    role="group"
+                    aria-label={t.shop.quantity}
+                  >
+                    <button
+                      type="button"
+                      aria-label="−"
+                      className="flex size-12 cursor-pointer items-center justify-center disabled:opacity-30"
+                      disabled={quantity <= 1}
+                      onClick={() => setQuantity((value) => Math.max(1, value - 1))}
+                    >
+                      <Minus className="size-4" strokeWidth={1.4} />
+                    </button>
+                    <span className="w-8 text-center" aria-live="polite">
+                      {quantity}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="+"
+                      className="flex size-12 cursor-pointer items-center justify-center disabled:opacity-30"
+                      disabled={quantity >= available}
+                      onClick={() => setQuantity((value) => Math.min(available, value + 1))}
+                    >
+                      <Plus className="size-4" strokeWidth={1.4} />
+                    </button>
+                  </div>
+                )}
+                {available > 0 && (
+                  <button type="button" className="btn btn-solid flex-1" onClick={addToBag}>
+                    {t.shop.add}
+                  </button>
+                )}
+                {inBag > 0 && (
+                  <Link
+                    to="/cart"
+                    className={cn("btn flex-1", available > 0 ? "btn-line" : "btn-solid")}
+                  >
+                    {t.shop.viewBag} ({inBag})
+                  </Link>
+                )}
+              </>
+            )}
+          </div>
           {!soldOut && (
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <div className="flex items-center border border-navy" role="group" aria-label={t.shop.quantity}>
-                <button
-                  type="button"
-                  aria-label="−"
-                  className="flex size-12 cursor-pointer items-center justify-center disabled:opacity-30"
-                  disabled={quantity <= 1}
-                  onClick={() => setQuantity((value) => Math.max(1, value - 1))}
-                >
-                  <Minus className="size-4" strokeWidth={1.4} />
-                </button>
-                <span className="w-8 text-center" aria-live="polite">
-                  {quantity}
-                </span>
-                <button
-                  type="button"
-                  aria-label="+"
-                  className="flex size-12 cursor-pointer items-center justify-center disabled:opacity-30"
-                  disabled={quantity >= available}
-                  onClick={() => setQuantity((value) => Math.min(available, value + 1))}
-                >
-                  <Plus className="size-4" strokeWidth={1.4} />
-                </button>
-              </div>
-              <button
-                type="button"
-                className="btn btn-solid flex-1"
-                disabled={available < 1}
-                onClick={() => {
-                  cart.add(product.id, quantity, product.stock);
-                  setQuantity(1);
-                  toast(t.shop.added, {
-                    description: name,
-                    action: { label: t.shop.viewBag, onClick: () => void navigate({ to: "/cart" }) },
-                  });
-                }}
-              >
-                {t.shop.add}
-              </button>
-            </div>
-          )}
-          {inBag > 0 && (
-            <Link to="/cart" className="link-line mt-5 inline-block text-sm">
-              {t.shop.viewBag} ({inBag})
-            </Link>
+            <p className="mt-4 leading-relaxed text-muted-foreground">{t.shop.buyNote}</p>
           )}
 
           <dl className="mt-10 divide-y divide-border border-y border-border">
             {product.materials_en && (
               <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
-                <dt className="text-sm text-muted-foreground">{t.shop.materials}</dt>
-                <dd className="text-sm leading-relaxed">{productText(product, "materials", locale)}</dd>
+                <dt className="text-muted-foreground">{t.shop.materials}</dt>
+                <dd className="leading-relaxed">{productText(product, "materials", locale)}</dd>
               </div>
             )}
             {product.care_en && (
               <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
-                <dt className="text-sm text-muted-foreground">{t.shop.care}</dt>
-                <dd className="text-sm leading-relaxed">{productText(product, "care", locale)}</dd>
+                <dt className="text-muted-foreground">{t.shop.care}</dt>
+                <dd className="leading-relaxed">{productText(product, "care", locale)}</dd>
               </div>
             )}
           </dl>
 
-          <WhatsAppButton message={`${t.shop.askMessage}${name}`} className="mt-8" />
-          <p className="mt-6 text-sm text-muted-foreground">{t.common.approxUsd}</p>
+          {!soldOut && (
+            <WhatsAppButton
+              message={`${t.shop.askMessage}${name}`}
+              label={t.shop.ask}
+              className="mt-8"
+            />
+          )}
+          {currency === "USD" && (
+            <p className="mt-6 text-sm text-muted-foreground">{t.common.approxUsd}</p>
+          )}
         </div>
       </div>
 
       {related.length > 0 && (
-        <section className="mt-28">
+        <section className="mt-16 md:mt-24">
           <h2 className="text-4xl">{t.shop.related}</h2>
           <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-3 lg:gap-x-8">
             {related.map((item) => (
@@ -224,6 +294,23 @@ function ProductPage() {
             ))}
           </div>
         </section>
+      )}
+
+      {buyBar && !soldOut && (
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-border bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+          <span className="font-serif text-2xl" dir="ltr">
+            {price(product.price_ils)}
+          </span>
+          {available > 0 ? (
+            <button type="button" className="btn btn-solid" onClick={addToBag}>
+              {t.shop.add}
+            </button>
+          ) : (
+            <Link to="/cart" className="btn btn-solid">
+              {t.shop.viewBag} ({inBag})
+            </Link>
+          )}
+        </div>
       )}
 
       <Dialog open={lightbox} onOpenChange={setLightbox}>

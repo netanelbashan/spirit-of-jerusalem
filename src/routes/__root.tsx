@@ -17,27 +17,23 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { WhatsAppFab } from "@/components/site/WhatsApp";
 import { Toaster } from "@/components/ui/sonner";
-import { I18nProvider } from "@/i18n";
+import { I18nProvider, useI18n } from "@/i18n";
 import { supabase } from "@/integrations/supabase/client";
 import { CartProvider } from "@/lib/cart";
 
 function NotFoundComponent() {
+  const { t } = useI18n();
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
+    <div className="mx-auto max-w-2xl px-5 py-24 text-center">
+      <h1 className="text-4xl text-balance md:text-6xl">{t.common.notFoundTitle}</h1>
+      <p className="mt-4 text-lg text-muted-foreground">{t.common.notFoundBody}</p>
+      <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+        <Link to="/shop" className="btn btn-solid">
+          {t.home.ctaShop}
+        </Link>
+        <Link to="/" className="btn btn-line">
+          {t.nav.home}
+        </Link>
       </div>
     </div>
   );
@@ -166,7 +162,7 @@ function RootComponent() {
           </main>
           <SiteFooter />
           <WhatsAppFab />
-          <Toaster position="bottom-center" />
+          <Toaster position="bottom-center" mobileOffset={{ bottom: 96 }} />
         </CartProvider>
       </I18nProvider>
     </QueryClientProvider>

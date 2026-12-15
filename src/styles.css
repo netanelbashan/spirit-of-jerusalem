@@ -154,6 +154,7 @@
     font-family: var(--font-serif);
     font-weight: 400;
     letter-spacing: 0;
+    text-wrap: balance;
   }
 
   ::selection {
@@ -238,18 +239,68 @@
 }
 
 @utility field {
+  display: block;
   width: 100%;
-  background-color: transparent;
-  border-bottom: 1px solid var(--input);
-  padding: 0.7rem 0;
-  font-size: 1rem;
-  transition: border-color 0.4s ease;
+  min-height: 3.25rem;
+  background-color: var(--card);
+  border: 1px solid oklch(0.68 0.03 80);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 1.0625rem;
+  color: var(--foreground);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+  &:hover {
+    border-color: var(--navy);
+  }
   &:focus {
     outline: none;
-    border-color: var(--turquoise);
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--turquoise) 45%, transparent);
+  }
+  &:user-invalid {
+    border-color: var(--destructive);
   }
   &::placeholder {
-    color: color-mix(in oklab, var(--muted-foreground) 60%, transparent);
+    color: var(--muted-foreground);
+  }
+}
+
+@utility field-label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+/* A radio shown as a tappable pill. */
+@utility choice {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.875rem;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid oklch(0.68 0.03 80);
+  border-radius: 999px;
+  background-color: var(--card);
+  font-weight: 400;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+  &:hover {
+    border-color: var(--navy);
+  }
+  &:has(:checked) {
+    background-color: var(--navy);
+    border-color: var(--navy);
+    color: var(--background);
+  }
+  &:has(:focus-visible) {
+    outline: 2px solid var(--navy);
+    outline-offset: 3px;
   }
 }
 
@@ -297,6 +348,10 @@
 .pendant-stage {
   position: relative;
   container-type: size;
+}
+.pendant-stage-fill {
+  position: absolute;
+  inset: 0;
 }
 .pendant {
   position: absolute;
@@ -395,6 +450,11 @@
   from {
     transform: translateY(-110cqh);
   }
+}
+
+/* Keeps the floating WhatsApp button clear of the phone buy bar. */
+html[data-buybar] .wa-fab {
+  bottom: 6rem;
 }
 
 /* Hero words rise into place one line after another. */

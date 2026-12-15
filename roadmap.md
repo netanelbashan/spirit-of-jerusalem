@@ -9,3 +9,4 @@
 - [x] Serve all existing site and product images from local project files instead of Lovable asset storage
 - [x] Studio photographs of finished pieces, "Why us" checkerboard on the home page, and a WhatsApp lookbook under the boutique
 - [x] Hanging-pendant hero with pendulum motion, Bellefair + Assistant type, shorter path to the boutique
+- [x] Site-wide pass: inner page headers with hanging pieces, tappable inquiry form, clearer bag and checkout, placeholders removed

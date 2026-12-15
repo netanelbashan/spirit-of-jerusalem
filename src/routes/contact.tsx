@@ -49,19 +49,19 @@ function Contact() {
     });
   }
 
-  const label = "block text-sm text-muted-foreground";
-  const input = "field mt-1 text-foreground normal-case tracking-normal";
+  const label = "field-label";
+  const input = "field mt-2";
   const failed = mutation.isError || mutation.data?.ok === false;
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
-      <section className="mx-auto grid max-w-6xl gap-16 px-5 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
-        <Reveal className="h-fit bg-turquoise-soft/45 p-8 md:p-12">
+      <PageHero title={c.title} lead={c.lead} pendants="contact" />
+      <section className="mx-auto mt-14 grid max-w-7xl gap-14 px-5 md:mt-20 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+        <Reveal className="h-fit rounded-3xl bg-turquoise-soft/45 p-6 md:p-10">
           <h2 className="text-4xl">{c.waTitle}</h2>
           <p className="mt-3 text-muted-foreground">{c.waBody}</p>
-          <p className="mt-6 font-serif text-3xl" dir="ltr">
-            {WHATSAPP_DISPLAY}
+          <p className="mt-6 font-serif text-3xl">
+            <span dir="ltr">{WHATSAPP_DISPLAY}</span>
           </p>
           <WhatsAppButton message={t.common.whatsappGreeting} className="mt-8" />
         </Reveal>
@@ -75,16 +75,37 @@ function Contact() {
         ) : (
           <Reveal delay={120}>
             <h2 className="text-4xl">{c.formTitle}</h2>
-            <form onSubmit={onSubmit} className="mt-8 space-y-7">
-              <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-              <div className="grid gap-7 sm:grid-cols-2">
+            <form onSubmit={onSubmit} className="mt-8 space-y-5">
+              <input
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
+              <div className="grid gap-5 sm:grid-cols-2">
                 <label className={label}>
                   {c.name} *
-                  <input name="name" required maxLength={120} autoComplete="name" className={input} />
+                  <input
+                    name="name"
+                    required
+                    maxLength={120}
+                    autoComplete="name"
+                    className={input}
+                  />
                 </label>
                 <label className={label}>
                   {c.email} *
-                  <input name="email" type="email" required maxLength={255} autoComplete="email" dir="ltr" className={input} />
+                  <input
+                    name="email"
+                    type="email"
+                    required
+                    maxLength={255}
+                    autoComplete="email"
+                    dir="ltr"
+                    className={input}
+                  />
                 </label>
               </div>
               <label className={label}>
@@ -93,7 +114,13 @@ function Contact() {
               </label>
               <label className={label}>
                 {c.message} *
-                <textarea name="message" required rows={5} maxLength={3000} className={`${input} resize-y`} />
+                <textarea
+                  name="message"
+                  required
+                  rows={5}
+                  maxLength={3000}
+                  className={`${input} resize-y`}
+                />
               </label>
               {failed && (
                 <p role="alert" className="text-sm text-destructive">

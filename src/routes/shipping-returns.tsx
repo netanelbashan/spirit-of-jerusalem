@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PageHero, PlaceholderTag } from "@/components/site/PageHero";
+import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
@@ -24,21 +24,17 @@ function ShippingReturns() {
   const s = t.shipping;
   return (
     <>
-      <PageHero eyebrow={s.eyebrow} title={s.title} />
-      <section className="mx-auto max-w-3xl px-5 md:px-10">
-        <Reveal className="border border-dashed border-gold-deep/60 p-8 text-center">
-          <PlaceholderTag>{t.common.placeholder}</PlaceholderTag>
-          <p className="mt-4 leading-relaxed text-muted-foreground">{s.notice}</p>
-        </Reveal>
-        <dl className="mt-12 border-t border-border">
+      <PageHero title={s.title} lead={s.lead} pendants="shipping" />
+      <section className="mx-auto mt-14 max-w-7xl px-5 md:mt-20 md:px-10">
+        <dl className="border-t border-border">
           {s.sections.map((section, index) => (
-            <Reveal key={section.title} delay={index * 100} className="grid gap-2 border-b border-border py-8 sm:grid-cols-[14rem_1fr]">
+            <Reveal key={section.title} delay={index * 100} className="grid gap-2 border-b border-border py-8 sm:grid-cols-[18rem_minmax(0,40rem)]">
               <dt className="font-serif text-2xl">{section.title}</dt>
               <dd className="leading-relaxed text-muted-foreground">{section.body}</dd>
             </Reveal>
           ))}
         </dl>
-        <p className="mt-10 text-muted-foreground">{s.help}</p>
+        <p className="mt-10 font-serif text-2xl">{s.help}</p>
         <WhatsAppButton message={t.common.whatsappGreeting} className="mt-6" />
       </section>
     </>

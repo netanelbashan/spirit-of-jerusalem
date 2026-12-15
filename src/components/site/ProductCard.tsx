@@ -18,16 +18,18 @@ export function ProductCard({ product }: { product: Product }) {
           />
         )}
         {soldOut && (
-          <span className="absolute start-3 top-3 bg-background/90 px-3 py-1 text-sm">
+          <span className="absolute start-3 top-3 rounded-full bg-background/95 px-3 py-1 text-sm">
             {t.common.soldOut}
           </span>
         )}
       </div>
-      <div className="mt-4 flex items-baseline justify-between gap-4">
+      <div className="mt-4 flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
         <h3 className="min-w-0 font-serif text-xl leading-snug">
           <span className="link-line">{productText(product, "name", locale)}</span>
         </h3>
-        <p className="shrink-0 text-sm text-muted-foreground">{price(product.price_ils)}</p>
+        <p className="shrink-0 text-muted-foreground">
+          <span dir="ltr">{price(product.price_ils)}</span>
+        </p>
       </div>
     </Link>
   );

@@ -23,7 +23,11 @@ const PIECES = [
 export function Lookbook() {
   const { t } = useI18n();
   return (
-    <section id="more-pieces" aria-labelledby="look-title" className="mt-24 scroll-mt-20 border-t border-border bg-card md:mt-32">
+    <section
+      id="more-pieces"
+      aria-labelledby="look-title"
+      className="mt-24 scroll-mt-20 border-t border-border bg-card md:mt-32"
+    >
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
         <Reveal>
           <p className="eyebrow">{t.shop.lookEyebrow}</p>

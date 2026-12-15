@@ -25,6 +25,8 @@ export const en = {
     send: "Send",
     sending: "Sending…",
     error: "Something went wrong. Please try again, or write to us on WhatsApp.",
+    notFoundTitle: "We could not find this page",
+    notFoundBody: "The link may be old, or the piece may have found a home.",
     rights: "All rights reserved.",
     announcement: "Made by hand, one piece at a time.",
     announcementAsk: "Have something to preserve?",
@@ -157,6 +159,8 @@ export const en = {
     priceBody:
       "Most custom preservation falls between {min} and {max}, and larger compositions can be more. You will receive a clear quote before any work begins.",
     galleryEyebrow: "Portfolio",
+    questionsTitle: "Good to know",
+    allQuestions: "All questions and care tips",
     galleryTitle: "One wedding, kept in one piece",
     galleryNote:
       "White petals, rosebuds and the couple's thank-you card, set together in a standing resin plaque. Beside it, dried flowers kept in pendants and around a bowl.",
@@ -218,6 +222,7 @@ export const en = {
       budgetChoose: "Choose a range",
       budgets: ["₪450–700", "₪700–1,200", "₪1,200 and above", "Not sure yet"],
       images: "Reference images",
+      imagesChoose: "Choose images",
       imagesHint: "Up to 3 images, JPG, PNG or WebP, 5 MB each",
       submit: "Send my inquiry",
       successTitle: "Thank you — your inquiry has reached the studio.",
@@ -257,7 +262,9 @@ export const en = {
       sandHeart: "Sand heart keyring",
       pearlDrop: "Pearl-tone drop pendant",
     },
-    onlyOne: "One of a kind — 1 available",
+    onlyOne: "One of a kind. Only one available.",
+    buyNote: "You do not pay now. The studio contacts you to arrange payment and delivery. Delivery is not included in the price.",
+    askSimilar: "Ask for one like this",
     inStock: "{n} available",
     quantity: "Quantity",
     add: "Add to bag",
@@ -298,9 +305,11 @@ export const en = {
     notes: "Notes for the studio (optional)",
     summary: "Order summary",
     total: "Total",
-    paymentNoticeTitle: "Online card payment is not connected yet",
+    paymentNoticeTitle: "You do not pay now",
     paymentNotice:
       "Placing this order reserves your pieces. The studio will contact you to arrange payment and delivery.",
+    countryDefault: "Israel",
+    optional: "optional",
     place: "Place order",
     placing: "Placing your order…",
     successTitle: "Thank you. Your order is reserved.",
@@ -319,9 +328,6 @@ export const en = {
       "Here, wedding memories — a bridal bouquet, the glass broken under the chuppah, an invitation, a photograph — are gathered with the natural elements of Israel and transformed, by hand, into timeless keepsakes, jewelry and Judaica.",
       "Three words guide every piece that leaves the workbench: Souvenir, Forever, Love.",
     ],
-    storyTitle: "The artist's story",
-    storyPlaceholder:
-      "The artist's own words and portrait will appear here. We have left this space empty rather than write a story that is not hers.",
     photosTitle: "From the workbench",
   },
   faq: {
@@ -382,14 +388,26 @@ export const en = {
     metaDescription: "Shipping and returns information for Spirit of Jerusalem orders and custom pieces.",
     eyebrow: "Orders",
     title: "Shipping & Returns",
-    notice:
-      "The studio's shipping and returns terms have not been published yet. This page marks where they will appear.",
+    lead: "How delivery and payment work, and what to ask us before you order.",
     sections: [
-      { title: "Shipping", body: "Delivery options, costs and times — to be confirmed by the studio." },
-      { title: "Returns & exchanges", body: "Terms for boutique pieces — to be confirmed by the studio." },
-      { title: "Custom pieces", body: "Terms for made-to-order keepsakes — to be confirmed by the studio." },
+      {
+        title: "Delivery",
+        body: "After you order, the studio contacts you to arrange delivery. The delivery cost is not part of your order total: we confirm it with you directly.",
+      },
+      {
+        title: "Payment",
+        body: "You do not pay on this website. Placing an order reserves your pieces, and we then arrange the payment with you.",
+      },
+      {
+        title: "Returns and exchanges",
+        body: "Unsure about a piece? Write to us before you order and we will explain the return terms that apply to it.",
+      },
+      {
+        title: "Custom pieces",
+        body: "You receive a clear quote before any work begins. Once we have spoken, we confirm where and how to send your flowers, glass or papers safely.",
+      },
     ],
-    help: "Until then, please ask us directly and we will answer for your order.",
+    help: "Have a question about your own order? Ask us directly.",
   },
 };
 

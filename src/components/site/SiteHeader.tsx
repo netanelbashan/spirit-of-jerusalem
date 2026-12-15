@@ -78,7 +78,11 @@ export function SiteHeader() {
             scrolled ? "py-2.5" : "py-4",
           )}
         >
-          <Link to="/" className="flex min-w-0 items-center gap-2 md:gap-3" aria-label="Spirit of Jerusalem">
+          <Link
+            to="/"
+            className="flex min-w-0 items-center gap-2 md:gap-3"
+            aria-label="Spirit of Jerusalem"
+          >
             <img
               src={logo.url}
               alt=""
@@ -111,15 +115,15 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex shrink-0 items-center gap-1 md:gap-4">
-              <div className="hidden md:block">{toggles}</div>
-              <button
-                type="button"
-                onClick={() => setLocale(locale === "en" ? "he" : "en")}
-                lang={locale === "en" ? "he" : "en"}
-                className="min-h-11 cursor-pointer px-2 text-base md:hidden"
-              >
-                {locale === "en" ? "עב" : "EN"}
-              </button>
+            <div className="hidden md:block">{toggles}</div>
+            <button
+              type="button"
+              onClick={() => setLocale(locale === "en" ? "he" : "en")}
+              lang={locale === "en" ? "he" : "en"}
+              className="min-h-11 cursor-pointer px-2 text-base md:hidden"
+            >
+              {locale === "en" ? "עב" : "EN"}
+            </button>
             <Link
               to="/cart"
               aria-label={`${t.nav.bag} (${count})`}

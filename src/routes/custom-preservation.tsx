@@ -1,16 +1,22 @@
 import { useMutation } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useRef, useState, type FormEvent } from "react";
-import { botanicalDrop, botanicalTeardrop, bowl, plaqueWood } from "@/lib/images";
+import { ImagePlus } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { botanicalDrop, botanicalTeardrop, bowl, plaqueSatin, plaqueWood } from "@/lib/images";
 import { Sprig } from "@/components/site/Botanical";
-import { PageHero } from "@/components/site/PageHero";
+import { ProcessSteps } from "@/components/site/ProcessSteps";
+import { QuestionList } from "@/components/site/QuestionList";
 import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
 import { submitInquiry } from "@/lib/inquiries.functions";
-import { MAX_REFERENCE_IMAGE_BYTES, MAX_REFERENCE_IMAGES, REFERENCE_IMAGE_TYPES } from "@/lib/shop.schemas";
+import {
+  MAX_REFERENCE_IMAGE_BYTES,
+  MAX_REFERENCE_IMAGES,
+  REFERENCE_IMAGE_TYPES,
+} from "@/lib/shop.schemas";
 
 export const Route = createFileRoute("/custom-preservation")({
   head: () => ({
@@ -27,10 +33,10 @@ export const Route = createFileRoute("/custom-preservation")({
 });
 
 const GALLERY = [
-  { src: plaqueWood.url, className: "aspect-[4/3] md:col-span-2" },
-  { src: botanicalTeardrop.url, className: "aspect-[4/5] md:aspect-auto" },
-  { src: botanicalDrop.url, className: "aspect-[4/5] md:aspect-auto" },
-  { src: bowl.url, className: "aspect-[4/3] md:col-span-2" },
+  { src: plaqueSatin.url, className: "col-span-2 aspect-[4/3] md:aspect-auto" },
+  { src: botanicalTeardrop.url, className: "aspect-[4/5]" },
+  { src: botanicalDrop.url, className: "aspect-[4/5]" },
+  { src: bowl.url, className: "col-span-2 aspect-[16/9] md:col-span-4 md:aspect-[21/9]" },
 ];
 
 function CustomPreservation() {
@@ -39,26 +45,44 @@ function CustomPreservation() {
 
   return (
     <>
-      <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead}>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <a href="#inquiry" className="btn btn-solid">
-            {c.cta}
-          </a>
-          <WhatsAppButton message={c.waMessage} />
+      <section className="overflow-clip bg-stone">
+        <div className="grid lg:min-h-[34rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:ps-[max(0px,calc((100vw-80rem)/2))]">
+          <div className="px-5 pt-9 pb-8 md:px-10 lg:self-center lg:py-14">
+            <h1 className="text-[clamp(2.5rem,4.6vw,4.5rem)] leading-[1.05] text-balance">
+              {c.title}
+            </h1>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-pretty md:text-xl">{c.lead}</p>
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="#inquiry" className="btn btn-solid">
+                {c.cta}
+              </a>
+              <WhatsAppButton message={c.waMessage} />
+            </div>
+            <p className="mt-5 text-foreground/75">
+              {t.home.heroNote.replace("{min}", price(450))}
+            </p>
+          </div>
+          <img
+            src={plaqueWood.url}
+            alt={c.galleryAlts[0]}
+            width={1600}
+            height={1200}
+            fetchPriority="high"
+            className="aspect-[4/3] size-full object-cover lg:aspect-auto"
+          />
         </div>
-      </PageHero>
+      </section>
 
       {/* Services */}
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
+      <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
         <Reveal>
-          <p className="eyebrow">{c.servicesEyebrow}</p>
+          <h2 className="text-4xl md:text-5xl">{c.servicesEyebrow}</h2>
         </Reveal>
-        <ul className="mt-10 border-t border-border">
-          {c.services.map((service, index) => (
+        <ul className="mt-8 border-t border-border">
+          {c.services.map((service) => (
             <li key={service.title} className="border-b border-border">
-              <Reveal delay={index * 80} className="grid gap-3 py-8 md:grid-cols-[4rem_minmax(0,1fr)_minmax(0,1.1fr)] md:items-baseline md:gap-8">
-                <span className="font-serif text-gold-deep">0{index + 1}</span>
-                <h2 className="text-3xl md:text-4xl">{service.title}</h2>
+              <Reveal className="grid gap-2 py-6 md:grid-cols-2 md:items-baseline md:gap-10">
+                <h3 className="text-2xl md:text-3xl">{service.title}</h3>
                 <p className="leading-relaxed text-muted-foreground">{service.body}</p>
               </Reveal>
             </li>
@@ -66,66 +90,83 @@ function CustomPreservation() {
         </ul>
       </section>
 
-      {/* Starting price */}
-      <section className="bg-navy text-background">
-        <Reveal className="mx-auto max-w-4xl px-5 py-20 text-center md:px-10 md:py-24">
-          <p className="text-sm text-gold">{c.priceEyebrow}</p>
-          <h2 className="mt-5 text-4xl md:text-6xl">
-            {c.priceTitle} <span className="text-gold" dir="ltr">{price(450)}</span>
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl leading-relaxed text-background/70">
-            {c.priceBody.replace("{min}", price(450)).replace("{max}", price(1200))}
-          </p>
-        </Reveal>
-      </section>
-
       {/* Portfolio */}
-      <section className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-32">
-        <Reveal>
-          <p className="eyebrow">{c.galleryEyebrow}</p>
-          <h2 className="mt-4 text-4xl md:text-6xl">{c.galleryTitle}</h2>
-          <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
-            {c.galleryNote}
-          </p>
-        </Reveal>
-        <div className="mt-14 grid gap-5 md:grid-cols-3 md:gap-7">
-          {GALLERY.map((image, index) => (
-            <Reveal key={image.src} variant="img" delay={(index % 3) * 140} className={image.className}>
-              <img src={image.src} alt={c.galleryAlts[index] ?? ""} loading="lazy" className="size-full object-cover" />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* Preparing & sending */}
       <section className="border-y border-border bg-card">
-        <div className="mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-28">
-          <Reveal>
-            <p className="eyebrow">{c.prepareEyebrow}</p>
-            <h2 className="mt-4 max-w-3xl text-4xl md:text-5xl">{c.prepareTitle}</h2>
+        <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+          <Reveal className="grid gap-4 md:grid-cols-2 md:gap-10">
+            <h2 className="text-4xl md:text-5xl">{c.galleryTitle}</h2>
+            <p className="max-w-xl leading-relaxed text-muted-foreground">{c.galleryNote}</p>
           </Reveal>
-          <div className="mt-14 grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            {c.prepare.map((item, index) => (
-              <Reveal key={item.title} delay={index * 120}>
-                <p className="font-serif text-gold-deep">0{index + 1}</p>
-                <h3 className="mt-2 text-2xl">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+            {GALLERY.map((image, index) => (
+              <Reveal
+                key={image.src}
+                variant="img"
+                delay={(index % 3) * 80}
+                className={image.className}
+              >
+                <img
+                  src={image.src}
+                  alt={c.galleryAlts[index] ?? ""}
+                  loading="lazy"
+                  className="size-full object-cover"
+                />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
+      {/* Process */}
+      <section className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
+        <Reveal>
+          <h2 className="mb-10 text-4xl md:text-5xl">{t.home.processTitle}</h2>
+        </Reveal>
+        <ProcessSteps />
+      </section>
+
+      {/* Starting price */}
+      <section className="bg-navy text-background">
+        <Reveal className="mx-auto grid max-w-7xl gap-4 px-5 py-12 md:grid-cols-2 md:items-center md:gap-10 md:px-10 md:py-16">
+          <h2 className="text-4xl md:text-5xl">
+            {c.priceTitle}{" "}
+            <span className="text-gold" dir="ltr">
+              {price(450)}
+            </span>
+          </h2>
+          <p className="max-w-xl leading-relaxed text-background/85">
+            {c.priceBody.replace("{min}", price(450)).replace("{max}", price(1200))}
+          </p>
+        </Reveal>
+      </section>
+
+      {/* Preparing, sending and common questions */}
+      <section className="mx-auto grid max-w-7xl gap-14 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-2 lg:gap-20">
+        <Reveal>
+          <h2 className="mb-6 text-3xl text-balance md:text-4xl">{c.prepareTitle}</h2>
+          <QuestionList items={c.prepare.map((item) => ({ q: item.title, a: item.body }))} />
+        </Reveal>
+        <Reveal delay={80}>
+          <h2 className="mb-6 text-3xl md:text-4xl">{c.questionsTitle}</h2>
+          <QuestionList items={t.faq.items.slice(2)} />
+          <Link
+            to="/faq"
+            className="mt-6 inline-block underline underline-offset-4 hover:text-gold-deep"
+          >
+            {c.allQuestions}
+          </Link>
+        </Reveal>
+      </section>
+
       {/* Inquiry */}
-      <section id="inquiry" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 md:px-10 md:py-32">
-        <div className="grid gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+      <section id="inquiry" className="scroll-mt-16 border-t border-border bg-stone">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
           <Reveal>
-            <p className="eyebrow">{c.formEyebrow}</p>
-            <h2 className="mt-4 text-4xl md:text-6xl">{c.formTitle}</h2>
+            <h2 className="text-4xl text-balance md:text-5xl">{c.formTitle}</h2>
             <p className="mt-5 max-w-sm leading-relaxed text-muted-foreground">{c.formIntro}</p>
-            <div className="mt-12 bg-turquoise-soft/45 p-8">
+            <div className="mt-8 hidden lg:block">
               <h3 className="text-2xl">{c.waTitle}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.waBody}</p>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{c.waBody}</p>
               <WhatsAppButton message={c.waMessage} className="mt-6" />
             </div>
           </Reveal>
@@ -139,18 +180,22 @@ function CustomPreservation() {
 function InquiryForm() {
   const { t, locale } = useI18n();
   const f = t.custom.form;
-  const formRef = useRef<HTMLFormElement>(null);
   const [fileError, setFileError] = useState<string | null>(null);
+  const [fileNames, setFileNames] = useState<string[]>([]);
   const submit = useServerFn(submitInquiry);
   const mutation = useMutation({ mutationFn: (data: FormData) => submit({ data }) });
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const files = data.getAll("images").filter((entry): entry is File => entry instanceof File && entry.size > 0);
+    const files = data
+      .getAll("images")
+      .filter((entry): entry is File => entry instanceof File && entry.size > 0);
     if (files.length > MAX_REFERENCE_IMAGES) return setFileError(f.tooManyFiles);
-    if (files.some((file) => file.size > MAX_REFERENCE_IMAGE_BYTES)) return setFileError(f.fileTooLarge);
-    if (files.some((file) => !REFERENCE_IMAGE_TYPES.includes(file.type))) return setFileError(f.fileType);
+    if (files.some((file) => file.size > MAX_REFERENCE_IMAGE_BYTES))
+      return setFileError(f.fileTooLarge);
+    if (files.some((file) => !REFERENCE_IMAGE_TYPES.includes(file.type)))
+      return setFileError(f.fileType);
     setFileError(null);
     data.delete("images");
     for (const file of files) data.append("images", file);
@@ -160,11 +205,22 @@ function InquiryForm() {
 
   if (mutation.data?.ok) {
     return (
-      <div role="status" className="flex flex-col items-start justify-center border border-border bg-card p-10 md:p-14">
+      <div
+        role="status"
+        ref={(node) => node?.scrollIntoView({ block: "center" })}
+        className="rounded-3xl flex flex-col items-start justify-center border border-border bg-card p-10 md:p-14"
+      >
         <Sprig />
         <h3 className="mt-6 text-4xl">{f.successTitle}</h3>
         <p className="mt-4 text-muted-foreground">{f.successBody}</p>
-        <button type="button" className="btn btn-line mt-8" onClick={() => mutation.reset()}>
+        <button
+          type="button"
+          className="btn btn-line mt-8"
+          onClick={() => {
+            setFileNames([]);
+            mutation.reset();
+          }}
+        >
           {f.another}
         </button>
       </div>
@@ -173,11 +229,18 @@ function InquiryForm() {
 
   const failed = mutation.isError || mutation.data?.ok === false;
   const legend = "font-serif text-2xl";
-  const label = "block text-sm text-muted-foreground";
+  const label = "field-label";
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} className="space-y-14" noValidate={false}>
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+    <form onSubmit={onSubmit} className="space-y-12 rounded-3xl bg-background p-5 sm:p-8 md:p-12">
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+      />
 
       <fieldset className="space-y-7">
         <legend className={legend}>
@@ -187,19 +250,40 @@ function InquiryForm() {
         <div className="grid gap-7 sm:grid-cols-2">
           <label className={label}>
             {f.name} *
-            <input name="name" required maxLength={120} autoComplete="name" className="field mt-1 text-foreground normal-case tracking-normal" />
+            <input
+              name="name"
+              required
+              maxLength={120}
+              autoComplete="name"
+              className="field mt-2"
+            />
           </label>
           <label className={label}>
             {f.email} *
-            <input name="email" type="email" required maxLength={255} autoComplete="email" dir="ltr" className="field mt-1 text-foreground normal-case tracking-normal" />
+            <input
+              name="email"
+              type="email"
+              required
+              maxLength={255}
+              autoComplete="email"
+              dir="ltr"
+              className="field mt-2"
+            />
           </label>
           <label className={label}>
             {f.phone}
-            <input name="phone" type="tel" maxLength={40} autoComplete="tel" dir="ltr" className="field mt-1 text-foreground normal-case tracking-normal" />
+            <input
+              name="phone"
+              type="tel"
+              maxLength={40}
+              autoComplete="tel"
+              dir="ltr"
+              className="field mt-2"
+            />
           </label>
           <label className={label}>
             {f.eventDate}
-            <input name="event_date" type="date" className="field mt-1 text-foreground normal-case tracking-normal" />
+            <input name="event_date" type="date" className="field mt-2" />
           </label>
         </div>
       </fieldset>
@@ -209,22 +293,32 @@ function InquiryForm() {
           <span className="me-3 text-gold-deep">2</span>
           {f.stepPiece}
         </legend>
-        <label className={label}>
-          {f.product} *
-          <select name="desired_product" required defaultValue="" className="field mt-1 cursor-pointer text-foreground normal-case tracking-normal">
-            <option value="" disabled>
-              {f.productChoose}
-            </option>
+        <fieldset>
+          <legend className={label}>{f.product} *</legend>
+          <div className="mt-3 flex flex-wrap gap-2.5">
             {f.products.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
+              <label key={option} className="choice">
+                <input
+                  type="radio"
+                  name="desired_product"
+                  value={option}
+                  required
+                  className="pointer-events-none absolute inset-0 opacity-0"
+                />
+                <bdi>{option}</bdi>
+              </label>
             ))}
-          </select>
-        </label>
+          </div>
+        </fieldset>
         <label className={label}>
           {f.materials}
-          <textarea name="materials" rows={2} maxLength={1500} placeholder={f.materialsHint} className="field mt-1 resize-y text-foreground normal-case tracking-normal" />
+          <textarea
+            name="materials"
+            rows={2}
+            maxLength={1500}
+            placeholder={f.materialsHint}
+            className="field mt-2 resize-y text-foreground"
+          />
         </label>
       </fieldset>
 
@@ -235,31 +329,51 @@ function InquiryForm() {
         </legend>
         <label className={label}>
           {f.design}
-          <textarea name="design_preferences" rows={3} maxLength={2000} placeholder={f.designHint} className="field mt-1 resize-y text-foreground normal-case tracking-normal" />
-        </label>
-        <label className={label}>
-          {f.budget}
-          <select name="budget" defaultValue="" className="field mt-1 cursor-pointer text-foreground normal-case tracking-normal">
-            <option value="">{f.budgetChoose}</option>
-            {f.budgets.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className={label}>
-          {f.images}
-          <input
-            name="images"
-            type="file"
-            multiple
-            accept={REFERENCE_IMAGE_TYPES.join(",")}
-            onChange={() => setFileError(null)}
-            className="mt-3 block w-full text-sm text-foreground normal-case tracking-normal file:me-4 file:cursor-pointer file:border file:border-navy file:bg-transparent file:px-4 file:py-2 file:text-sm file: file:text-navy file:uppercase"
+          <textarea
+            name="design_preferences"
+            rows={3}
+            maxLength={2000}
+            placeholder={f.designHint}
+            className="field mt-2 resize-y text-foreground"
           />
-          <span className="mt-2 block text-sm normal-case tracking-normal">{f.imagesHint}</span>
         </label>
+        <fieldset>
+          <legend className={label}>{f.budget}</legend>
+          <div className="mt-3 flex flex-wrap gap-2.5">
+            {f.budgets.map((option) => (
+              <label key={option} className="choice">
+                <input
+                  type="radio"
+                  name="budget"
+                  value={option}
+                  className="pointer-events-none absolute inset-0 opacity-0"
+                />
+                <bdi>{option}</bdi>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div>
+          <p className={label}>{f.images}</p>
+          <label className="btn btn-line mt-3 bg-card has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-navy">
+            <ImagePlus className="size-5" strokeWidth={1.5} aria-hidden="true" />
+            {f.imagesChoose}
+            <input
+              name="images"
+              type="file"
+              multiple
+              accept={REFERENCE_IMAGE_TYPES.join(",")}
+              onChange={(event) => {
+                setFileError(null);
+                setFileNames([...(event.currentTarget.files ?? [])].map((file) => file.name));
+              }}
+              className="sr-only"
+            />
+          </label>
+          <p className="mt-2 text-muted-foreground" aria-live="polite">
+            {fileNames.length > 0 ? <bdi>{fileNames.join(", ")}</bdi> : f.imagesHint}
+          </p>
+        </div>
         {fileError && (
           <p role="alert" className="text-sm text-destructive">
             {fileError}
@@ -272,7 +386,11 @@ function InquiryForm() {
           {t.common.error}
         </p>
       )}
-      <button type="submit" className="btn btn-solid" disabled={mutation.isPending}>
+      <button
+        type="submit"
+        className="btn btn-solid w-full sm:w-auto"
+        disabled={mutation.isPending}
+      >
         {mutation.isPending ? t.common.sending : f.submit}
       </button>
     </form>
