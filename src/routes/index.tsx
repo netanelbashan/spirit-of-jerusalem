@@ -2,10 +2,11 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import { jewelryTree, mouldsFlowers, mouldsTeardrops, necklaces, plaqueWood } from "@/lib/images";
+import { cutouts, mouldsFlowers, mouldsTeardrops } from "@/lib/images";
 import { Sprig } from "@/components/site/Botanical";
 import { HangingPendants } from "@/components/site/HangingPendants";
 import { KeepsakeDrawing } from "@/components/site/KeepsakeDrawing";
+import { PieceDisplay } from "@/components/site/PieceDisplay";
 import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
@@ -108,13 +109,8 @@ function Index() {
               to="/custom-preservation"
               className="group flex h-full flex-col border border-border bg-card transition-[border-color] duration-500 hover:border-gold"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-secondary">
-                <img
-                  src={plaqueWood.url}
-                  alt=""
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
-                />
+              <div className="bg-stone p-6 md:p-8">
+                <PieceDisplay piece="plaqueWood" alt="" className="aspect-[4/3]" />
               </div>
               <div className="flex flex-1 flex-col p-8 md:p-10">
                 <p className="mb-4 text-sm text-gold-deep">{t.home.pathCustomLabel}</p>
@@ -137,13 +133,8 @@ function Index() {
               to="/shop"
               className="group flex h-full flex-col border border-border bg-card transition-[border-color] duration-500 hover:border-gold"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-secondary">
-                <img
-                  src={jewelryTree.url}
-                  alt=""
-                  loading="lazy"
-                  className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
-                />
+              <div className="bg-turquoise-soft/60 p-6 md:p-8">
+                <PieceDisplay piece="jewelryTree" alt="" className="aspect-[4/3]" />
               </div>
               <div className="flex flex-1 flex-col p-8 md:p-10">
                 <p className="mb-4 text-sm text-gold-deep">{t.home.pathShopLabel}</p>
@@ -219,14 +210,14 @@ function Index() {
       <WhyUs />
 
       {/* Collections */}
-      <section className="bg-navy text-background">
+      <section className="overflow-clip bg-navy text-background">
         <img
-          src={necklaces.url}
+          src={cutouts.necklaces.url}
           alt={t.home.necklacesAlt}
-          width={2200}
-          height={1333}
+          width={cutouts.necklaces.width}
+          height={cutouts.necklaces.height}
           loading="lazy"
-          className="h-[56vw] max-h-[52rem] min-h-72 w-full object-cover object-bottom"
+          className="necklace-row h-[56vw] max-h-[52rem] min-h-72 w-full object-cover object-bottom"
         />
         <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
           <Reveal>
@@ -311,7 +302,7 @@ function Index() {
                 loading="lazy"
                 width={1600}
                 height={1000}
-                className="size-full object-cover"
+                className="size-full object-cover drift"
               />
             </Reveal>
             <Reveal variant="img" delay={200} className="col-span-2 aspect-[3/4]">
@@ -321,7 +312,7 @@ function Index() {
                 loading="lazy"
                 width={1200}
                 height={1600}
-                className="size-full object-cover"
+                className="size-full object-cover drift drift-back"
               />
             </Reveal>
           </div>

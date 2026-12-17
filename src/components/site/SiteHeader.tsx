@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
+import { MotionToggle } from "./MotionToggle";
 import { logo } from "@/lib/images";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useI18n } from "@/i18n";
@@ -53,7 +54,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <p className="bg-navy px-5 py-2 text-center text-sm text-background/90">
+      <div className="relative bg-navy px-12 py-2 text-center text-sm text-background/90">
         <span className="hidden sm:inline">{t.common.announcement} </span>
         {t.common.announcementAsk}{" "}
         <a
@@ -64,7 +65,8 @@ export function SiteHeader() {
         >
           {t.common.whatsapp}
         </a>
-      </p>
+        <MotionToggle className="absolute end-1.5 top-1/2 -translate-y-1/2 md:end-4" />
+      </div>
       <header
         className={cn(
           "sticky top-0 z-30 border-b transition-all duration-300",

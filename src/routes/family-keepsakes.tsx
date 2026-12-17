@@ -93,7 +93,7 @@ function FamilyKeepsakes() {
                 loading="lazy"
                 width={1088}
                 height={725}
-                className="size-full object-cover"
+                className="size-full object-cover drift"
               />
             </Reveal>
             <Reveal variant="img" delay={100} className="aspect-[4/5]">
@@ -103,7 +103,7 @@ function FamilyKeepsakes() {
                 loading="lazy"
                 width={1200}
                 height={1500}
-                className="size-full object-cover"
+                className="size-full object-cover drift drift-back"
               />
             </Reveal>
           </div>

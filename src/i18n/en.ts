@@ -30,6 +30,8 @@ export const en = {
     notFoundBody: "The link may be old, or the piece may have found a home.",
     rights: "All rights reserved.",
     announcement: "Made by hand, one piece at a time.",
+    pauseMotion: "Pause motion",
+    playMotion: "Play motion",
     announcementAsk: "Have something to preserve?",
     footerLine: "Handcrafted resin keepsakes, jewelry and Judaica.",
     explore: "Explore",

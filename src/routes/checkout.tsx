@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { Sprig } from "@/components/site/Botanical";
+import { ProductImage } from "@/components/site/PieceDisplay";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
 import { useCart } from "@/lib/cart";
@@ -235,7 +236,7 @@ function Checkout() {
                 key={product.id}
                 className="grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-4"
               >
-                <img src={product.images[0]} alt="" className="aspect-[4/5] w-full object-cover" />
+                <ProductImage src={product.images[0]} alt="" still className="aspect-[4/5]" />
                 <span className="min-w-0">
                   {productText(product, "name", locale)}
                   {quantity > 1 && <span className="text-muted-foreground"> × {quantity}</span>}

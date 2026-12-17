@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { FamilyPiece } from "@/lib/catalog";
+import { animateStage } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const DROP = "M120 44C148 84 190 118 190 168a70 70 0 0 1-140 0C50 118 92 84 120 44Z";
@@ -193,9 +194,20 @@ const DRAWINGS: Record<FamilyPiece, ReactNode> = {
 
 /** Line drawings of possible keepsakes. They stand in until there are photographs of finished pieces. */
 export function KeepsakeDrawing({ piece, className }: { piece: FamilyPiece; className?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useEffect(() => (ref.current ? animateStage(ref.current) : undefined), []);
+  const standing = piece === "ultrasound";
   return (
-    <svg viewBox="0 0 240 250" aria-hidden="true" className={cn("w-full", className)}>
-      {DRAWINGS[piece]}
-    </svg>
+    <span ref={ref} className={cn("block w-full", className)}>
+      <svg
+        data-move={standing ? "stand" : "swing"}
+        viewBox="0 0 240 250"
+        aria-hidden="true"
+        className="w-full overflow-visible"
+        style={{ transformOrigin: standing ? "50% 100%" : "50% 0" }}
+      >
+        {DRAWINGS[piece]}
+      </svg>
+    </span>
   );
 }

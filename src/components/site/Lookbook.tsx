@@ -1,7 +1,7 @@
-import * as images from "@/lib/images";
 import { useI18n } from "@/i18n";
 import type { Dict } from "@/i18n/en";
 import { whatsappLink } from "@/lib/site";
+import { PieceDisplay } from "./PieceDisplay";
 import { Reveal } from "./Reveal";
 
 const PIECES = [
@@ -52,16 +52,7 @@ export function Lookbook() {
                     rel="noopener noreferrer"
                     className="group block"
                   >
-                    <div className="aspect-[4/5] overflow-hidden bg-secondary">
-                      <img
-                        src={images[key].url}
-                        alt={name}
-                        width={1080}
-                        height={1350}
-                        loading="lazy"
-                        className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
-                      />
-                    </div>
+                    <PieceDisplay piece={key} alt={name} className="aspect-[4/5]" />
                     <h3 className="mt-4 font-serif text-xl leading-snug">{name}</h3>
                     <span className="mt-1 inline-block text-sm text-muted-foreground underline decoration-border underline-offset-4 group-hover:text-gold-deep">
                       {t.shop.lookAsk}

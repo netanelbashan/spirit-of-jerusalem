@@ -32,6 +32,8 @@ export const he: Dict = {
     notFoundBody: "ייתכן שהקישור ישן, או שהיצירה כבר מצאה בית.",
     rights: "כל הזכויות שמורות.",
     announcement: "נוצר ביד, יצירה אחת בכל פעם.",
+    pauseMotion: "עצירת התנועה",
+    playMotion: "הפעלת התנועה",
     announcementAsk: "יש לכם משהו לשמר?",
     footerLine: "מזכרות, תכשיטים ויודאיקה משרף בעבודת יד.",
     explore: "לגלות",

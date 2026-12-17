@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useI18n } from "@/i18n";
 import { productText, type Product } from "@/lib/catalog";
+import { ProductImage } from "./PieceDisplay";
 
 export function ProductCard({ product }: { product: Product }) {
   const { t, locale, price } = useI18n();
@@ -8,17 +9,14 @@ export function ProductCard({ product }: { product: Product }) {
   const soldOut = product.stock < 1;
   return (
     <Link to="/shop/$slug" params={{ slug: product.slug }} className="group block">
-      <div className="relative aspect-[4/5] overflow-hidden bg-secondary">
-        {image && (
-          <img
-            src={image}
-            alt={productText(product, "name", locale)}
-            loading="lazy"
-            className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
-          />
-        )}
+      <div className="relative">
+        <ProductImage
+          src={image}
+          alt={productText(product, "name", locale)}
+          className="aspect-[4/5]"
+        />
         {soldOut && (
-          <span className="absolute start-3 top-3 rounded-full bg-background/95 px-3 py-1 text-sm">
+          <span className="absolute start-0 bottom-2 rounded-full bg-navy px-3 py-1 text-sm text-background">
             {t.common.soldOut}
           </span>
         )}

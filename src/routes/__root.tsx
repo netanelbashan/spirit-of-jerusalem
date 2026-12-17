@@ -157,7 +157,7 @@ function RootComponent() {
           </a>
           <SiteHeader />
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <main id="main" key={pathname} className="page-enter min-h-[60vh]">
+          <main id="main" key={pathname} className="overflow-x-clip page-enter min-h-[60vh]">
             <Outlet />
           </main>
           <SiteFooter />

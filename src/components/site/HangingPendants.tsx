@@ -10,6 +10,7 @@ import {
   seaShoreCutout,
   stoneTeardropCutout,
 } from "@/lib/images";
+import { animateStage } from "@/lib/motion";
 
 interface Pendant {
   image: { url: string; width: number; height: number };
@@ -91,74 +92,6 @@ const SETS = {
 
 export type PendantSet = keyof typeof SETS;
 
-interface Swing {
-  angle: number;
-  velocity: number;
-}
-
-/** Runs the pendants as damped pendulums: a faint breeze, plus a push whenever the pointer brushes past. */
-function usePendulums() {
-  const stageRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const nodes = [...stage.querySelectorAll<HTMLElement>("[data-swing]")];
-    const swings: Swing[] = nodes.map((_, index) => ({
-      angle: 0,
-      velocity: index % 2 === 0 ? 16 : -16,
-    }));
-    let frame = 0;
-    let last = 0;
-
-    const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.04);
-      last = now;
-      swings.forEach((swing, index) => {
-        const node = nodes[index];
-        if (!node) return;
-        const stiffness = 5 + index;
-        const breeze = Math.sin(now / 1900 + index * 1.7) * 3.2;
-        swing.velocity += (breeze - stiffness * swing.angle - 0.75 * swing.velocity) * dt;
-        swing.angle = Math.max(-11, Math.min(11, swing.angle + swing.velocity * dt));
-        node.style.transform = `rotate(${swing.angle.toFixed(3)}deg)`;
-      });
-      frame = requestAnimationFrame(tick);
-    };
-
-    const onMove = (event: PointerEvent) => {
-      nodes.forEach((node, index) => {
-        const swing = swings[index];
-        const rect = node.querySelector("img")?.getBoundingClientRect();
-        if (!swing || !rect || rect.width === 0) return;
-        const near =
-          event.clientX > rect.left - 12 &&
-          event.clientX < rect.right + 12 &&
-          event.clientY > rect.top - 12 &&
-          event.clientY < rect.bottom + 12;
-        // The piece hangs below its pivot, so moving it right is a negative rotation.
-        if (near) swing.velocity -= Math.max(-9, Math.min(9, event.movementX * 0.55));
-      });
-    };
-
-    const visibility = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      if (!entry?.isIntersecting) return;
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    });
-    visibility.observe(stage);
-    stage.addEventListener("pointermove", onMove, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      visibility.disconnect();
-      stage.removeEventListener("pointermove", onMove);
-    };
-  }, []);
-
-  return stageRef;
-}
-
 interface HangingPendantsProps {
   set: PendantSet;
   /** With products, each piece links to its page or to the lookbook. Without, the display is decorative. */
@@ -168,7 +101,8 @@ interface HangingPendantsProps {
 
 export function HangingPendants({ set, products, className }: HangingPendantsProps) {
   const { t, locale, price } = useI18n();
-  const stageRef = usePendulums();
+  const stageRef = useRef<HTMLDivElement>(null);
+  useEffect(() => (stageRef.current ? animateStage(stageRef.current) : undefined), []);
 
   return (
     <div
@@ -198,7 +132,7 @@ export function HangingPendants({ set, products, className }: HangingPendantsPro
         } as CSSProperties;
         const body = (
           <span className="pendant-drop">
-            <span data-swing className="pendant-swing">
+            <span data-move="swing" className="pendant-swing">
               <svg
                 className="pendant-cord"
                 viewBox="0 0 20 100"

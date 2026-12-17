@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Minus, Plus } from "lucide-react";
+import { ProductImage } from "@/components/site/PieceDisplay";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
 import { useCart } from "@/lib/cart";
@@ -91,11 +92,9 @@ function Cart() {
                 <Link
                   to="/shop/$slug"
                   params={{ slug: product.slug }}
-                  className="block aspect-[4/5] overflow-hidden bg-secondary"
+                  className="block"
                 >
-                  {product.images[0] && (
-                    <img src={product.images[0]} alt={name} className="size-full object-cover" />
-                  )}
+                  <ProductImage src={product.images[0]} alt={name} still className="aspect-[4/5]" />
                 </Link>
                 <div className="min-w-0">
                   <h2 className="font-serif text-2xl">{name}</h2>

@@ -3,15 +3,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ImagePlus } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import {
-  botanicalDrop,
-  botanicalTeardrop,
-  bowl,
-  plaquePhoto,
-  plaqueSatin,
-  plaqueWood,
-} from "@/lib/images";
 import { Sprig } from "@/components/site/Botanical";
+import { PieceDisplay } from "@/components/site/PieceDisplay";
 import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { QuestionList } from "@/components/site/QuestionList";
 import { Reveal } from "@/components/site/Reveal";
@@ -45,12 +38,12 @@ export const Route = createFileRoute("/custom-preservation")({
 });
 
 const GALLERY = [
-  { src: plaqueSatin.url, className: "col-span-2 aspect-[5/4]" },
-  { src: plaquePhoto.url, className: "col-span-2 aspect-[5/4]" },
-  { src: botanicalTeardrop.url, className: "aspect-[4/5] md:aspect-auto" },
-  { src: botanicalDrop.url, className: "aspect-[4/5] md:aspect-auto" },
-  { src: bowl.url, className: "col-span-2 aspect-[16/9] md:aspect-auto" },
-];
+  { piece: "plaqueSatin", className: "col-span-2 aspect-[5/4]" },
+  { piece: "plaquePhoto", className: "col-span-2 aspect-[5/4]" },
+  { piece: "botanicalTeardrop", className: "aspect-[4/5]" },
+  { piece: "botanicalDrop", className: "aspect-[4/5]" },
+  { piece: "bowl", className: "col-span-2 aspect-[5/4] md:aspect-auto" },
+] as const;
 
 function CustomPreservation() {
   const { t, price } = useI18n();
@@ -75,14 +68,14 @@ function CustomPreservation() {
               {t.home.heroNote.replace("{min}", price(450))}
             </p>
           </div>
-          <img
-            src={plaqueWood.url}
-            alt={c.galleryAlts[0]}
-            width={1600}
-            height={1200}
-            fetchPriority="high"
-            className="aspect-[4/3] size-full object-cover lg:aspect-auto"
-          />
+          <div className="px-5 pb-10 md:px-10 lg:py-10">
+            <PieceDisplay
+              piece="plaqueWood"
+              alt={c.galleryAlts[0] ?? ""}
+              priority
+              className="aspect-[4/3] lg:aspect-auto lg:h-full"
+            />
+          </div>
         </div>
       </section>
 
@@ -110,19 +103,17 @@ function CustomPreservation() {
             <h2 className="text-4xl md:text-5xl">{c.galleryTitle}</h2>
             <p className="max-w-xl leading-relaxed text-muted-foreground">{c.galleryNote}</p>
           </Reveal>
-          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-6">
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6 md:gap-y-14">
             {GALLERY.map((image, index) => (
               <Reveal
-                key={image.src}
-                variant="img"
+                key={image.piece}
                 delay={(index % 3) * 80}
                 className={image.className}
               >
-                <img
-                  src={image.src}
+                <PieceDisplay
+                  piece={image.piece}
                   alt={c.galleryAlts[index] ?? ""}
-                  loading="lazy"
-                  className="size-full object-cover"
+                  className="size-full"
                 />
               </Reveal>
             ))}

@@ -452,6 +452,85 @@
   }
 }
 
+/*
+ * A finished piece without a photographed background (PieceDisplay.tsx). The stage keeps its own
+ * proportions inside whatever box the page gives it; parts are moved by src/lib/motion.ts.
+ */
+.piece {
+  position: relative;
+  container-type: size;
+  /* Only the top is clipped: chains disappear behind the rod, everything else may swing out. */
+  clip-path: inset(0 -50vw -50vh);
+}
+.piece-rod {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--gold);
+}
+.piece-stage {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: min(100cqh, 100cqw / var(--ratio));
+  aspect-ratio: var(--ratio);
+  transform: translateX(-50%);
+  container-type: size;
+}
+.piece-part {
+  position: absolute;
+  display: block;
+  will-change: transform;
+}
+.piece-part img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  filter: drop-shadow(0.3rem 0.6rem 0.5rem oklch(0.35 0.05 60 / 0.28));
+}
+.piece-cord {
+  position: relative;
+}
+
+/* Photographs of a place (the stall, the workbench) drift slowly inside their frame. */
+@keyframes drift {
+  from {
+    transform: scale(1.04) translate(-1%, 0.6%);
+  }
+  to {
+    transform: scale(1.13) translate(1.8%, -1.4%);
+  }
+}
+.js .reveal-img img.drift {
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.js .reveal-img img.drift-back {
+  animation-direction: alternate-reverse;
+}
+
+/* The row of necklaces leans as if a draught passed; the top edge, where they hang, stays put. */
+@keyframes necklace-sway {
+  from {
+    transform: scale(1.06) skewX(-1.6deg);
+  }
+  to {
+    transform: scale(1.06) skewX(1.6deg);
+  }
+}
+.necklace-row {
+  transform: scale(1.06);
+  transform-origin: 50% 0;
+  animation: necklace-sway 4.5s ease-in-out infinite alternate;
+}
+html[data-still] .necklace-row,
+html[data-still] .reveal-img img.drift {
+  animation-play-state: paused;
+}
+
 /* Keeps the floating WhatsApp button clear of the phone buy bar. */
 html[data-buybar] .wa-fab {
   bottom: 6rem;
@@ -469,6 +548,8 @@ html[data-buybar] .wa-fab {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .necklace-row,
+  .js .reveal-img img.drift,
   .pendant-drop,
   .rise {
     animation: none;

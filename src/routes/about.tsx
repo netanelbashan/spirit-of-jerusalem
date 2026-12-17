@@ -32,7 +32,7 @@ function About() {
             alt={a.stallAlt}
             width={1200}
             height={1200}
-            className="size-full object-cover"
+            className="size-full object-cover drift"
           />
         </Reveal>
         <Reveal>
@@ -71,7 +71,7 @@ function About() {
               loading="lazy"
               width={1600}
               height={1000}
-              className="size-full object-cover"
+              className="size-full object-cover drift drift-back"
             />
           </Reveal>
           <Reveal variant="img" delay={100} className="aspect-[4/5]">
@@ -81,7 +81,7 @@ function About() {
               loading="lazy"
               width={1200}
               height={1600}
-              className="size-full object-cover"
+              className="size-full object-cover drift"
             />
           </Reveal>
         </div>

@@ -12,10 +12,12 @@ import { toast } from "sonner";
 import { ProductCard } from "@/components/site/ProductCard";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { ProductImage } from "@/components/site/PieceDisplay";
 import { useI18n } from "@/i18n";
 import { useCart } from "@/lib/cart";
 import { inStockFirst, isCategory, productText } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
+import { pieceForPhoto } from "@/lib/pieces";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/shop/$slug")({
@@ -138,21 +140,18 @@ function ProductPage() {
             <button
               type="button"
               aria-label={t.shop.zoom}
-              className="relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-secondary"
+              className="relative block aspect-[4/5] w-full cursor-zoom-in overflow-clip"
               onMouseEnter={() => setZoomed(true)}
               onMouseLeave={() => setZoomed(false)}
               onMouseMove={onMove}
               onClick={() => setLightbox(true)}
             >
-              <img
-                src={image}
-                alt={name}
-                fetchPriority="high"
-                width={1200}
-                height={1500}
-                className="size-full object-cover transition-transform duration-500 ease-out"
+              <div
+                className="size-full transition-transform duration-500 ease-out"
                 style={{ transformOrigin: origin, transform: zoomed ? "scale(2)" : "scale(1)" }}
-              />
+              >
+                <ProductImage src={image} alt={name} priority className="size-full" />
+              </div>
               <span className="absolute end-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-background/85">
                 <ZoomIn className="size-4" strokeWidth={1.4} />
               </span>
@@ -172,7 +171,7 @@ function ProductPage() {
                     index === active ? "border-navy" : "border-transparent",
                   )}
                 >
-                  <img src={src} alt="" loading="lazy" className="size-full object-cover" />
+                  <ProductImage src={src} alt="" still className="size-full" />
                 </button>
               ))}
             </div>
@@ -316,7 +315,11 @@ function ProductPage() {
       <Dialog open={lightbox} onOpenChange={setLightbox}>
         <DialogContent className="max-h-[92vh] max-w-[min(92vw,56rem)] overflow-auto border-0 bg-background p-2">
           <DialogTitle className="sr-only">{name}</DialogTitle>
-          {image && <img src={image} alt={name} className="h-auto w-full" />}
+          {pieceForPhoto(image) ? (
+            <ProductImage src={image} alt={name} className="mx-auto h-[80vh] w-full" />
+          ) : (
+            image && <img src={image} alt={name} className="h-auto w-full" />
+          )}
         </DialogContent>
       </Dialog>
     </div>

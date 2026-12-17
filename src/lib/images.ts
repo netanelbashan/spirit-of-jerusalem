@@ -52,7 +52,41 @@ export const seaShoreCutout = { url: "/images/sea-shore-pendant-cutout.webp", wi
 export const goldenSandCutout = { url: "/images/golden-sand-pendant-cutout.webp", width: 600, height: 627 };
 export const stoneTeardropCutout = { url: "/images/stone-teardrop-cutout.webp", width: 520, height: 690 };
 
-export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, plaquePhoto, bowl, necklaces, stall, bookmarks, petalBlock, goldFlowers, roseHearts, jewelryTree, mouldsFlowers, mouldsTeardrops, shellsInMould, curingPieces, botanicalTeardropCutout, botanicalDiamondCutout, goldLeafCutout, seaShoreCutout, goldenSandCutout, stoneTeardropCutout] as const;
+// Finished pieces without their photographed backgrounds; placement is in src/lib/pieces.ts.
+export const cutouts = {
+  seaShoreChain: { url: "/images/sea-shore-pendant-chain.webp", width: 519, height: 1135 },
+  goldenSandChain: { url: "/images/golden-sand-pendant-chain.webp", width: 612, height: 1137 },
+  pressedBloomChain: { url: "/images/pressed-bloom-pendant-chain.webp", width: 503, height: 781 },
+  seaFoam1: { url: "/images/sea-foam-earrings-1.webp", width: 441, height: 887 },
+  seaFoam2: { url: "/images/sea-foam-earrings-2.webp", width: 465, height: 892 },
+  goldLeafChain: { url: "/images/gold-leaf-pendant-chain.webp", width: 407, height: 1031 },
+  pearlDropChain: { url: "/images/pearl-drop-pendant-chain.webp", width: 429, height: 1125 },
+  pearlNecklaceChain: { url: "/images/pearl-necklace-chain.webp", width: 708, height: 1190 },
+  sandHeart: { url: "/images/sand-heart-keyring-cutout.webp", width: 485, height: 1189 },
+  seaShoreEarring1: { url: "/images/sea-shore-earrings-1.webp", width: 320, height: 765 },
+  seaShoreEarring2: { url: "/images/sea-shore-earrings-2.webp", width: 323, height: 755 },
+  sandEarring1: { url: "/images/golden-sand-earrings-1.webp", width: 317, height: 707 },
+  sandEarring2: { url: "/images/golden-sand-earrings-2.webp", width: 310, height: 713 },
+  pearlEarring1: { url: "/images/pearl-chain-earrings-1.webp", width: 302, height: 908 },
+  pearlEarring2: { url: "/images/pearl-chain-earrings-2.webp", width: 296, height: 900 },
+  goldFlower1: { url: "/images/gold-flower-set-1.webp", width: 257, height: 619 },
+  goldFlower2: { url: "/images/gold-flower-set-2.webp", width: 259, height: 642 },
+  goldFlower3: { url: "/images/gold-flower-set-3.webp", width: 337, height: 433 },
+  botanicalDrop: { url: "/images/botanical-drop-cutout.webp", width: 656, height: 822 },
+  shellRound1: { url: "/images/shell-sea-rounds-1.webp", width: 351, height: 356 },
+  shellRound2: { url: "/images/shell-sea-rounds-2.webp", width: 348, height: 346 },
+  bookmarks: { url: "/images/resin-bookmarks-cutout.webp", width: 871, height: 1316 },
+  petalBlock: { url: "/images/petal-block-cutout.webp", width: 387, height: 485 },
+  roseHearts: { url: "/images/rose-hearts-cutout.webp", width: 974, height: 890 },
+  plaqueWood: { url: "/images/keepsake-plaque-wood-cutout.webp", width: 1100, height: 745 },
+  plaqueSatin: { url: "/images/keepsake-plaque-satin-cutout.webp", width: 877, height: 628 },
+  plaquePhoto: { url: "/images/wedding-photo-plaque-cutout.webp", width: 1200, height: 1118 },
+  bowl: { url: "/images/botanical-bowl-cutout.webp", width: 931, height: 831 },
+  jewelryTree: { url: "/images/jewelry-tree-cutout.webp", width: 1400, height: 1346 },
+  necklaces: { url: "/images/necklace-collection-cutout.webp", width: 1800, height: 1091 },
+};
+
+export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, plaquePhoto, bowl, necklaces, stall, bookmarks, petalBlock, goldFlowers, roseHearts, jewelryTree, mouldsFlowers, mouldsTeardrops, shellsInMould, curingPieces, botanicalTeardropCutout, botanicalDiamondCutout, goldLeafCutout, seaShoreCutout, goldenSandCutout, stoneTeardropCutout, ...Object.values(cutouts)] as const;
 
 // Resolve historical product URLs without changing shared data or older deployments.
 const legacyImages = new Map<string, string>([
