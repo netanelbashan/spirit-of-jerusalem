@@ -60,7 +60,7 @@ function About() {
 
       <section className="mx-auto mt-16 max-w-7xl px-5 md:mt-24 md:px-10">
         <Reveal className="grid gap-4 md:grid-cols-2 md:gap-10">
-          <h2 className="text-4xl md:text-5xl">{t.home.studioTitle}</h2>
+          <h2 className="giant">{t.home.studioTitle}</h2>
           <p className="max-w-lg leading-relaxed text-muted-foreground">{t.home.studioBody}</p>
         </Reveal>
         <div className="mt-10 grid gap-4 sm:grid-cols-[1.9fr_1fr] md:gap-6">

@@ -3,12 +3,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ImagePlus } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import { Sprig } from "@/components/site/Botanical";
+import { Stamp } from "@/components/site/Drop";
+import { FormSent } from "@/components/site/FormSent";
 import { PieceDisplay } from "@/components/site/PieceDisplay";
 import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { QuestionList } from "@/components/site/QuestionList";
 import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
+import { DateField } from "@/components/site/Fields";
+import { Shoreline } from "@/components/site/Shoreline";
 import { useI18n } from "@/i18n";
 import { FAMILY_PIECES, type FamilyPiece } from "@/lib/catalog";
 import { en } from "@/i18n/en";
@@ -42,7 +45,7 @@ const GALLERY = [
   { piece: "plaquePhoto", className: "col-span-2 aspect-[5/4]" },
   { piece: "botanicalTeardrop", className: "aspect-[4/5]" },
   { piece: "botanicalDrop", className: "aspect-[4/5]" },
-  { piece: "bowl", className: "col-span-2 aspect-[5/4] md:aspect-auto" },
+  { piece: "petalBlock", className: "col-span-2 aspect-[5/4] md:aspect-auto" },
 ] as const;
 
 function CustomPreservation() {
@@ -51,32 +54,35 @@ function CustomPreservation() {
 
   return (
     <>
-      <section className="overflow-clip bg-stone">
-        <div className="grid lg:min-h-[34rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:ps-[max(0px,calc((100vw-80rem)/2))]">
-          <div className="px-5 pt-9 pb-8 md:px-10 lg:self-center lg:py-14">
-            <h1 className="text-[clamp(2.5rem,4.6vw,4.5rem)] leading-[1.05] text-balance">
+      <section className="relative overflow-clip bg-aqua pb-[clamp(2.5rem,5vw,5rem)]">
+        <div className="grid lg:min-h-[min(34rem,calc(100svh-13rem))] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:ps-[max(0px,calc((100vw-80rem)/2))]">
+          <div className="px-5 pt-6 pb-5 md:px-10 lg:self-center lg:py-14">
+            <h1 className="text-[clamp(2.75rem,min(7.4vw,14svh),8rem)] leading-[0.98] text-balance">
               {c.title}
             </h1>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-pretty md:text-xl">{c.lead}</p>
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <p className="mt-4 max-w-lg leading-relaxed text-pretty md:text-xl">{c.lead}</p>
+            <div className="mt-5 flex gap-3 *:flex-1 sm:*:flex-none max-sm:*:px-4">
               <a href="#inquiry" className="btn btn-solid">
                 {c.cta}
               </a>
               <WhatsAppButton message={c.waMessage} />
             </div>
-            <p className="mt-5 text-foreground/75">
-              {t.home.heroNote.replace("{min}", price(450))}
-            </p>
+            <p className="hero-optional mt-5">{t.home.heroNote.replace("{min}", price(450))}</p>
           </div>
-          <div className="px-5 pb-10 md:px-10 lg:py-10">
+          <div className="px-5 pb-6 md:px-10 lg:py-8">
             <PieceDisplay
-              piece="plaqueWood"
-              alt={c.galleryAlts[0] ?? ""}
+              piece="bowl"
+              alt={c.heroAlt}
               priority
-              className="aspect-[4/3] lg:aspect-auto lg:h-full"
+              className="h-[min(21svh,13rem)] lg:h-full"
             />
           </div>
         </div>
+        <Shoreline
+          sea="var(--aqua)"
+          land="var(--background)"
+          className="[--shore:clamp(3rem,5vw,5rem)]"
+        />
       </section>
 
       {/* Services */}
@@ -100,16 +106,12 @@ function CustomPreservation() {
       <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
           <Reveal className="grid gap-4 md:grid-cols-2 md:gap-10">
-            <h2 className="text-4xl md:text-5xl">{c.galleryTitle}</h2>
+            <h2 className="giant">{c.galleryTitle}</h2>
             <p className="max-w-xl leading-relaxed text-muted-foreground">{c.galleryNote}</p>
           </Reveal>
           <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-4 md:gap-x-6 md:gap-y-14">
             {GALLERY.map((image, index) => (
-              <Reveal
-                key={image.piece}
-                delay={(index % 3) * 80}
-                className={image.className}
-              >
+              <Reveal key={image.piece} delay={(index % 3) * 80} className={image.className}>
                 <PieceDisplay
                   piece={image.piece}
                   alt={c.galleryAlts[index] ?? ""}
@@ -132,7 +134,7 @@ function CustomPreservation() {
       {/* Starting price */}
       <section className="bg-navy text-background">
         <Reveal className="mx-auto grid max-w-7xl gap-4 px-5 py-12 md:grid-cols-2 md:items-center md:gap-10 md:px-10 md:py-16">
-          <h2 className="text-4xl md:text-5xl">
+          <h2 className="giant">
             {c.priceTitle}{" "}
             <span className="text-gold" dir="ltr">
               {price(450)}
@@ -152,7 +154,7 @@ function CustomPreservation() {
         </Reveal>
         <Reveal delay={80}>
           <h2 className="mb-6 text-3xl md:text-4xl">{c.questionsTitle}</h2>
-          <QuestionList items={t.faq.items.slice(2)} />
+          <QuestionList items={t.faq.items.slice(2, 5)} />
           <Link
             to="/faq"
             className="mt-6 inline-block underline underline-offset-4 hover:text-gold-deep"
@@ -163,15 +165,20 @@ function CustomPreservation() {
       </section>
 
       {/* Inquiry */}
-      <section id="inquiry" className="scroll-mt-16 border-t border-border bg-stone">
+      <section
+        id="inquiry"
+        data-flush="sand"
+        className="scroll-mt-16 border-t border-border bg-stone"
+      >
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20">
-          <Reveal>
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
             <h2 className="text-4xl text-balance md:text-5xl">{c.formTitle}</h2>
-            <p className="mt-5 max-w-sm leading-relaxed text-muted-foreground">{c.formIntro}</p>
+            <p className="mt-5 max-w-sm leading-relaxed">{c.formIntro}</p>
             <div className="mt-8 hidden lg:block">
               <h3 className="text-2xl">{c.waTitle}</h3>
               <p className="mt-3 leading-relaxed text-muted-foreground">{c.waBody}</p>
               <WhatsAppButton message={c.waMessage} className="mt-6" />
+              <Stamp className="mt-16 size-44 -rotate-12 text-gold-deep" />
             </div>
           </Reveal>
           <InquiryForm />
@@ -217,25 +224,15 @@ function InquiryForm() {
 
   if (mutation.data?.ok) {
     return (
-      <div
-        role="status"
-        ref={(node) => node?.scrollIntoView({ block: "center" })}
-        className="rounded-3xl flex flex-col items-start justify-center border border-border bg-card p-10 md:p-14"
-      >
-        <Sprig />
-        <h3 className="mt-6 text-4xl">{f.successTitle}</h3>
-        <p className="mt-4 text-muted-foreground">{f.successBody}</p>
-        <button
-          type="button"
-          className="btn btn-line mt-8"
-          onClick={() => {
-            setFileNames([]);
-            mutation.reset();
-          }}
-        >
-          {f.another}
-        </button>
-      </div>
+      <FormSent
+        title={f.successTitle}
+        body={f.successBody}
+        again={f.another}
+        onAgain={() => {
+          setFileNames([]);
+          mutation.reset();
+        }}
+      />
     );
   }
 
@@ -293,10 +290,7 @@ function InquiryForm() {
               className="field mt-2"
             />
           </label>
-          <label className={label}>
-            {f.eventDate}
-            <input name="event_date" type="date" className="field mt-2" />
-          </label>
+          <DateField name="event_date" label={f.eventDate} />
         </div>
       </fieldset>
 

@@ -53,7 +53,7 @@ export function OrdersPanel() {
                   Status
                   <select
                     value={order.status}
-                    className="ms-3 cursor-pointer border border-input bg-transparent px-2 py-1.5 text-sm text-foreground normal-case"
+                    className="ms-3 cursor-pointer border border-input bg-transparent px-2 py-1.5 text-base text-foreground normal-case"
                     onChange={(event) => setStatus.mutate({ id: order.id, status: event.target.value })}
                   >
                     {STATUSES.map((status) => (

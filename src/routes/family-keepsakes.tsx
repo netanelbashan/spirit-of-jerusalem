@@ -44,7 +44,7 @@ function FamilyKeepsakes() {
             return (
               <li key={piece} id={piece} className="scroll-mt-28">
                 <Reveal delay={(index % 2) * 80} className="flex h-full flex-col">
-                  <div className="flex justify-center bg-stone px-6 py-8">
+                  <div className="flex justify-center bg-aqua px-6 py-8">
                     <KeepsakeDrawing piece={piece} className="max-w-64" />
                   </div>
                   <h2 className="mt-6 text-3xl md:text-4xl">{item.title}</h2>

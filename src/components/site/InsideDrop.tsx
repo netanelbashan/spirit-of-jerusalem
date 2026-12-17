@@ -1,0 +1,96 @@
+import { useEffect, useRef } from "react";
+import { useI18n } from "@/i18n";
+import { teardropCloseup } from "@/lib/images";
+import { isStill } from "@/lib/motion";
+
+/** Where each note points, in % of the pendant, and the side of the screen its text sits on. */
+const SPOTS = [
+  { x: 50, y: 9, side: "right" },
+  { x: 44, y: 34, side: "left" },
+  { x: 78, y: 52, side: "right" },
+  // Opposite the headline, which starts at the reading side.
+  { x: 66, y: 86, side: "free" },
+] as const;
+
+/**
+ * One pendant, as large as the screen allows, and what it is made of. On wide screens the section is
+ * held while scrolling brings the pendant closer and the notes are drawn one after another; on phones
+ * the same notes are a numbered list under the pendant.
+ */
+export function InsideDrop() {
+  const { t, dir } = useI18n();
+  const c = t.home.inside;
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (isStill()) return;
+      const rect = node.getBoundingClientRect();
+      const room = rect.height - window.innerHeight;
+      const progress = room > 40 ? Math.max(0, Math.min(1, -rect.top / room)) : 1;
+      node.style.setProperty("--zoom", String(0.86 + progress * 0.2));
+      node.dataset["notes"] = String(Math.min(SPOTS.length, Math.floor(progress * 4.6 + 0.6)));
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  return (
+    <section
+      ref={ref}
+      aria-labelledby="inside-title"
+      data-notes={SPOTS.length}
+      className="inside relative bg-sea text-background"
+    >
+      <div className="inside-frame">
+        <h2 id="inside-title" className="inside-title">
+          {c.title}
+        </h2>
+        <div className="inside-piece">
+          <img
+            src={teardropCloseup.url}
+            alt={c.alt}
+            width={teardropCloseup.width}
+            height={teardropCloseup.height}
+            loading="lazy"
+          />
+          <ol className="inside-notes">
+            {SPOTS.map((spot, index) => {
+              const note = c.notes[index];
+              if (!note) return null;
+              return (
+                <li
+                  key={note.title}
+                  data-side={spot.side === "free" ? (dir === "rtl" ? "left" : "right") : spot.side}
+                  data-index={index + 1}
+                  style={{ "--x": `${spot.x}%`, "--y": `${spot.y}%` } as React.CSSProperties}
+                >
+                  <span className="inside-spot" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <div className="inside-note">
+                    <h3 className="text-2xl lg:text-3xl">{note.title}</h3>
+                    <p className="mt-1 leading-relaxed text-background/85">{note.body}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}

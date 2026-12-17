@@ -83,7 +83,7 @@ export function ProductsPanel() {
                   defaultValue={product.stock}
                   key={product.stock}
                   aria-label={`Stock for ${product.name_en}`}
-                  className="w-16 border border-input bg-transparent px-2 py-1 text-sm text-foreground"
+                  className="w-16 border border-input bg-transparent px-2 py-1 text-base text-foreground"
                   onBlur={(event) => {
                     const stock = Math.max(0, Math.floor(Number(event.target.value) || 0));
                     if (stock !== product.stock) patch.mutate({ id: product.id, values: { stock } });

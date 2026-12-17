@@ -13,3 +13,6 @@
 - [x] Family keepsakes page (chalaka hair, baby teeth, trips, ultrasound and bracelet), linked to the inquiry form; newer studio photographs
 - [x] Wedding plaque with the couple's photograph in the custom portfolio (couple agreed)
 - [x] Pieces shown without photographed backgrounds, hanging or floating with gentle motion, and a pause-motion button in the top bar
+- [x] Craft kits (one, two, group) and workshops page with an order request form; requests arrive with the custom inquiries
+- [ ] Kits and workshops: prices, kit contents, workshop place and length, and photographs (waiting for the studio)
+- [x] Redesign by the web-design skill: shoreline world in the logo colours, one-screen hero, close-up of the pendant, poured-drop steps, own date and number fields (see brand.md)

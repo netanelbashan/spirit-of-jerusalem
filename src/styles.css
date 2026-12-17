@@ -61,6 +61,8 @@
   --color-ring-offset-background: var(--background);
   --color-navy: var(--navy);
   --color-stone: var(--stone);
+  --color-aqua: var(--aqua);
+  --color-sea: var(--sea);
   --color-turquoise: var(--turquoise);
   --color-turquoise-soft: var(--turquoise-soft);
   --color-gold: var(--gold);
@@ -83,30 +85,33 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* Spirit of Jerusalem: Jerusalem cream, deep navy, Mediterranean turquoise, warm gold, sage, dusty rose. */
+/* Spirit of Jerusalem: the aqua paper and copper line of the logo, deep sea, and the sand it runs onto. */
 :root {
   --radius: 0.125rem;
-  --background: oklch(0.965 0.013 88);
+  --background: oklch(0.982 0.006 200);
   --foreground: oklch(0.292 0.045 251);
-  --card: oklch(0.988 0.006 88);
+  --card: oklch(0.995 0.003 200);
   --card-foreground: oklch(0.292 0.045 251);
-  --popover: oklch(0.988 0.006 88);
+  --popover: oklch(0.995 0.003 200);
   --popover-foreground: oklch(0.292 0.045 251);
   --primary: oklch(0.292 0.045 251);
-  --primary-foreground: oklch(0.965 0.013 88);
-  --secondary: oklch(0.935 0.018 85);
+  --primary-foreground: oklch(0.982 0.006 200);
+  --secondary: oklch(0.945 0.014 205);
   --secondary-foreground: oklch(0.292 0.045 251);
-  --muted: oklch(0.935 0.018 85);
+  --muted: oklch(0.945 0.014 205);
   --muted-foreground: oklch(0.46 0.03 250);
-  --accent: oklch(0.935 0.018 85);
+  --accent: oklch(0.945 0.014 205);
   --accent-foreground: oklch(0.292 0.045 251);
   --destructive: oklch(0.52 0.17 27);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.88 0.018 85);
-  --input: oklch(0.82 0.02 85);
+  --border: oklch(0.875 0.018 208);
+  --input: oklch(0.78 0.025 210);
   --ring: oklch(0.62 0.085 200);
   --navy: oklch(0.292 0.045 251);
-  --stone: oklch(0.905 0.027 82);
+  /* Sampled from the logo. */
+  --aqua: oklch(0.825 0.043 212);
+  --sea: oklch(0.405 0.062 222);
+  --stone: oklch(0.915 0.032 82);
   --turquoise: oklch(0.62 0.085 200);
   --turquoise-soft: oklch(0.83 0.04 205);
   --gold: oklch(0.72 0.095 70);
@@ -136,6 +141,8 @@
 
   html {
     scroll-behavior: smooth;
+    scrollbar-color: var(--turquoise) transparent;
+    -webkit-tap-highlight-color: transparent;
   }
 
   body {
@@ -157,6 +164,15 @@
     text-wrap: balance;
   }
 
+  a {
+    text-underline-offset: 0.2em;
+  }
+
+  input,
+  textarea {
+    caret-color: var(--gold-deep);
+  }
+
   ::selection {
     background-color: var(--turquoise-soft);
   }
@@ -166,6 +182,12 @@
   font-size: 1rem;
   color: var(--gold-deep);
   font-weight: 600;
+}
+
+/* The largest word of a section. */
+@utility giant {
+  font-size: clamp(3.25rem, 8.4vw, 8.5rem);
+  line-height: 0.98;
 }
 
 @utility btn {
@@ -425,14 +447,21 @@
     opacity 0.2s ease,
     transform 0.2s ease;
 }
-.pendant:hover,
 .pendant:focus-visible {
   z-index: 1;
 }
-.pendant:hover .pendant-label,
 .pendant:focus-visible .pendant-label {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pendant:hover {
+    z-index: 1;
+  }
+  .pendant:hover .pendant-label {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 @media (width >= 64rem) {
   .pendant {
@@ -531,6 +560,321 @@ html[data-still] .reveal-img img.drift {
   animation-play-state: paused;
 }
 
+/*
+ * Home hero: header and hero together are exactly one screen, so every size is capped by the height
+ * as well as the width. The pieces hang in front of the end of the headline, never its first word.
+ */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - 7.8rem);
+  min-height: 27rem;
+  overflow: clip;
+  background: var(--aqua);
+}
+.hero-title {
+  font-size: min(25vw, 15.5svh);
+  line-height: 0.92;
+  padding-top: calc(min(34vw, 25svh) + 6svh);
+}
+.hero-title > span {
+  white-space: nowrap;
+}
+@media (width >= 64rem) {
+  .hero {
+    height: calc(100svh - 7.9rem);
+  }
+  .hero-title {
+    /* What is left of the screen after the header, the text, the buttons and the beach. */
+    font-size: min(15.6vw, (100svh - 25.2rem) / 1.84);
+    padding-top: 3.4svh;
+  }
+}
+.hero .shoreline {
+  --shore: clamp(2.5rem, 7svh, 6rem);
+}
+.hero-body {
+  padding-bottom: calc(clamp(2.5rem, 7svh, 6rem) + 0.5rem);
+}
+@media (height < 52rem) {
+  .hero-optional {
+    display: none;
+  }
+}
+@media (width < 64rem) and (height < 44rem) {
+  .hero-title {
+    font-size: min(24vw, 12.9svh);
+    padding-top: calc(min(30vw, 23svh) + 4svh);
+  }
+}
+
+/* A phone on its side. */
+@media (40rem <= width < 64rem) and (height < 44rem) {
+  .hero-title {
+    font-size: 8.6svh;
+  }
+}
+
+/* A beach between two areas (Shoreline.tsx). */
+.shoreline {
+  position: absolute;
+  inset-inline: 0;
+  height: var(--shore, clamp(3.5rem, 8vw, 8rem));
+  overflow: clip;
+  pointer-events: none;
+}
+.shoreline svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.shoreline-flip {
+  top: -1px;
+  transform: scaleY(-1);
+}
+.foam {
+  fill: none;
+  stroke: white;
+  stroke-width: 4px;
+  vector-effect: non-scaling-stroke;
+}
+.foam-thin {
+  stroke-width: 1.5px;
+}
+.shoreline .tide {
+  animation: tide 7s ease-in-out infinite alternate;
+}
+.shoreline .tide-late {
+  animation-duration: 9s;
+  animation-delay: -4s;
+}
+@keyframes tide {
+  from {
+    transform: translate(-1.5%, -12%);
+  }
+  to {
+    transform: translate(1.5%, 20%);
+  }
+}
+
+/* Resin settling inside a poured drop. */
+.drop-resin {
+  animation: resin 6s ease-in-out infinite alternate;
+}
+@keyframes resin {
+  to {
+    transform: translateX(40px);
+  }
+}
+
+.stamp-ring {
+  transform-origin: 100px 100px;
+  animation: stamp-turn 60s linear infinite;
+}
+@keyframes stamp-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Two doors on the home page: the one you lean towards opens wider. */
+.doors {
+  display: flex;
+  flex-direction: column;
+}
+.door {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: clip;
+}
+.door-word {
+  font-family: var(--font-serif);
+  font-size: clamp(5rem, 24vw, 8rem);
+  line-height: 0.9;
+}
+@media (width >= 64rem) {
+  .doors {
+    flex-direction: row;
+  }
+  .door {
+    transition: flex-grow 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .door-word {
+    font-size: 13vw;
+  }
+}
+@media (width >= 64rem) and (hover: hover) and (pointer: fine) {
+  .door:hover {
+    flex-grow: 1.22;
+  }
+}
+
+/* The pendant from the inside (InsideDrop.tsx). */
+.inside-title {
+  font-size: clamp(3.75rem, 19vw, 7rem);
+  line-height: 0.95;
+  text-align: center;
+}
+.inside-frame {
+  padding: 3.5rem 1.25rem 4rem;
+}
+.inside-piece {
+  position: relative;
+  max-width: 34rem;
+  margin: 2rem auto 0;
+}
+.inside-piece > img {
+  display: block;
+  width: 78%;
+  height: auto;
+  margin-inline: auto;
+  filter: drop-shadow(0 1.5rem 2rem oklch(0.2 0.05 230 / 0.5));
+}
+.inside-notes {
+  margin-top: 2.25rem;
+}
+.inside-notes > li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.1rem;
+  border-top: 1px solid oklch(1 0 0 / 0.22);
+}
+.inside-spot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1.5px solid var(--gold);
+  border-radius: 50%;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+@media (width >= 64rem) and (height >= 38rem) {
+  .inside {
+    height: 260svh;
+  }
+  .inside-frame {
+    position: sticky;
+    top: 4.5rem;
+    height: calc(100svh - 4.5rem);
+    padding: 0;
+    overflow: clip;
+  }
+  .inside-title {
+    position: absolute;
+    inset-inline-start: 2.5rem;
+    bottom: 3svh;
+    font-size: min(13vw, 26svh);
+    white-space: nowrap;
+  }
+  .inside-piece {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(38vw, 66svh);
+    max-width: none;
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+  .inside-piece > img {
+    width: 100%;
+    transform: scale(var(--zoom, 1));
+  }
+  .inside-notes {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+  .inside-notes > li {
+    display: block;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .inside-spot {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--gold);
+    font-size: 0;
+    transform: translate(-50%, -50%);
+  }
+  /* The line from the detail out to its note, which always sits clear of the pendant. */
+  .inside-notes > li::after {
+    content: "";
+    position: absolute;
+    top: var(--y);
+    height: 1.5px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .inside-note {
+    position: absolute;
+    top: var(--y);
+    width: min(19vw, 18rem);
+    transform: translateY(-1.1rem);
+  }
+  .inside-notes > li[data-side="right"]::after {
+    left: var(--x);
+    right: -8%;
+    transform-origin: 0 50%;
+  }
+  .inside-notes > li[data-side="left"]::after {
+    right: calc(100% - var(--x));
+    left: -8%;
+    transform-origin: 100% 50%;
+  }
+  .inside-notes > li[data-side="right"] .inside-note {
+    left: 111%;
+  }
+  .inside-notes > li[data-side="left"] .inside-note {
+    right: 111%;
+  }
+  .inside:is([data-notes="1"], [data-notes="2"], [data-notes="3"], [data-notes="4"])
+    li[data-index="1"],
+  .inside:is([data-notes="2"], [data-notes="3"], [data-notes="4"]) li[data-index="2"],
+  .inside:is([data-notes="3"], [data-notes="4"]) li[data-index="3"],
+  .inside[data-notes="4"] li[data-index="4"] {
+    opacity: 1;
+    &::after {
+      transform: none;
+    }
+  }
+}
+
+.no-spinner {
+  appearance: textfield;
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}
+
+/* A last section that runs straight into the footer. */
+main:has(> [data-flush="sand"]:last-child) + footer {
+  --footer-land: var(--stone);
+  margin-top: 0;
+}
+main:has(> [data-flush="sea"]:last-child) + footer {
+  --footer-land: var(--aqua);
+  margin-top: 0;
+}
+
+html[data-still] :is(.tide, .drop-resin, .stamp-ring) {
+  animation-play-state: paused;
+}
+
 /* Keeps the floating WhatsApp button clear of the phone buy bar. */
 html[data-buybar] .wa-fab {
   bottom: 6rem;
@@ -548,6 +892,19 @@ html[data-buybar] .wa-fab {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Nothing is held while scrolling: the pendant and all four notes are simply there. */
+  .inside {
+    height: auto !important;
+  }
+  .inside-notes > li,
+  .inside-notes > li::after {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .shoreline .tide,
+  .drop-resin,
+  .stamp-ring,
   .necklace-row,
   .js .reveal-img img.drift,
   .pendant-drop,

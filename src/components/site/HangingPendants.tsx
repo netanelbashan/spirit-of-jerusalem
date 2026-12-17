@@ -57,11 +57,10 @@ const diamond = {
 // Back to front: later pieces overlap the cords of earlier ones.
 const SETS = {
   home: [
-    { ...goldLeaf, wide: [11, 62, 16], narrow: null },
-    { ...stones, wide: [88, 55, 20], narrow: null },
-    { ...seaShore, wide: [20, 15, 24], narrow: [16, 34, 25] },
-    { ...goldenSand, wide: [80, 13, 24], narrow: [84, 20, 25] },
-    { ...teardrop, wide: [50, 33, 40], narrow: [50, 12, 39] },
+    { ...stones, wide: [81, 52, 24], narrow: null },
+    { ...seaShore, wide: [77, 6, 27], narrow: [17, 5, 23] },
+    { ...goldenSand, wide: [93, 27, 25], narrow: [84, 4, 23] },
+    { ...teardrop, wide: [59, 24, 43], narrow: [50, 2, 31] },
   ],
   shop: [
     { ...stones, wide: [20, 34, 44], narrow: null },
@@ -83,6 +82,10 @@ const SETS = {
   family: [
     { ...seaShore, wide: [28, 34, 42], narrow: null },
     { ...teardrop, wide: [70, 10, 60], narrow: [50, 12, 88] },
+  ],
+  workshops: [
+    { ...stones, wide: [28, 34, 42], narrow: null },
+    { ...goldenSand, wide: [70, 12, 58], narrow: [50, 14, 84] },
   ],
   shipping: [
     { ...diamond, wide: [28, 30, 44], narrow: null },

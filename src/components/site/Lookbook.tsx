@@ -34,8 +34,7 @@ export function Lookbook() {
     >
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
         <Reveal>
-          <p className="eyebrow">{t.shop.lookEyebrow}</p>
-          <h2 id="look-title" className="mt-4 text-4xl md:text-5xl">
+          <h2 id="look-title" className="giant">
             {t.shop.lookTitle}
           </h2>
           <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">{t.shop.lookBody}</p>

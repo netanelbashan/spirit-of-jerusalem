@@ -43,6 +43,8 @@ export const mouldsFlowers = { url: "/images/moulds-flowers.jpg" };
 export const mouldsTeardrops = { url: "/images/moulds-teardrops.jpg" };
 export const shellsInMould = { url: "/images/shells-in-mould.jpg" };
 export const curingPieces = { url: "/images/curing-pieces.jpg" };
+export const workshopTable = { url: "/images/workshop-table.jpg" };
+export const workshopMaterials = { url: "/images/workshop-materials.jpg" };
 
 // Pendants cut out of their photographs, for the hanging display on the home page.
 export const botanicalTeardropCutout = { url: "/images/botanical-teardrop-cutout.webp", width: 720, height: 913 };
@@ -86,7 +88,10 @@ export const cutouts = {
   necklaces: { url: "/images/necklace-collection-cutout.webp", width: 1800, height: 1091 },
 };
 
-export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, plaquePhoto, bowl, necklaces, stall, bookmarks, petalBlock, goldFlowers, roseHearts, jewelryTree, mouldsFlowers, mouldsTeardrops, shellsInMould, curingPieces, botanicalTeardropCutout, botanicalDiamondCutout, goldLeafCutout, seaShoreCutout, goldenSandCutout, stoneTeardropCutout, ...Object.values(cutouts)] as const;
+/** The same teardrop pendant at close-up size, for the home page. */
+export const teardropCloseup = { url: "/images/teardrop-closeup.webp", width: 1500, height: 1903 };
+
+export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, plaquePhoto, bowl, necklaces, stall, bookmarks, petalBlock, goldFlowers, roseHearts, jewelryTree, mouldsFlowers, mouldsTeardrops, shellsInMould, curingPieces, workshopTable, workshopMaterials, botanicalTeardropCutout, botanicalDiamondCutout, goldLeafCutout, seaShoreCutout, goldenSandCutout, stoneTeardropCutout, teardropCloseup, ...Object.values(cutouts)] as const;
 
 // Resolve historical product URLs without changing shared data or older deployments.
 const legacyImages = new Map<string, string>([

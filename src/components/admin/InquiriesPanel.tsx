@@ -12,7 +12,7 @@ function StatusSelect({ value, onChange }: { value: string; onChange: (status: s
       Status
       <select
         value={value}
-        className="ms-3 cursor-pointer border border-input bg-transparent px-2 py-1.5 text-sm text-foreground normal-case"
+        className="ms-3 cursor-pointer border border-input bg-transparent px-2 py-1.5 text-base text-foreground normal-case"
         onChange={(event) => onChange(event.target.value)}
       >
         {STATUSES.map((status) => (
@@ -60,7 +60,7 @@ export function InquiriesPanel() {
 
   return (
     <div>
-      <h2 className="text-3xl">Custom inquiries</h2>
+      <h2 className="text-3xl">Custom, kit and workshop inquiries</h2>
       {isPending ? (
         <p className="mt-8 text-muted-foreground">Loading…</p>
       ) : !inquiries || inquiries.length === 0 ? (
@@ -88,7 +88,7 @@ export function InquiriesPanel() {
                 <dd>{inquiry.desired_product}</dd>
                 {inquiry.event_date && (
                   <>
-                    <dt className="text-muted-foreground">Event date</dt>
+                    <dt className="text-muted-foreground">Date</dt>
                     <dd>{inquiry.event_date}</dd>
                   </>
                 )}
@@ -106,7 +106,7 @@ export function InquiriesPanel() {
                 )}
                 {inquiry.design_preferences && (
                   <>
-                    <dt className="text-muted-foreground">Design</dt>
+                    <dt className="text-muted-foreground">Details</dt>
                     <dd className="whitespace-pre-wrap">{inquiry.design_preferences}</dd>
                   </>
                 )}

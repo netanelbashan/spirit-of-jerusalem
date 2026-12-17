@@ -22,7 +22,14 @@ export function WhatsAppFab() {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setShown(window.scrollY > 480);
+    const onScroll = () => {
+      // Step aside while the page shows its own WhatsApp button.
+      const another = [...document.querySelectorAll('main a.btn[href*="wa.me"]')].some((link) => {
+        const { top, bottom } = link.getBoundingClientRect();
+        return bottom > 0 && top < window.innerHeight;
+      });
+      setShown(window.scrollY > 480 && !another);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -35,12 +42,12 @@ export function WhatsAppFab() {
       rel="noopener noreferrer"
       aria-label={t.common.whatsapp}
       className={cn(
-        "wa-fab group fixed end-4 bottom-4 z-40 flex items-center rounded-full bg-whatsapp p-3 text-background shadow-lg shadow-navy/20 transition-all duration-300 hover:gap-2 hover:pe-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy md:end-5 md:bottom-5 md:p-3.5",
+        "wa-fab group fixed end-4 bottom-4 z-40 flex items-center rounded-full bg-whatsapp p-3 text-background shadow-lg shadow-navy/20 transition-[opacity,transform,visibility,padding,gap] duration-300 hover:gap-2 hover:pe-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy md:end-5 md:bottom-5 md:p-3.5",
         shown ? "visible" : "invisible translate-y-4 opacity-0",
       )}
     >
       <WhatsAppIcon className="size-6" />
-      <span className="max-w-0 overflow-hidden text-sm font-medium whitespace-nowrap transition-all duration-500 group-hover:max-w-48">
+      <span className="max-w-0 overflow-hidden text-sm font-medium whitespace-nowrap transition-[max-width] duration-300 group-hover:max-w-48">
         {t.common.whatsapp}
       </span>
     </a>

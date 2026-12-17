@@ -25,6 +25,7 @@ export function SiteHeader() {
   const links = [
     { to: "/custom-preservation", label: t.nav.custom },
     { to: "/family-keepsakes", label: t.nav.family },
+    { to: "/workshops", label: t.nav.workshops },
     { to: "/shop", label: t.nav.shop },
     { to: "/about", label: t.nav.about },
     { to: "/faq", label: t.nav.faq },
@@ -69,7 +70,7 @@ export function SiteHeader() {
       </div>
       <header
         className={cn(
-          "sticky top-0 z-30 border-b transition-all duration-300",
+          "sticky top-0 z-30 border-b transition-[background-color,border-color] duration-300",
           scrolled
             ? "border-border bg-background/92 backdrop-blur-md"
             : "border-transparent bg-background",
@@ -77,7 +78,7 @@ export function SiteHeader() {
       >
         <div
           className={cn(
-            "mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-all duration-300 md:px-10",
+            "mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 transition-[padding] duration-300 md:px-10",
             scrolled ? "py-2.5" : "py-4",
           )}
         >
@@ -92,7 +93,7 @@ export function SiteHeader() {
               width={96}
               height={96}
               className={cn(
-                "shrink-0 rounded-full transition-all duration-300",
+                "shrink-0 rounded-full transition-[width,height] duration-300",
                 scrolled ? "size-11" : "size-11 md:size-14",
               )}
             />

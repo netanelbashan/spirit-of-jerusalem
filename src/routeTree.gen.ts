@@ -20,6 +20,7 @@ import { Route as CustomPreservationRouteImport } from './routes/custom-preserva
 import { Route as FamilyKeepsakesRouteImport } from './routes/family-keepsakes'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as ShippingReturnsRouteImport } from './routes/shipping-returns'
+import { Route as WorkshopsRouteImport } from './routes/workshops'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopSlugRouteImport } from './routes/shop.$slug'
@@ -79,6 +80,11 @@ const ShippingReturnsRoute = ShippingReturnsRouteImport.update({
   path: '/shipping-returns',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkshopsRoute = WorkshopsRouteImport.update({
+  id: '/workshops',
+  path: '/workshops',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/family-keepsakes': typeof FamilyKeepsakesRoute
   '/faq': typeof FaqRoute
   '/shipping-returns': typeof ShippingReturnsRoute
+  '/workshops': typeof WorkshopsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
@@ -127,6 +134,7 @@ export interface FileRoutesByTo {
   '/family-keepsakes': typeof FamilyKeepsakesRoute
   '/faq': typeof FaqRoute
   '/shipping-returns': typeof ShippingReturnsRoute
+  '/workshops': typeof WorkshopsRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/shop': typeof ShopIndexRoute
@@ -145,6 +153,7 @@ export interface FileRoutesById {
   '/family-keepsakes': typeof FamilyKeepsakesRoute
   '/faq': typeof FaqRoute
   '/shipping-returns': typeof ShippingReturnsRoute
+  '/workshops': typeof WorkshopsRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/shop/$slug': typeof ShopSlugRoute
   '/shop/': typeof ShopIndexRoute
@@ -163,6 +172,7 @@ export interface FileRouteTypes {
     | '/family-keepsakes'
     | '/faq'
     | '/shipping-returns'
+    | '/workshops'
     | '/admin'
     | '/shop/$slug'
     | '/shop/'
@@ -179,6 +189,7 @@ export interface FileRouteTypes {
     | '/family-keepsakes'
     | '/faq'
     | '/shipping-returns'
+    | '/workshops'
     | '/admin'
     | '/shop/$slug'
     | '/shop'
@@ -196,6 +207,7 @@ export interface FileRouteTypes {
     | '/family-keepsakes'
     | '/faq'
     | '/shipping-returns'
+    | '/workshops'
     | '/_authenticated/admin'
     | '/shop/$slug'
     | '/shop/'
@@ -214,6 +226,7 @@ export interface RootRouteChildren {
   FamilyKeepsakesRoute: typeof FamilyKeepsakesRoute
   FaqRoute: typeof FaqRoute
   ShippingReturnsRoute: typeof ShippingReturnsRoute
+  WorkshopsRoute: typeof WorkshopsRoute
   ShopSlugRoute: typeof ShopSlugRoute
   ShopIndexRoute: typeof ShopIndexRoute
   ApiMediaSplatRoute: typeof ApiMediaSplatRoute
@@ -298,6 +311,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShippingReturnsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/workshops': {
+      id: '/workshops'
+      path: '/workshops'
+      fullPath: '/workshops'
+      preLoaderRoute: typeof WorkshopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -352,6 +372,7 @@ const rootRouteChildren: RootRouteChildren = {
   FamilyKeepsakesRoute: FamilyKeepsakesRoute,
   FaqRoute: FaqRoute,
   ShippingReturnsRoute: ShippingReturnsRoute,
+  WorkshopsRoute: WorkshopsRoute,
   ShopSlugRoute: ShopSlugRoute,
   ShopIndexRoute: ShopIndexRoute,
   ApiMediaSplatRoute: ApiMediaSplatRoute,

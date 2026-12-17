@@ -11,6 +11,12 @@ export function isCategory(value: string): value is Category {
 export const FAMILY_PIECES = ["hair", "teeth", "trip", "ultrasound"] as const;
 export type FamilyPiece = (typeof FAMILY_PIECES)[number];
 
+/** Craft kits by who they are for, and everything the workshop page takes requests for. */
+export const KIT_SIZES = ["solo", "couple", "group"] as const;
+export type KitSize = (typeof KIT_SIZES)[number];
+export const ORDER_KINDS = [...KIT_SIZES, "workshop"] as const;
+export type OrderKind = (typeof ORDER_KINDS)[number];
+
 export interface Product {
   id: string;
   slug: string;

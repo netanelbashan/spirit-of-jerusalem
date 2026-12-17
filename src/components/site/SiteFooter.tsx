@@ -1,4 +1,6 @@
 import { Link } from "@tanstack/react-router";
+import { Stamp } from "./Drop";
+import { Shoreline } from "./Shoreline";
 import { logo } from "@/lib/images";
 import { useI18n } from "@/i18n";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
@@ -6,8 +8,9 @@ import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 export function SiteFooter() {
   const { t } = useI18n();
   return (
-    <footer className="mt-16 bg-navy md:mt-24 text-background">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 md:grid-cols-[1.4fr_1fr_1fr] md:py-16 md:px-10">
+    <footer className="relative mt-16 bg-navy text-background md:mt-24">
+      <Shoreline flip sea="var(--navy)" land="var(--footer-land, var(--background))" />
+      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-5 pt-32 pb-12 md:grid-cols-[1.4fr_1fr_1fr] md:px-10 md:pt-48 md:pb-16">
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-4">
             <img
@@ -33,6 +36,9 @@ export function SiteFooter() {
           </Link>
           <Link to="/family-keepsakes" className="link-line w-fit text-background/90">
             {t.nav.family}
+          </Link>
+          <Link to="/workshops" className="link-line w-fit text-background/90">
+            {t.nav.workshops}
           </Link>
           <Link to="/shop" className="link-line w-fit text-background/90">
             {t.nav.shop}
@@ -65,11 +71,19 @@ export function SiteFooter() {
           </a>
         </nav>
       </div>
-      <div className="border-t border-background/15">
-        <p className="mx-auto max-w-7xl px-5 py-6 text-sm text-background/70 md:px-10">
-          © Spirit of Jerusalem. {t.common.rights}
+      <div className="mx-auto flex max-w-[100rem] items-end justify-between gap-6 px-5 md:px-10">
+        <p
+          dir="ltr"
+          aria-hidden="true"
+          className="font-serif text-[12.4vw] leading-[0.85] whitespace-nowrap xl:text-[min(10.6vw,10.6rem)]"
+        >
+          Spirit of Jerusalem
         </p>
+        <Stamp className="mb-4 hidden size-36 shrink-0 rotate-12 text-gold xl:block" />
       </div>
+      <p className="mx-auto max-w-[100rem] px-5 pt-8 pb-6 text-background/75 md:px-10">
+        © Spirit of Jerusalem. {t.common.rights}
+      </p>
     </footer>
   );
 }

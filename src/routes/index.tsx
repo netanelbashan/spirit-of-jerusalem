@@ -2,14 +2,15 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import { cutouts, mouldsFlowers, mouldsTeardrops } from "@/lib/images";
-import { Sprig } from "@/components/site/Botanical";
+import { cutouts, mouldsFlowers, mouldsTeardrops, workshopMaterials } from "@/lib/images";
 import { HangingPendants } from "@/components/site/HangingPendants";
+import { InsideDrop } from "@/components/site/InsideDrop";
 import { KeepsakeDrawing } from "@/components/site/KeepsakeDrawing";
 import { PieceDisplay } from "@/components/site/PieceDisplay";
 import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
+import { Shoreline } from "@/components/site/Shoreline";
 import { WhyUs } from "@/components/site/WhyUs";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
@@ -51,6 +52,9 @@ const RANGES: Record<(typeof CATEGORIES)[number], [number, number]> = {
 function Index() {
   const { t, price } = useI18n();
   const { data: products } = useSuspenseQuery(productsQuery);
+  /** Something can be bought or ordered in it today. */
+  const isOpen = (category: (typeof CATEGORIES)[number]) =>
+    category === "keepsakes" || products.some((product) => product.category === category);
   const featured = products
     .filter((product) => product.is_featured)
     .sort(inStockFirst)
@@ -59,111 +63,105 @@ function Index() {
   return (
     <>
       {/* Hero */}
-      <section className="overflow-clip bg-stone">
-        <div className="grid lg:ps-[max(0px,calc((100vw-80rem)/2))] lg:h-[min(50rem,calc(100svh-8rem))] lg:min-h-[36rem] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
-          <HangingPendants
-            set="home"
-            products={products}
-            className="h-[max(15.5rem,32svh)] max-h-80 lg:order-2 lg:h-full lg:max-h-none"
-          />
-          <div className="relative z-10 px-5 pt-1 pb-10 md:px-10 lg:self-center lg:py-12">
-            <h1 className="text-[clamp(2.75rem,5.1vw,5.75rem)] leading-[1.02]">
-              {t.home.heroLines.map((line, index) => (
-                <span
-                  key={line}
-                  className="rise block"
-                  style={{ "--delay": `${index * 110}ms` } as CSSProperties}
+      <section className="hero">
+        <div className="relative z-10 flex w-full flex-1 flex-col px-5 hero-body md:px-10">
+          <h1 className="hero-title">
+            {t.home.heroLines.map((line, index) => (
+              <span
+                key={line}
+                className="rise block"
+                style={{ "--delay": `${index * 110}ms` } as CSSProperties}
+              >
+                {line}
+              </span>
+            ))}
+          </h1>
+          <div
+            className="rise mt-auto flex items-end justify-between gap-8 pt-3"
+            style={{ "--delay": "320ms" } as CSSProperties}
+          >
+            <div className="max-w-xl lg:max-w-[min(36rem,39vw)]">
+              <p className="leading-relaxed text-pretty md:text-lg xl:text-xl">{t.home.lead}</p>
+              <div className="mt-4 flex gap-3">
+                <Link
+                  to="/custom-preservation"
+                  className="btn btn-solid flex-1 px-4 sm:flex-none sm:px-7"
                 >
-                  {line}
-                </span>
-              ))}
-            </h1>
-            <div className="rise" style={{ "--delay": "360ms" } as CSSProperties}>
-              <p className="mt-4 max-w-lg text-lg leading-relaxed md:mt-5 text-pretty md:text-xl">
-                {t.home.lead}
-              </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <Link to="/custom-preservation" className="btn btn-solid sm:whitespace-nowrap">
                   {t.home.ctaCustom}
                 </Link>
-                <Link to="/shop" className="btn btn-line sm:whitespace-nowrap">
+                <Link to="/shop" className="btn btn-line flex-1 px-4 sm:flex-none sm:px-7">
                   {t.home.ctaShop}
                 </Link>
               </div>
-              <p className="mt-5 text-base text-foreground/75">
-                {t.home.heroNote.replace("{min}", price(450))}
-              </p>
+              <p className="hero-optional mt-3">{t.home.heroNote.replace("{min}", price(450))}</p>
             </div>
           </div>
         </div>
+        <HangingPendants set="home" products={products} className="pendant-stage-fill z-20" />
+        <Shoreline sea="var(--aqua)" land="var(--background)" />
       </section>
 
       {/* Two experiences */}
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
-        <Reveal>
-          <h2 className="text-4xl md:text-5xl">{t.home.pathsEyebrow}</h2>
-        </Reveal>
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          <Reveal className="h-full">
+      <section aria-labelledby="paths-title">
+        <h2 id="paths-title" className="sr-only">
+          {t.home.pathsEyebrow}
+        </h2>
+        <div className="doors mt-8 md:mt-12">
+          {(
+            [
+              {
+                to: "/custom-preservation",
+                word: t.home.doorCustom,
+                title: t.home.pathCustomTitle,
+                body: t.home.pathCustomBody,
+                cta: t.home.pathCustomCta,
+                piece: "plaqueWood",
+                tone: "bg-stone",
+              },
+              {
+                to: "/shop",
+                word: t.home.doorShop,
+                title: t.home.pathShopTitle,
+                body: t.home.pathShopBody,
+                cta: t.home.pathShopCta,
+                piece: "jewelryTree",
+                tone: "bg-turquoise-soft",
+              },
+            ] as const
+          ).map((door) => (
             <Link
-              to="/custom-preservation"
-              className="group flex h-full flex-col border border-border bg-card transition-[border-color] duration-500 hover:border-gold"
+              key={door.to}
+              to={door.to}
+              className={`door group px-5 pt-10 pb-10 md:px-10 lg:pt-12 ${door.tone}`}
             >
-              <div className="bg-stone p-6 md:p-8">
-                <PieceDisplay piece="plaqueWood" alt="" className="aspect-[4/3]" />
-              </div>
-              <div className="flex flex-1 flex-col p-8 md:p-10">
-                <p className="mb-4 text-sm text-gold-deep">{t.home.pathCustomLabel}</p>
-                <h3 className="text-3xl md:text-4xl">{t.home.pathCustomTitle}</h3>
-                <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
-                  {t.home.pathCustomBody}
-                </p>
-                <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium">
-                  {t.home.pathCustomCta}
+              <span className="door-word block whitespace-nowrap">{door.word}</span>
+              <PieceDisplay
+                piece={door.piece}
+                alt=""
+                className="-mt-[8vw] aspect-[4/3] w-full lg:-mt-[5vw] lg:aspect-auto lg:h-[min(27vw,58svh)]"
+              />
+              <span className="mt-6 block max-w-md">
+                <span className="block font-serif text-3xl">{door.title}</span>
+                <span className="mt-2 block leading-relaxed">{door.body}</span>
+                <span className="mt-5 flex items-center gap-3 font-semibold">
+                  <span className="link-line">{door.cta}</span>
                   <ArrowRight
-                    className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                    className="size-5 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                     aria-hidden="true"
                   />
                 </span>
-              </div>
+              </span>
             </Link>
-          </Reveal>
-          <Reveal delay={120} className="h-full">
-            <Link
-              to="/shop"
-              className="group flex h-full flex-col border border-border bg-card transition-[border-color] duration-500 hover:border-gold"
-            >
-              <div className="bg-turquoise-soft/60 p-6 md:p-8">
-                <PieceDisplay piece="jewelryTree" alt="" className="aspect-[4/3]" />
-              </div>
-              <div className="flex flex-1 flex-col p-8 md:p-10">
-                <p className="mb-4 text-sm text-gold-deep">{t.home.pathShopLabel}</p>
-                <h3 className="text-3xl md:text-4xl">{t.home.pathShopTitle}</h3>
-                <p className="mt-5 max-w-md leading-relaxed text-muted-foreground">
-                  {t.home.pathShopBody}
-                </p>
-                <span className="mt-auto flex items-center gap-3 pt-8 text-sm font-medium">
-                  {t.home.pathShopCta}
-                  <ArrowRight
-                    className="size-4 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-                    aria-hidden="true"
-                  />
-                </span>
-              </div>
-            </Link>
-          </Reveal>
+          ))}
         </div>
       </section>
 
       {/* Featured pieces */}
       {featured.length > 0 && (
-        <section className="mx-auto max-w-7xl px-5 pb-16 md:px-10 md:pb-24">
+        <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
           <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="eyebrow">{t.home.featuredEyebrow}</p>
-              <h2 className="mt-4 text-4xl md:text-5xl">{t.home.featuredTitle}</h2>
-            </div>
-            <Link to="/shop" className="link-line pb-1 text-sm">
+            <h2 className="giant max-w-4xl">{t.home.featuredTitle}</h2>
+            <Link to="/shop" className="btn btn-line">
               {t.home.featuredAll}
             </Link>
           </Reveal>
@@ -177,15 +175,19 @@ function Index() {
         </section>
       )}
 
+      <InsideDrop />
+
       {/* Family keepsakes */}
       <section className="bg-stone">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 md:px-10 md:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-          <Reveal>
-            <h2 className="text-4xl md:text-5xl">{t.family.homeTitle}</h2>
-            <p className="mt-4 max-w-md text-lg leading-relaxed">{t.family.homeBody}</p>
-            <Link to="/family-keepsakes" className="btn btn-solid mt-7">
-              {t.family.homeCta}
-            </Link>
+        <div className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
+          <Reveal className="mb-12 grid gap-6 lg:grid-cols-[1.5fr_1fr] lg:items-end lg:gap-16">
+            <h2 className="giant">{t.family.homeTitle}</h2>
+            <div>
+              <p className="max-w-md text-lg leading-relaxed">{t.family.homeBody}</p>
+              <Link to="/family-keepsakes" className="btn btn-solid mt-6">
+                {t.family.homeCta}
+              </Link>
+            </div>
           </Reveal>
           <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-4">
             {FAMILY_PIECES.map((piece, index) => (
@@ -217,20 +219,17 @@ function Index() {
           width={cutouts.necklaces.width}
           height={cutouts.necklaces.height}
           loading="lazy"
-          className="necklace-row h-[56vw] max-h-[52rem] min-h-72 w-full object-cover object-bottom"
+          className="necklace-row relative z-10 h-[56vw] max-h-[52rem] min-h-72 w-full object-cover object-bottom"
         />
-        <div className="mx-auto max-w-7xl px-5 py-14 md:px-10 md:py-20">
-          <Reveal>
-            <p className="text-sm text-gold">{t.home.collectionsEyebrow}</p>
-            <h2 className="mt-4 max-w-2xl text-4xl md:text-6xl">{t.home.collectionsTitle}</h2>
-          </Reveal>
+        <div className="mx-auto max-w-7xl px-5 pb-14 md:px-10 md:pb-20">
+          <h2 className="giant max-w-5xl pt-6 lg:pt-[2vw]">{t.home.collectionsTitle}</h2>
           <ul className="mt-14 border-t border-background/20">
-            {CATEGORIES.map((category, index) => (
+            {CATEGORIES.filter(isOpen).map((category, index) => (
               <li key={category} className="border-b border-background/20">
                 <Reveal delay={index * 80}>
                   {(() => {
                     const rowClass =
-                      "group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-7 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_auto]";
+                      "group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-1 py-7 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_9rem]";
                     const row = (
                       <>
                         <span className="font-serif text-3xl transition-colors duration-200 group-hover:text-gold md:text-4xl">
@@ -240,13 +239,10 @@ function Index() {
                           {t.categories[category].desc}
                         </span>
                         <span
-                          className="col-start-2 row-start-1 text-sm whitespace-nowrap text-background/80 md:col-start-3"
+                          className="col-start-2 row-start-1 text-sm whitespace-nowrap text-background/80 md:col-start-3 md:text-end"
                           dir="ltr"
                         >
-                          {category === "keepsakes" ||
-                          products.some((product) => product.category === category)
-                            ? `${price(RANGES[category][0])}–${price(RANGES[category][1])}${category === "keepsakes" ? "+" : ""}`
-                            : t.home.collectionSoon}
+                          {`${price(RANGES[category][0])}–${price(RANGES[category][1])}${category === "keepsakes" ? "+" : ""}`}
                         </span>
                       </>
                     );
@@ -264,16 +260,22 @@ function Index() {
               </li>
             ))}
           </ul>
+          {CATEGORIES.some((category) => !isOpen(category)) && (
+            <p className="mt-6 text-background/80">
+              {t.home.collectionSoon}:{" "}
+              {CATEGORIES.filter((category) => !isOpen(category))
+                .map((category) => t.categories[category].name)
+                .join(", ")}
+            </p>
+          )}
         </div>
       </section>
 
       {/* Process */}
       <section className="border-y border-border bg-card">
         <div className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-20">
-          <Reveal className="text-center">
-            <p className="eyebrow">{t.home.processEyebrow}</p>
-            <h2 className="mt-4 text-4xl md:text-6xl">{t.home.processTitle}</h2>
-            <Sprig className="mx-auto mt-6" />
+          <Reveal>
+            <h2 className="giant">{t.home.processTitle}</h2>
           </Reveal>
           <div className="mt-12">
             <ProcessSteps />
@@ -281,12 +283,61 @@ function Index() {
         </div>
       </section>
 
+      {/* Kits and workshops */}
+      <section className="overflow-clip bg-turquoise-soft/45">
+        <div className="grid lg:grid-cols-2">
+          <div className="px-5 py-14 md:px-10 lg:self-center lg:py-20 lg:ps-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pe-16">
+            <Reveal>
+              <h2 className="giant text-balance">{t.workshops.title}</h2>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed">{t.workshops.lead}</p>
+            </Reveal>
+            <ul className="mt-8 border-t border-navy/25">
+              {(["kits", "workshop"] as const).map((kind, index) => (
+                <li key={kind} className="border-b border-navy/25">
+                  <Reveal delay={index * 80}>
+                    <Link
+                      to="/workshops"
+                      {...(kind === "kits"
+                        ? { hash: "kits" }
+                        : { search: { order: "workshop" as const }, hash: "order" })}
+                      className="group flex items-center justify-between gap-6 py-5"
+                    >
+                      <span>
+                        <span className="block font-serif text-3xl">
+                          {t.workshops.home[kind].title}
+                        </span>
+                        <span className="mt-1 block text-foreground/80">
+                          {t.workshops.home[kind].body}
+                        </span>
+                      </span>
+                      <ArrowRight
+                        className="size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <Reveal variant="img" className="aspect-[4/3] lg:aspect-auto lg:min-h-[34rem]">
+            <img
+              src={workshopMaterials.url}
+              alt={t.workshops.materialsAlt}
+              loading="lazy"
+              width={1400}
+              height={1069}
+              className="drift drift-back size-full object-cover"
+            />
+          </Reveal>
+        </div>
+      </section>
+
       {/* Studio */}
       <section className="mx-auto max-w-7xl px-5 py-16 md:px-10 md:py-24">
         <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
           <Reveal>
-            <p className="eyebrow">{t.home.studioEyebrow}</p>
-            <h2 className="mt-4 text-4xl md:text-6xl">{t.home.studioTitle}</h2>
+            <h2 className="giant">{t.home.studioTitle}</h2>
             <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">
               {t.home.studioBody}
             </p>
@@ -320,20 +371,21 @@ function Index() {
       </section>
 
       {/* Final call */}
-      <section className="mx-auto mt-20 max-w-7xl px-5 md:mt-28 md:px-10">
-        <Reveal className="bg-turquoise-soft/45 rounded-3xl px-6 py-14 text-center md:py-20">
-          <Sprig className="mx-auto text-gold-deep" />
-          <h2 className="mx-auto mt-6 max-w-3xl text-5xl leading-tight text-balance md:text-7xl">
+      <section data-flush="sea" className="relative overflow-clip bg-aqua">
+        <div className="mx-auto max-w-[100rem] px-5 pt-16 pb-10 md:px-10 md:pt-24">
+          <h2 className="text-[clamp(3.75rem,12.5vw,14rem)] leading-[0.95] text-balance">
             {t.home.finalTitle}
           </h2>
-          <p className="mx-auto mt-6 max-w-md text-muted-foreground">{t.home.finalBody}</p>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
-            <Link to="/custom-preservation" className="btn btn-solid">
-              {t.home.ctaCustom}
-            </Link>
-            <WhatsAppButton message={t.common.whatsappGreeting} />
+          <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+            <p className="max-w-md text-lg leading-relaxed md:text-xl">{t.home.finalBody}</p>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/custom-preservation" className="btn btn-solid">
+                {t.home.ctaCustom}
+              </Link>
+              <WhatsAppButton message={t.common.whatsappGreeting} />
+            </div>
           </div>
-        </Reveal>
+        </div>
       </section>
     </>
   );
