@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cx0BB4qO.js";var t=e(),n=({error:e})=>(0,t.jsx)(`p`,{className:`px-5 py-32 text-center text-muted-foreground`,children:e instanceof Error?e.message:`Something went wrong.`});export{n as errorComponent};
