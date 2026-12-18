@@ -1,6 +1,4 @@
-import { useMutation } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { ImagePlus } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Stamp } from "@/components/site/Drop";
@@ -15,12 +13,7 @@ import { Shoreline } from "@/components/site/Shoreline";
 import { useI18n } from "@/i18n";
 import { FAMILY_PIECES, type FamilyPiece } from "@/lib/catalog";
 import { en } from "@/i18n/en";
-import { submitInquiry } from "@/lib/inquiries.functions";
-import {
-  MAX_REFERENCE_IMAGE_BYTES,
-  MAX_REFERENCE_IMAGES,
-  REFERENCE_IMAGE_TYPES,
-} from "@/lib/shop.schemas";
+import { composeMessage, formValue, openWhatsApp } from "@/lib/site";
 
 export const Route = createFileRoute("/custom-preservation")({
   validateSearch: (search: Record<string, unknown>): { piece?: FamilyPiece } => {
@@ -189,7 +182,7 @@ function CustomPreservation() {
 }
 
 function InquiryForm() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const f = t.custom.form;
   const { piece } = Route.useSearch();
   const chosen = piece && t.family.items[piece].title;
@@ -199,44 +192,38 @@ function InquiryForm() {
     ...FAMILY_PIECES.map((item) => t.family.items[item].title),
     ...f.products.slice(-1),
   ];
-  const [fileError, setFileError] = useState<string | null>(null);
-  const [fileNames, setFileNames] = useState<string[]>([]);
-  const submit = useServerFn(submitInquiry);
-  const mutation = useMutation({ mutationFn: (data: FormData) => submit({ data }) });
+  const [sent, setSent] = useState<string | null>(null);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
-    const files = data
-      .getAll("images")
-      .filter((entry): entry is File => entry instanceof File && entry.size > 0);
-    if (files.length > MAX_REFERENCE_IMAGES) return setFileError(f.tooManyFiles);
-    if (files.some((file) => file.size > MAX_REFERENCE_IMAGE_BYTES))
-      return setFileError(f.fileTooLarge);
-    if (files.some((file) => !REFERENCE_IMAGE_TYPES.includes(file.type)))
-      return setFileError(f.fileType);
-    setFileError(null);
-    data.delete("images");
-    for (const file of files) data.append("images", file);
-    data.set("locale", locale);
-    mutation.mutate(data);
+    const form = new FormData(event.currentTarget);
+    const value = (key: string) => formValue(form, key);
+    if (value("website")) return;
+    const message = composeMessage(t.nav.custom, [
+      [f.name, value("name")],
+      [f.email, value("email")],
+      [f.phone, value("phone")],
+      [f.eventDate, value("event_date")],
+      [f.product, value("desired_product")],
+      [f.materials, value("materials")],
+      [f.design, value("design_preferences")],
+      [f.budget, value("budget")],
+    ]);
+    setSent(openWhatsApp(message));
   }
 
-  if (mutation.data?.ok) {
+  if (sent) {
     return (
       <FormSent
         title={f.successTitle}
         body={f.successBody}
         again={f.another}
-        onAgain={() => {
-          setFileNames([]);
-          mutation.reset();
-        }}
+        href={sent}
+        onAgain={() => setSent(null)}
       />
     );
   }
 
-  const failed = mutation.isError || mutation.data?.ok === false;
   const legend = "font-serif text-2xl";
   const label = "field-label";
 
@@ -360,45 +347,16 @@ function InquiryForm() {
             ))}
           </div>
         </fieldset>
-        <div>
-          <p className={label}>{f.images}</p>
-          <label className="btn btn-line mt-3 bg-card has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-navy">
-            <ImagePlus className="size-5" strokeWidth={1.5} aria-hidden="true" />
-            {f.imagesChoose}
-            <input
-              name="images"
-              type="file"
-              multiple
-              accept={REFERENCE_IMAGE_TYPES.join(",")}
-              onChange={(event) => {
-                setFileError(null);
-                setFileNames([...(event.currentTarget.files ?? [])].map((file) => file.name));
-              }}
-              className="sr-only"
-            />
-          </label>
-          <p className="mt-2 text-muted-foreground" aria-live="polite">
-            {fileNames.length > 0 ? <bdi>{fileNames.join(", ")}</bdi> : f.imagesHint}
+        <div className="flex items-start gap-3 text-muted-foreground">
+          <ImagePlus className="mt-0.5 size-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+          <p>
+            <span className="text-foreground">{f.images}.</span> {f.imagesHint}
           </p>
         </div>
-        {fileError && (
-          <p role="alert" className="text-sm text-destructive">
-            {fileError}
-          </p>
-        )}
       </fieldset>
 
-      {failed && (
-        <p role="alert" className="text-sm text-destructive">
-          {t.common.error}
-        </p>
-      )}
-      <button
-        type="submit"
-        className="btn btn-solid w-full sm:w-auto"
-        disabled={mutation.isPending}
-      >
-        {mutation.isPending ? t.common.sending : f.submit}
+      <button type="submit" className="btn btn-solid w-full sm:w-auto">
+        {f.submit}
       </button>
     </form>
   );

@@ -30,7 +30,7 @@ export const Route = createFileRoute("/shop/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData)
       return { meta: [{ title: "Spirit of Jerusalem" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.name} — Spirit of Jerusalem`;
+    const title = `${loaderData.name} | Spirit of Jerusalem`;
     return {
       meta: [
         { title },

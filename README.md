@@ -1,26 +1,38 @@
-# spirit of jerusalem
+# Spirit of Jerusalem
 
-Implement exactly the screenshot and nothing else
+The website of the Spirit of Jerusalem studio: handcrafted resin keepsakes, jewelry and Judaica.
 
-This project was built with [Lovable](https://lovable.dev).
+It is a static site. Every page is rendered to HTML when the site is built, and
+GitHub Pages serves the files. There is no server and no database: orders and
+forms open WhatsApp with a ready message that the visitor sends to the studio.
 
-**Live app**: https://spirit-of-jerusalem.lovable.app
+## Change the site
 
-## Build with Lovable
+- **Products, prices and stock:** `src/data/products.ts`
+- **Text, in English and Hebrew:** `src/i18n/en.ts` and `src/i18n/he.ts`
+- **Photos:** files in `public/images`, listed in `src/lib/images.ts`
+- **WhatsApp number:** `src/lib/site.ts`
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/b50b9e7c-39f4-4ba9-937e-114e930e70eb).
+## Work locally
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+You need Node.js 22 or later.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+npm install
+npm run dev      # http://localhost:8080
+npm test
+npm run build    # writes the site to dist/client
 ```
+
+## Publishing
+
+```sh
+npm run deploy
+```
+
+This tests and builds the site, then publishes it to the `gh-pages` branch,
+which GitHub Pages serves at https://netanelbashan.github.io/spirit-of-jerusalem/.
+Pushing to `main` alone does not change the live site.
+
+With a custom domain, set it in the repository's Pages settings and publish with
+`SITE_URL=https://your-domain BASE_PATH=/ npm run deploy`.

@@ -1,18 +1,30 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import { defineConfig } from "vite";
+import tsConfigPaths from "vite-tsconfig-paths";
+
+// The site is fully static: every page is rendered to HTML at build time, and GitHub Pages
+// serves the files. BASE_PATH is "/spirit-of-jerusalem/" on GitHub Pages and "/" on a domain.
+const base = process.env["BASE_PATH"] ?? "/";
 
 export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
+  base,
+  server: { port: 8080 },
+  plugins: [
+    tsConfigPaths(),
+    tanstackStart({
+      prerender: {
+        enabled: true,
+        crawlLinks: true,
+        failOnError: true,
+        // A link with search params shares its page's file, so only the plain address is rendered.
+        filter: (page) => !page.path.includes("?"),
+      },
+      // Unknown addresses and links with search params fall back to this page and render in the browser.
+      spa: { enabled: true, prerender: { outputPath: "/404.html", crawlLinks: false } },
+    }),
+    viteReact(),
+    tailwindcss(),
+  ],
 });

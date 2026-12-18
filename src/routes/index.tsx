@@ -18,6 +18,9 @@ import { en } from "@/i18n/en";
 import { CATEGORIES, FAMILY_PIECES, inStockFirst } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 
+// Link previews need a full address: VITE_SITE_URL is set by scripts/deploy-pages.mjs.
+const logoForPreviews = `${import.meta.env["VITE_SITE_URL"] ?? ""}/images/logo-round.jpg`;
+
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),
   head: () => ({
@@ -27,13 +30,13 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: en.home.metaTitle },
       { property: "og:description", content: en.home.metaDescription },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: "https://spirit-of-jerusalem.lovable.app/images/logo-round.jpg" },
+      { property: "og:image", content: logoForPreviews },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "840" },
       { property: "og:image:height", content: "840" },
       { property: "og:image:alt", content: "Spirit of Jerusalem logo" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:image", content: "https://spirit-of-jerusalem.lovable.app/images/logo-round.jpg" },
+      { name: "twitter:image", content: logoForPreviews },
       { name: "twitter:image:alt", content: "Spirit of Jerusalem logo" },
     ],
   }),

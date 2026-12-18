@@ -1,8 +1,9 @@
 import { queryOptions } from "@tanstack/react-query";
-import { listProducts } from "./shop.functions";
+import { PRODUCTS } from "@/data/products";
 
+/** The catalogue is part of the site, so this resolves at once; pages keep the query shape. */
 export const productsQuery = queryOptions({
   queryKey: ["products"],
-  queryFn: () => listProducts(),
-  staleTime: 30_000,
+  queryFn: () => PRODUCTS,
+  staleTime: Infinity,
 });

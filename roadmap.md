@@ -16,3 +16,4 @@
 - [x] Craft kits (one, two, group) and workshops page with an order request form; requests arrive with the custom inquiries
 - [ ] Kits and workshops: prices, kit contents, workshop place and length, and photographs (waiting for the studio)
 - [x] Redesign by the web-design skill: shoreline world in the logo colours, one-screen hero, close-up of the pendant, poured-drop steps, own date and number fields (see brand.md)
+- [x] Left Lovable: static site on GitHub Pages, catalogue in the code, orders and forms sent through WhatsApp, admin area removed

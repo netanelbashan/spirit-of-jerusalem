@@ -1,6 +1,5 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useState, type FormEvent } from "react";
 import { Sprig } from "@/components/site/Botanical";
 import { ProductImage } from "@/components/site/PieceDisplay";
@@ -9,8 +8,7 @@ import { en } from "@/i18n/en";
 import { useCart } from "@/lib/cart";
 import { cartTotal, productText } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
-import { placeOrder } from "@/lib/shop.functions";
-import type { OrderInput } from "@/lib/shop.schemas";
+import { composeMessage, formValue, openWhatsApp } from "@/lib/site";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -31,23 +29,12 @@ function Checkout() {
   const { t, locale, currency, price } = useI18n();
   const c = t.checkout;
   const cart = useCart();
-  const queryClient = useQueryClient();
   const { data: products } = useQuery(productsQuery);
-  const place = useServerFn(placeOrder);
-  const [confirmed, setConfirmed] = useState<{ orderNumber: string; totalIls: number } | null>(
-    null,
-  );
-
-  const mutation = useMutation({
-    mutationFn: (data: OrderInput) => place({ data }),
-    onSuccess: async (result) => {
-      await queryClient.invalidateQueries({ queryKey: productsQuery.queryKey });
-      if (result.ok) {
-        setConfirmed({ orderNumber: result.orderNumber, totalIls: result.totalIls });
-        cart.clear();
-      }
-    },
-  });
+  const [confirmed, setConfirmed] = useState<{
+    orderNumber: string;
+    totalIls: number;
+    href: string;
+  } | null>(null);
 
   if (confirmed) {
     return (
@@ -60,9 +47,14 @@ function Checkout() {
         <p className="mt-4 font-serif text-3xl">
           <span dir="ltr">{price(confirmed.totalIls)}</span>
         </p>
-        <Link to="/shop" className="btn btn-line mt-10">
-          {c.backToShop}
-        </Link>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <a href={confirmed.href} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
+            {t.common.openWhatsApp}
+          </a>
+          <Link to="/shop" className="btn btn-line">
+            {c.backToShop}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -92,31 +84,31 @@ function Checkout() {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const value = (key: string) => {
-      const entry = form.get(key);
-      return typeof entry === "string" ? entry.trim() : "";
-    };
-    mutation.mutate({
-      customer: {
-        name: value("name"),
-        email: value("email"),
-        phone: value("phone"),
-        address_line: value("address_line"),
-        city: value("city"),
-        postal_code: value("postal_code"),
-        country: value("country"),
-        notes: value("notes"),
-        display_currency: currency,
-        locale,
-      },
-      items: lines.map((line) => ({ product_id: line.product.id, quantity: line.quantity })),
-    });
+    const value = (key: string) => formValue(form, key);
+    // Short enough to read out on the phone; the studio confirms stock and price by hand.
+    const orderNumber = `SOJ-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+    const totalIls = lines.reduce((sum, line) => sum + line.product.price_ils * line.quantity, 0);
+    const message = composeMessage(`${c.orderTitle} ${orderNumber}`, [
+      ...lines.map(({ product, quantity }): [string, string] => [
+        `${quantity} × ${productText(product, "name", locale)}`,
+        `₪${product.price_ils * quantity}`,
+      ]),
+      [c.total, `₪${totalIls}`],
+      [c.name, value("name")],
+      [c.email, value("email")],
+      [c.phone, value("phone")],
+      [c.address, value("address_line")],
+      [c.city, value("city")],
+      [c.postal, value("postal_code")],
+      [c.country, value("country")],
+      [c.notes.replace(/\s*\(.*\)$/, ""), value("notes")],
+    ]);
+    setConfirmed({ orderNumber, totalIls, href: openWhatsApp(message) });
+    cart.clear();
   }
 
   const label = "field-label";
   const input = "field mt-2";
-  const problem =
-    mutation.data && !mutation.data.ok ? mutation.data.reason : mutation.isError ? "failed" : null;
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-10 md:px-10 md:pt-14">
@@ -214,17 +206,8 @@ function Checkout() {
             <p className="mt-1 leading-relaxed">{c.paymentNotice}</p>
           </div>
 
-          {problem && (
-            <p role="alert" className="text-sm text-destructive">
-              {problem === "out_of_stock" ? c.outOfStock : t.common.error}
-            </p>
-          )}
-          <button
-            type="submit"
-            className="btn btn-solid w-full sm:w-auto"
-            disabled={mutation.isPending}
-          >
-            {mutation.isPending ? c.placing : c.place}
+          <button type="submit" className="btn btn-solid w-full sm:w-auto">
+            {c.place}
           </button>
         </form>
 

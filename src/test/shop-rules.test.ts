@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cartTotal } from "@/lib/catalog";
-import { formatPrice, ILS_PER_USD } from "@/lib/site";
+import { composeMessage, formatPrice, ILS_PER_USD } from "@/lib/site";
 
 describe("prices", () => {
   it("shows shekel prices as stored", () => {
@@ -29,5 +29,17 @@ describe("bag total", () => {
 
   it("ignores pieces that are no longer listed", () => {
     expect(cartTotal([{ productId: "gone", quantity: 1 }], products)).toBe(0);
+  });
+});
+
+describe("WhatsApp messages", () => {
+  it("puts each filled answer on its own line under the title", () => {
+    expect(
+      composeMessage("Contact", [
+        ["Full name *", "Dana"],
+        ["How many people?", "12"],
+        ["Subject", "  "],
+      ]),
+    ).toBe("Contact\n\nFull name: Dana\nHow many people: 12");
   });
 });

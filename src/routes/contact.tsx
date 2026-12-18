@@ -1,16 +1,12 @@
-import { useMutation } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Sprig } from "@/components/site/Botanical";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
-import { submitContact } from "@/lib/inquiries.functions";
-import type { ContactInput } from "@/lib/shop.schemas";
-import { WHATSAPP_DISPLAY } from "@/lib/site";
+import { composeMessage, formValue, openWhatsApp, WHATSAPP_DISPLAY } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -27,31 +23,25 @@ export const Route = createFileRoute("/contact")({
 });
 
 function Contact() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const c = t.contact;
-  const submit = useServerFn(submitContact);
-  const mutation = useMutation({ mutationFn: (data: ContactInput) => submit({ data }) });
+  const [sent, setSent] = useState<string | null>(null);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const value = (key: string) => {
-      const entry = form.get(key);
-      return typeof entry === "string" ? entry.trim() : "";
-    };
-    mutation.mutate({
-      name: value("name"),
-      email: value("email"),
-      subject: value("subject"),
-      message: value("message"),
-      website: value("website"),
-      locale,
-    });
+    const value = (key: string) => formValue(form, key);
+    if (value("website")) return;
+    const message = composeMessage(value("subject") || t.nav.contact, [
+      [c.name, value("name")],
+      [c.email, value("email")],
+      [c.message, value("message")],
+    ]);
+    setSent(openWhatsApp(message));
   }
 
   const label = "field-label";
   const input = "field mt-2";
-  const failed = mutation.isError || mutation.data?.ok === false;
 
   return (
     <>
@@ -66,11 +56,14 @@ function Contact() {
           <WhatsAppButton message={t.common.whatsappGreeting} className="mt-8" />
         </Reveal>
 
-        {mutation.data?.ok ? (
+        {sent ? (
           <div role="status" className="border border-border bg-card p-10 md:p-14">
             <Sprig />
             <h2 className="mt-6 text-4xl">{c.successTitle}</h2>
             <p className="mt-4 text-muted-foreground">{c.successBody}</p>
+            <a href={sent} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-8">
+              {t.common.openWhatsApp}
+            </a>
           </div>
         ) : (
           <Reveal delay={120}>
@@ -122,13 +115,8 @@ function Contact() {
                   className={`${input} resize-y`}
                 />
               </label>
-              {failed && (
-                <p role="alert" className="text-sm text-destructive">
-                  {t.common.error}
-                </p>
-              )}
-              <button type="submit" className="btn btn-solid" disabled={mutation.isPending}>
-                {mutation.isPending ? t.common.sending : c.submit}
+              <button type="submit" className="btn btn-solid">
+                {c.submit}
               </button>
             </form>
           </Reveal>
