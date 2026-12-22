@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Cloudflare serves the prerendered files; there is no Worker code.
+  "name": "spirit-of-jerusalem",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist/client",
+    // Pages live at /about, the way the site links to them, not /about/.
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

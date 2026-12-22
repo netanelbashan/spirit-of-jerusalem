@@ -1,8 +1,8 @@
 ## Project rules
 
-- The site is static and hosted on GitHub Pages from the `gh-pages` branch, published by `npm run deploy` (`scripts/deploy-pages.mjs`); never commit to that branch by hand. No server functions, server routes, database or secrets. Anything that needs a server has to go through a third-party service called from the browser.
+- The site is static. Every push to `main` goes live: Cloudflare builds it and serves `dist/client` at https://spiritofjerusalem.com (`wrangler.jsonc`). `npm run deploy` only updates the old github.io copy on the `gh-pages` branch. No server functions, server routes, database or secrets. Anything that needs a server has to go through a third-party service called from the browser.
 - `vite.config.ts` prerenders every page. A link with search params shares its page's file, so pages read search params on the client.
-- Paths depend on `BASE_PATH` (`/spirit-of-jerusalem/` on github.io, `/` on a custom domain). Link with the router's `Link`, and build file paths from `import.meta.env.BASE_URL`, never a bare `/images/...` string.
+- Paths depend on `BASE_PATH` (`/` on the domain, `/spirit-of-jerusalem/` on the github.io copy). Link with the router's `Link`, and build file paths from `import.meta.env.BASE_URL`, never a bare `/images/...` string.
 - The catalogue is `src/data/products.ts`. Prices are whole shekels; other currencies are display-only via `formatPrice` in `src/lib/site.ts`.
 - Orders and forms open WhatsApp with `composeMessage` and `openWhatsApp` (`src/lib/site.ts`). Call `openWhatsApp` straight from the submit handler, or browsers block the new window.
 - All public copy lives in `src/i18n/en.ts` and `src/i18n/he.ts` (same shape); layout uses logical classes (`ms-`, `ps-`, `start-`) so Hebrew RTL works. The saved language is applied after hydration; the build renders English.

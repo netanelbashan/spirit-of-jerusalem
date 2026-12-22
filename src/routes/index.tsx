@@ -17,9 +17,10 @@ import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
 import { CATEGORIES, FAMILY_PIECES, inStockFirst } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
+import { SITE_URL } from "@/lib/site";
 
-// Link previews need a full address: VITE_SITE_URL is set by scripts/deploy-pages.mjs.
-const logoForPreviews = `${import.meta.env["VITE_SITE_URL"] ?? ""}/images/logo-round.jpg`;
+// Link previews need a full address.
+const logoForPreviews = `${SITE_URL}/images/logo-round.jpg`;
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),

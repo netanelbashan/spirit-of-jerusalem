@@ -3,7 +3,7 @@
 The website of the Spirit of Jerusalem studio: handcrafted resin keepsakes, jewelry and Judaica.
 
 It is a static site. Every page is rendered to HTML when the site is built, and
-GitHub Pages serves the files. There is no server and no database: orders and
+Cloudflare serves the files. There is no server and no database: orders and
 forms open WhatsApp with a ready message that the visitor sends to the studio.
 
 ## Change the site
@@ -26,13 +26,9 @@ npm run build    # writes the site to dist/client
 
 ## Publishing
 
-```sh
-npm run deploy
-```
+Every push to `main` publishes the site to https://spiritofjerusalem.com:
+Cloudflare runs `npm run build`, then `npx wrangler deploy`, with the settings
+in `wrangler.jsonc`.
 
-This tests and builds the site, then publishes it to the `gh-pages` branch,
-which GitHub Pages serves at https://netanelbashan.github.io/spirit-of-jerusalem/.
-Pushing to `main` alone does not change the live site.
-
-With a custom domain, set it in the repository's Pages settings and publish with
-`SITE_URL=https://your-domain BASE_PATH=/ npm run deploy`.
+`npm run deploy` updates only the older copy on GitHub Pages, at
+https://netanelbashan.github.io/spirit-of-jerusalem/.

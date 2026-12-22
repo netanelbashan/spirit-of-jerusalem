@@ -4,8 +4,8 @@ import viteReact from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 
-// The site is fully static: every page is rendered to HTML at build time, and GitHub Pages
-// serves the files. BASE_PATH is "/spirit-of-jerusalem/" on GitHub Pages and "/" on a domain.
+// The site is fully static: every page is rendered to HTML at build time, and Cloudflare
+// serves the files (wrangler.jsonc). BASE_PATH is only set for the old github.io copy.
 const base = process.env["BASE_PATH"] ?? "/";
 
 export default defineConfig({
@@ -21,8 +21,13 @@ export default defineConfig({
         // A link with search params shares its page's file, so only the plain address is rendered.
         filter: (page) => !page.path.includes("?"),
       },
-      // Unknown addresses and links with search params fall back to this page and render in the browser.
-      spa: { enabled: true, prerender: { outputPath: "/404.html", crawlLinks: false } },
+      // Unknown addresses fall back to this page and render in the browser. Its path must differ from
+      // "/", or it takes the home page's place and no index.html is written; "#" never reaches a page.
+      spa: {
+        enabled: true,
+        maskPath: "/#not-found",
+        prerender: { outputPath: "/404.html", crawlLinks: false },
+      },
     }),
     viteReact(),
     tailwindcss(),
