@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-Cx0BB4qO.js";import{l as t,n}from"./i18n-Xl7s-Ulq.js";var r=e();function i(){let{t:e}=n();return(0,r.jsxs)(`div`,{className:`px-5 py-32 text-center`,children:[(0,r.jsx)(`p`,{className:`font-serif text-3xl`,children:e.shop.notFound}),(0,r.jsx)(t,{to:`/shop`,className:`btn btn-line mt-8`,children:e.shop.back})]})}export{i as t};
