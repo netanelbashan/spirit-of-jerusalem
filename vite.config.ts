@@ -5,7 +5,7 @@ import { defineConfig } from "vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 
 // The site is fully static: every page is rendered to HTML at build time, and Cloudflare
-// serves the files (wrangler.jsonc). BASE_PATH is only set for the old github.io copy.
+// serves the files (wrangler.jsonc). Set BASE_PATH to serve it from a subfolder.
 const base = process.env["BASE_PATH"] ?? "/";
 
 export default defineConfig({

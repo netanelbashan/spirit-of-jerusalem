@@ -2,7 +2,7 @@ export type Locale = "en" | "he";
 export type Currency = "ILS" | "USD";
 
 export const SITE_NAME = "Spirit of Jerusalem";
-/** The public address. scripts/deploy-pages.mjs overrides it for the github.io copy. */
+/** The public address, for links that need a full URL. */
 export const SITE_URL: string = import.meta.env["VITE_SITE_URL"] ?? "https://spiritofjerusalem.com";
 export const WHATSAPP_DISPLAY = "050-678-2192";
 const WHATSAPP_INTL = "972506782192";

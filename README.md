@@ -30,5 +30,5 @@ Every push to `main` publishes the site to https://spiritofjerusalem.com:
 Cloudflare runs `npm run build`, then `npx wrangler deploy`, with the settings
 in `wrangler.jsonc`.
 
-`npm run deploy` updates only the older copy on GitHub Pages, at
-https://netanelbashan.github.io/spirit-of-jerusalem/.
+The old address, https://netanelbashan.github.io/spirit-of-jerusalem/, redirects
+there from the `gh-pages` branch.
