@@ -122,9 +122,6 @@ function Index() {
                   {t.home.ctaShop}
                 </Link>
               </div>
-              <p className="hero-optional mt-3">
-                {t.home.heroNote.replace("{min}", price(CUSTOM_PRICES.min))}
-              </p>
             </div>
           </div>
         </div>
