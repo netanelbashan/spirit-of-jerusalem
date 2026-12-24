@@ -165,6 +165,8 @@ function Shop() {
             ))}
           </div>
         )}
+        <p className="mt-12 max-w-2xl leading-relaxed text-muted-foreground">{t.shop.photoNote}</p>
+        <p className="mt-6 max-w-2xl font-serif text-2xl text-gold-deep">{t.shop.comingSoon}</p>
         {currency === "USD" && (
           <p className="mt-16 text-sm text-muted-foreground">{t.common.approxUsd}</p>
         )}

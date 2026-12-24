@@ -5,7 +5,7 @@ import { ProductImage } from "@/components/site/PieceDisplay";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
 import { useCart } from "@/lib/cart";
-import { cartTotal, productText } from "@/lib/catalog";
+import { cartTotal, productText, unitPrice } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 
 export const Route = createFileRoute("/cart")({
@@ -89,18 +89,17 @@ function Cart() {
                 key={line.productId}
                 className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-5 border-b border-border py-6 sm:grid-cols-[7rem_minmax(0,1fr)_auto] sm:items-center"
               >
-                <Link
-                  to="/shop/$slug"
-                  params={{ slug: product.slug }}
-                  className="block"
-                >
+                <Link to="/shop/$slug" params={{ slug: product.slug }} className="block">
                   <ProductImage src={product.images[0]} alt={name} still className="aspect-[4/5]" />
                 </Link>
                 <div className="min-w-0">
                   <h2 className="font-serif text-2xl">{name}</h2>
+                  {line.upgrade && product.kind && (
+                    <p className="mt-1">{t.shop.upgrade[product.kind][line.upgrade]}</p>
+                  )}
                   {quantity > 1 && (
                     <p className="mt-1 text-muted-foreground">
-                      <span dir="ltr">{price(product.price_ils)}</span>
+                      <span dir="ltr">{price(unitPrice(product, line.upgrade))}</span>
                     </p>
                   )}
                   <div className="mt-4 flex items-center gap-5">
@@ -140,7 +139,7 @@ function Cart() {
                   </div>
                 </div>
                 <p className="col-start-2 font-serif text-2xl sm:col-start-3">
-                  <span dir="ltr">{price(product.price_ils * quantity)}</span>
+                  <span dir="ltr">{price(unitPrice(product, line.upgrade) * quantity)}</span>
                 </p>
               </li>
             );

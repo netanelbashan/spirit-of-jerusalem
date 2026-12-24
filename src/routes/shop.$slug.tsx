@@ -12,11 +12,12 @@ import { toast } from "sonner";
 import { ProductCard } from "@/components/site/ProductCard";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { UpgradeChoice } from "@/components/site/UpgradeChoice";
 import { ProductImage } from "@/components/site/PieceDisplay";
 import { useI18n } from "@/i18n";
 import { trackAddToBag } from "@/lib/analytics";
 import { useCart } from "@/lib/cart";
-import { inStockFirst, isCategory, productText } from "@/lib/catalog";
+import { inStockFirst, isCategory, productText, unitPrice, type Upgrade } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 import { absoluteUrl, jsonLd, ORGANIZATION, pageHead } from "@/lib/seo";
 import { pieceForPhoto } from "@/lib/pieces";
@@ -99,6 +100,7 @@ function ProductPage() {
   const product = products.find((item) => item.slug === slug);
   const [active, setActive] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [picked, setPicked] = useState<Upgrade | undefined>();
   const [zoomed, setZoomed] = useState(false);
   const [origin, setOrigin] = useState("50% 50%");
   const [lightbox, setLightbox] = useState(false);
@@ -130,7 +132,13 @@ function ProductPage() {
 
   const name = productText(product, "name", locale);
   const image = product.images[active] ?? product.images[0];
-  const inBag = cart.lines.find((line) => line.productId === product.id)?.quantity ?? 0;
+  const line = cart.lines.find((item) => item.productId === product.id);
+  const inBag = line?.quantity ?? 0;
+  // Once the piece is in the bag, the choice shown here is the one in the bag.
+  const upgrade = line ? line.upgrade : picked;
+  const total = unitPrice(product, upgrade);
+  const asked =
+    upgrade && product.kind ? `${name} (${t.shop.upgrade[product.kind][upgrade]})` : name;
   const available = Math.max(product.stock - inBag, 0);
   const soldOut = product.stock < 1;
   const related = products
@@ -140,8 +148,8 @@ function ProductPage() {
 
   function addToBag() {
     if (!product) return;
-    cart.add(product.id, quantity, product.stock);
-    trackAddToBag(product.slug, product.price_ils, quantity);
+    cart.add(product.id, quantity, product.stock, upgrade);
+    trackAddToBag(product.slug, total, quantity);
     setQuantity(1);
     toast(t.shop.added, {
       description: name,
@@ -214,11 +222,22 @@ function ProductPage() {
           </p>
           <h1 className="mt-2 text-4xl leading-[1.05] md:text-5xl">{name}</h1>
           <p className="mt-4 font-serif text-4xl text-gold-deep">
-            <span dir="ltr">{price(product.price_ils)}</span>
+            <span dir="ltr">{price(total)}</span>
           </p>
           <p className="mt-7 leading-relaxed text-muted-foreground">
             {productText(product, "description", locale)}
           </p>
+
+          {product.kind && (
+            <UpgradeChoice
+              kind={product.kind}
+              value={upgrade}
+              onChange={(next) => {
+                setPicked(next);
+                if (line) cart.setUpgrade(product.id, next);
+              }}
+            />
+          )}
 
           <p className="mt-7 font-semibold">
             {soldOut
@@ -231,7 +250,7 @@ function ProductPage() {
           <div ref={buyRef} className="mt-4 flex flex-wrap items-center gap-3">
             {soldOut ? (
               <WhatsAppButton
-                message={`${t.shop.askMessage}${name}`}
+                message={`${t.shop.askMessage}${asked}`}
                 label={t.shop.askSimilar}
                 className="btn-solid w-full"
               />
@@ -286,6 +305,8 @@ function ProductPage() {
             <p className="mt-4 leading-relaxed text-muted-foreground">{t.shop.buyNote}</p>
           )}
 
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.shop.photoNote}</p>
+
           <dl className="mt-10 divide-y divide-border border-y border-border">
             {product.materials_en && (
               <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
@@ -303,7 +324,7 @@ function ProductPage() {
 
           {!soldOut && (
             <WhatsAppButton
-              message={`${t.shop.askMessage}${name}`}
+              message={`${t.shop.askMessage}${asked}`}
               label={t.shop.ask}
               className="mt-8"
             />
@@ -328,7 +349,7 @@ function ProductPage() {
       {buyBar && !soldOut && (
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-4 border-t border-border bg-background px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
           <span className="font-serif text-2xl" dir="ltr">
-            {price(product.price_ils)}
+            {price(total)}
           </span>
           {available > 0 ? (
             <button type="button" className="btn btn-solid" onClick={addToBag}>

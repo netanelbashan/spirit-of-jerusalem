@@ -20,7 +20,7 @@ export function pageHead({
   description,
   path,
   image = "share-pieces.jpg",
-  imageAlt = "Resin pendants with sand, sea colours and dried flowers",
+  imageAlt = "Resin pendants with Jerusalem stone, sea colours and dried flowers",
   type = "website",
 }: PageHead) {
   const picture = absoluteUrl(`/images/${image}`);

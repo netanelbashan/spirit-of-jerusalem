@@ -1,5 +1,13 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import type { CartLine } from "./catalog";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import { UPGRADES, type CartLine, type Upgrade } from "./catalog";
 
 const STORAGE_KEY = "soj-bag";
 
@@ -7,7 +15,9 @@ interface CartValue {
   lines: CartLine[];
   count: number;
   ready: boolean;
-  add: (productId: string, quantity: number, max: number) => void;
+  add: (productId: string, quantity: number, max: number, upgrade?: Upgrade) => void;
+  /** One upgrade per piece in the bag; none means the regular fitting. */
+  setUpgrade: (productId: string, upgrade: Upgrade | undefined) => void;
   setQuantity: (productId: string, quantity: number) => void;
   remove: (productId: string) => void;
   clear: () => void;
@@ -24,8 +34,9 @@ function readStored(): CartLine[] {
       const record = item as Record<string, unknown>;
       const productId = record["productId"];
       const quantity = record["quantity"];
+      const upgrade = UPGRADES.find((item) => item === record["upgrade"]);
       return typeof productId === "string" && typeof quantity === "number" && quantity > 0
-        ? [{ productId, quantity: Math.floor(quantity) }]
+        ? [{ productId, quantity: Math.floor(quantity), ...(upgrade && { upgrade }) }]
         : [];
     });
   } catch {
@@ -57,14 +68,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [lines, ready]);
 
-  const add = useCallback((productId: string, quantity: number, max: number) => {
+  const add = useCallback((productId: string, quantity: number, max: number, upgrade?: Upgrade) => {
     setLines((current) => {
       const existing = current.find((line) => line.productId === productId);
       const next = Math.min((existing?.quantity ?? 0) + quantity, max);
       if (next < 1) return current;
       return existing
         ? current.map((line) => (line.productId === productId ? { ...line, quantity: next } : line))
-        : [...current, { productId, quantity: next }];
+        : [...current, { productId, quantity: next, ...(upgrade && { upgrade }) }];
     });
   }, []);
 
@@ -73,6 +84,16 @@ export function CartProvider({ children }: { children: ReactNode }) {
       quantity < 1
         ? current.filter((line) => line.productId !== productId)
         : current.map((line) => (line.productId === productId ? { ...line, quantity } : line)),
+    );
+  }, []);
+
+  const setUpgrade = useCallback((productId: string, upgrade: Upgrade | undefined) => {
+    setLines((current) =>
+      current.map((line) =>
+        line.productId === productId
+          ? { productId, quantity: line.quantity, ...(upgrade && { upgrade }) }
+          : line,
+      ),
     );
   }, []);
 
@@ -89,10 +110,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
       ready,
       add,
       setQuantity,
+      setUpgrade,
       remove,
       clear,
     }),
-    [lines, ready, add, setQuantity, remove, clear],
+    [lines, ready, add, setQuantity, setUpgrade, remove, clear],
   );
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;

@@ -11,7 +11,7 @@ import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { DateField } from "@/components/site/Fields";
 import { Shoreline } from "@/components/site/Shoreline";
 import { useI18n } from "@/i18n";
-import { FAMILY_PIECES, type FamilyPiece } from "@/lib/catalog";
+import { CUSTOM_PRICES, FAMILY_PIECES, type FamilyPiece } from "@/lib/catalog";
 import { en } from "@/i18n/en";
 import { pageHead } from "@/lib/seo";
 import { checkAnswers, composeMessage, formValue, openWhatsApp, PHONE_PATTERN } from "@/lib/site";
@@ -57,7 +57,9 @@ function CustomPreservation() {
               </a>
               <WhatsAppButton message={c.waMessage} />
             </div>
-            <p className="hero-optional mt-5">{t.home.heroNote.replace("{min}", price(450))}</p>
+            <p className="hero-optional mt-5">
+              {t.home.heroNote.replace("{min}", price(CUSTOM_PRICES.min))}
+            </p>
           </div>
           <div className="px-5 pb-6 md:px-10 lg:py-8">
             <PieceDisplay
@@ -127,11 +129,13 @@ function CustomPreservation() {
           <h2 className="giant">
             {c.priceTitle}{" "}
             <span className="text-gold" dir="ltr">
-              {price(450)}
+              {price(CUSTOM_PRICES.min)}
             </span>
           </h2>
           <p className="max-w-xl leading-relaxed text-background/85">
-            {c.priceBody.replace("{min}", price(450)).replace("{max}", price(1200))}
+            {c.priceBody
+              .replace("{min}", price(CUSTOM_PRICES.min))
+              .replace("{max}", price(CUSTOM_PRICES.max))}
           </p>
         </Reveal>
       </section>

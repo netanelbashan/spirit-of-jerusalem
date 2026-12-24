@@ -8,7 +8,7 @@ import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
 import { useCart } from "@/lib/cart";
 import { readLastOrder, saveLastOrder, type LastOrder } from "@/lib/last-order";
-import { cartTotal, productText } from "@/lib/catalog";
+import { cartTotal, productText, unitPrice } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 import { checkAnswers, composeMessage, formValue, openWhatsApp, PHONE_PATTERN } from "@/lib/site";
 
@@ -43,7 +43,15 @@ function Checkout() {
   const lines = cart.lines.flatMap((line) => {
     const product = products.find((item) => item.id === line.productId);
     return product && product.stock > 0
-      ? [{ product, quantity: Math.min(line.quantity, product.stock) }]
+      ? [
+          {
+            product,
+            quantity: Math.min(line.quantity, product.stock),
+            unit: unitPrice(product, line.upgrade),
+            fitting:
+              line.upgrade && product.kind ? t.shop.upgrade[product.kind][line.upgrade] : undefined,
+          },
+        ]
       : [];
   });
 
@@ -96,11 +104,11 @@ function Checkout() {
     const value = (key: string) => formValue(form, key);
     // Short enough to read out on the phone; the studio confirms stock and price by hand.
     const orderNumber = `SOJ-${Date.now().toString(36).slice(-6).toUpperCase()}`;
-    const totalIls = lines.reduce((sum, line) => sum + line.product.price_ils * line.quantity, 0);
+    const totalIls = lines.reduce((sum, line) => sum + line.unit * line.quantity, 0);
     const message = composeMessage(`${c.orderTitle} ${orderNumber}`, [
-      ...lines.map(({ product, quantity }): [string, string] => [
-        `${quantity} × ${productText(product, "name", locale)}`,
-        `₪${product.price_ils * quantity}`,
+      ...lines.map(({ product, quantity, unit, fitting }): [string, string] => [
+        `${quantity} × ${productText(product, "name", locale)}${fitting ? ` + ${fitting}` : ""}`,
+        `₪${unit * quantity}`,
       ]),
       [c.total, `₪${totalIls}`],
       [c.name, value("name")],
@@ -227,7 +235,7 @@ function Checkout() {
         <aside className="order-first h-fit rounded-3xl bg-stone p-5 md:p-8 lg:sticky lg:top-24 lg:order-none">
           <h2 className="font-serif text-2xl">{c.summary}</h2>
           <ul className="mt-4 space-y-4">
-            {lines.map(({ product, quantity }) => (
+            {lines.map(({ product, quantity, unit, fitting }) => (
               <li
                 key={product.id}
                 className="grid grid-cols-[4rem_minmax(0,1fr)_auto] items-center gap-4"
@@ -236,8 +244,9 @@ function Checkout() {
                 <span className="min-w-0">
                   {productText(product, "name", locale)}
                   {quantity > 1 && <span className="text-muted-foreground"> × {quantity}</span>}
+                  {fitting && <span className="block text-sm">{fitting}</span>}
                 </span>
-                <span dir="ltr">{price(product.price_ils * quantity)}</span>
+                <span dir="ltr">{price(unit * quantity)}</span>
               </li>
             ))}
           </ul>

@@ -1,6 +1,12 @@
 import type { Locale } from "./site";
 
-export const CATEGORIES = ["jewelry", "bookmarks", "coasters", "home-judaica", "keepsakes"] as const;
+export const CATEGORIES = [
+  "jewelry",
+  "bookmarks",
+  "coasters",
+  "home-judaica",
+  "keepsakes",
+] as const;
 export type Category = (typeof CATEGORIES)[number];
 
 export function isCategory(value: string): value is Category {
@@ -17,10 +23,21 @@ export type KitSize = (typeof KIT_SIZES)[number];
 export const ORDER_KINDS = [...KIT_SIZES, "workshop"] as const;
 export type OrderKind = (typeof ORDER_KINDS)[number];
 
+/** What a piece can be fitted with instead of its regular chain or hooks, and what that adds in shekels. */
+export const UPGRADES = ["silver", "gold"] as const;
+export type Upgrade = (typeof UPGRADES)[number];
+export const UPGRADE_ILS = { necklace: 200, earrings: 70 } as const;
+export type PieceKind = keyof typeof UPGRADE_ILS;
+
+/** Where custom pieces start, and where most of them end. The FAQ and form ranges repeat these. */
+export const CUSTOM_PRICES = { min: 550, max: 1500 } as const;
+
 export interface Product {
   id: string;
   slug: string;
   category: string;
+  /** Pieces with a kind can be upgraded. */
+  kind?: PieceKind;
   name_en: string;
   name_he: string;
   description_en: string;
@@ -50,14 +67,24 @@ export function productText(product: Product, field: TextField, locale: Locale):
 export interface CartLine {
   productId: string;
   quantity: number;
+  upgrade?: Upgrade;
 }
 
+type Priced = Pick<Product, "price_ils" | "kind">;
+
+/** One piece with its chosen upgrade, in shekels. */
+export const unitPrice = (product: Priced, upgrade?: Upgrade) =>
+  product.price_ils + (upgrade && product.kind ? UPGRADE_ILS[product.kind] : 0);
+
 /** Bag total in shekels, counting only pieces still listed and never more than the stock. */
-export function cartTotal(lines: CartLine[], products: Pick<Product, "id" | "price_ils" | "stock">[]): number {
+export function cartTotal(
+  lines: CartLine[],
+  products: Pick<Product, "id" | "price_ils" | "kind" | "stock">[],
+): number {
   return lines.reduce((sum, line) => {
     const product = products.find((p) => p.id === line.productId);
     if (!product) return sum;
-    return sum + product.price_ils * Math.min(line.quantity, product.stock);
+    return sum + unitPrice(product, line.upgrade) * Math.min(line.quantity, product.stock);
   }, 0);
 }
 

@@ -59,6 +59,7 @@ export function InsideDrop() {
         <h2 id="inside-title" className="inside-title">
           {c.title}
         </h2>
+        <p className="inside-lead">{c.lead}</p>
         <div className="inside-piece">
           <img
             src={teardropCloseup.url}

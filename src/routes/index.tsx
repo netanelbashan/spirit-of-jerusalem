@@ -17,11 +17,10 @@ import { ProcessSteps } from "@/components/site/ProcessSteps";
 import { ProductCard } from "@/components/site/ProductCard";
 import { Reveal } from "@/components/site/Reveal";
 import { Shoreline } from "@/components/site/Shoreline";
-import { WhyUs } from "@/components/site/WhyUs";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
-import { CATEGORIES, FAMILY_PIECES, inStockFirst } from "@/lib/catalog";
+import { CATEGORIES, CUSTOM_PRICES, FAMILY_PIECES, inStockFirst } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 import { absoluteUrl, jsonLd, ORGANIZATION } from "@/lib/seo";
 import { SITE_NAME } from "@/lib/site";
@@ -72,20 +71,19 @@ export const Route = createFileRoute("/")({
   notFoundComponent: () => <p className="px-5 py-32 text-center">Not found</p>,
 });
 
-const RANGES: Record<(typeof CATEGORIES)[number], [number, number]> = {
-  jewelry: [85, 180],
-  bookmarks: [85, 180],
-  coasters: [180, 450],
-  "home-judaica": [180, 450],
-  keepsakes: [450, 1200],
-};
-
 function Index() {
   const { t, price } = useI18n();
   const { data: products } = useSuspenseQuery(productsQuery);
   /** Something can be bought or ordered in it today. */
   const isOpen = (category: (typeof CATEGORIES)[number]) =>
     category === "keepsakes" || products.some((product) => product.category === category);
+  const range = (category: (typeof CATEGORIES)[number]) => {
+    if (category === "keepsakes") return `${price(CUSTOM_PRICES.min)}–${price(CUSTOM_PRICES.max)}+`;
+    const prices = products
+      .filter((product) => product.category === category)
+      .map((product) => product.price_ils);
+    return `${price(Math.min(...prices))}–${price(Math.max(...prices))}`;
+  };
   const featured = products
     .filter((product) => product.is_featured)
     .sort(inStockFirst)
@@ -124,7 +122,9 @@ function Index() {
                   {t.home.ctaShop}
                 </Link>
               </div>
-              <p className="hero-optional mt-3">{t.home.heroNote.replace("{min}", price(450))}</p>
+              <p className="hero-optional mt-3">
+                {t.home.heroNote.replace("{min}", price(CUSTOM_PRICES.min))}
+              </p>
             </div>
           </div>
         </div>
@@ -145,6 +145,7 @@ function Index() {
                 word: t.home.doorCustom,
                 title: t.home.pathCustomTitle,
                 body: t.home.pathCustomBody,
+                note: "",
                 cta: t.home.pathCustomCta,
                 piece: "plaqueWood",
                 tone: "bg-stone",
@@ -154,6 +155,7 @@ function Index() {
                 word: t.home.doorShop,
                 title: t.home.pathShopTitle,
                 body: t.home.pathShopBody,
+                note: t.shop.photoNote,
                 cta: t.home.pathShopCta,
                 piece: "jewelryTree",
                 tone: "bg-turquoise-soft",
@@ -165,15 +167,18 @@ function Index() {
               to={door.to}
               className={`door group px-5 pt-10 pb-10 md:px-10 lg:pt-12 ${door.tone}`}
             >
-              <span className="door-word block whitespace-nowrap">{door.word}</span>
+              <span className="door-word block">{door.word}</span>
               <PieceDisplay
                 piece={door.piece}
                 alt=""
-                className="-mt-[8vw] aspect-[4/3] w-full lg:-mt-[5vw] lg:aspect-auto lg:h-[min(27vw,58svh)]"
+                className="-mt-[3vw] aspect-[4/3] w-full lg:-mt-[1.5vw] lg:aspect-auto lg:h-[min(27vw,58svh)]"
               />
               <span className="mt-6 block max-w-md">
                 <span className="block font-serif text-3xl">{door.title}</span>
                 <span className="mt-2 block leading-relaxed">{door.body}</span>
+                {door.note && (
+                  <span className="mt-2 block text-sm leading-relaxed">{door.note}</span>
+                )}
                 <span className="mt-5 flex items-center gap-3 font-semibold">
                   <span className="link-line">{door.cta}</span>
                   <ArrowRight
@@ -240,8 +245,6 @@ function Index() {
         </div>
       </section>
 
-      <WhyUs />
-
       {/* Collections */}
       <section className="overflow-clip bg-navy text-background">
         <img
@@ -275,7 +278,7 @@ function Index() {
                           className="col-start-2 row-start-1 text-sm whitespace-nowrap text-background/80 md:col-start-3 md:text-end"
                           dir="ltr"
                         >
-                          {`${price(RANGES[category][0])}–${price(RANGES[category][1])}${category === "keepsakes" ? "+" : ""}`}
+                          {range(category)}
                         </span>
                       </>
                     );

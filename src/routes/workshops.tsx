@@ -23,7 +23,7 @@ export const Route = createFileRoute("/workshops")({
       description: en.workshops.metaDescription,
       path: "/workshops",
       image: "share-workshops.jpg",
-      imageAlt: "Flowers, shells and sand curing in resin moulds",
+      imageAlt: "Flowers, shells and Jerusalem stone curing in resin moulds",
     }),
   component: Workshops,
 });

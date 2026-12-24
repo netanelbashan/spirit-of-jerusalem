@@ -45,7 +45,7 @@ describe("page details", () => {
   it("titles pages in the visitor's language", () => {
     expect(pageTitle("/shop", he, "he")).toBe(he.shop.metaTitle);
     expect(pageTitle("/shop/", en, "en")).toBe(en.shop.metaTitle);
-    expect(pageTitle("/shop/golden-sand-round-pendant", he, "he")).toContain("תליון חול");
+    expect(pageTitle("/shop/golden-sand-round-pendant", he, "he")).toContain("ירושלים של זהב");
     expect(pageTitle("/nope", he, "he")).toContain(he.common.notFoundTitle);
   });
 
