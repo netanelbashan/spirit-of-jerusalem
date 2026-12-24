@@ -106,12 +106,12 @@ function Index() {
             ))}
           </h1>
           <div
-            className="rise mt-auto flex items-end justify-between gap-8 pt-3"
+            className="rise mt-6 mb-auto"
             style={{ "--delay": "320ms" } as CSSProperties}
           >
             <div className="max-w-xl lg:max-w-[min(36rem,39vw)]">
               <p className="leading-relaxed text-pretty md:text-lg xl:text-xl">{t.home.lead}</p>
-              <div className="mt-4 flex gap-3">
+              <div className="mt-6 flex gap-3">
                 <Link
                   to="/custom-preservation"
                   className="btn btn-solid flex-1 px-4 sm:flex-none sm:px-7"

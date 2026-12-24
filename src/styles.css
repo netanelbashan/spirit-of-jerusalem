@@ -578,6 +578,8 @@ html[data-still] .reveal-img img.drift {
 .hero-title {
   /* The Hebrew lines are shorter, so they can be larger. */
   --line: 12.6vw;
+  /* Headline, text and buttons are one group; spare height is shared above and below it. */
+  margin-top: auto;
   font-size: min(var(--line), 9.5svh);
   line-height: 1;
   padding-top: calc(min(34vw, 25svh) + 6svh);
@@ -613,6 +615,20 @@ html[data-still] .reveal-img img.drift {
   .hero-title {
     font-size: min(var(--line), 8.5svh);
     padding-top: calc(min(30vw, 23svh) + 4svh);
+  }
+}
+
+/* The smallest phones: a tighter group, so the buttons stay above the waterline. */
+@media (width < 40rem) and (height < 38rem) {
+  .hero-title + div {
+    margin-top: 0.75rem;
+  }
+  .hero-title + div p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .hero-title + div p + div {
+    margin-top: 0.75rem;
   }
 }
 
