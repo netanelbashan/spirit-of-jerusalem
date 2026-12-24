@@ -42,7 +42,7 @@ function Contact() {
       [c.email, value("email")],
       [c.message, value("message")],
     ]);
-    setSent(openWhatsApp(message));
+    setSent(openWhatsApp(message, "contact"));
   }
 
   const label = "field-label";
@@ -68,7 +68,13 @@ function Contact() {
               {c.successTitle}
             </h2>
             <p className="mt-4 text-muted-foreground">{c.successBody}</p>
-            <a href={sent} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-8">
+            <a
+              href={sent}
+              data-resend
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-solid mt-8"
+            >
               {t.common.openWhatsApp}
             </a>
           </div>

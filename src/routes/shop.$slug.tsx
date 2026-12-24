@@ -14,6 +14,7 @@ import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { ProductImage } from "@/components/site/PieceDisplay";
 import { useI18n } from "@/i18n";
+import { trackAddToBag } from "@/lib/analytics";
 import { useCart } from "@/lib/cart";
 import { inStockFirst, isCategory, productText } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
@@ -140,6 +141,7 @@ function ProductPage() {
   function addToBag() {
     if (!product) return;
     cart.add(product.id, quantity, product.stock);
+    trackAddToBag(product.slug, product.price_ils, quantity);
     setQuantity(1);
     toast(t.shop.added, {
       description: name,

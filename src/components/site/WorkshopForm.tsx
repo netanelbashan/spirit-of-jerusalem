@@ -39,7 +39,7 @@ export function WorkshopForm({
       [contact.phone, value("phone")],
       [f.notes, value("notes")],
     ]);
-    setSent(openWhatsApp(message));
+    setSent(openWhatsApp(message, "workshop"));
   }
 
   const contact = t.custom.form;

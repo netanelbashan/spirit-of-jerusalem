@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { AnalyticsChoice } from "./Analytics";
 import { Stamp } from "./Drop";
 import { Shoreline } from "./Shoreline";
 import { logoSmall } from "@/lib/images";
@@ -69,6 +70,7 @@ export function SiteFooter() {
               {WHATSAPP_DISPLAY}
             </span>
           </a>
+          <AnalyticsChoice />
         </nav>
       </div>
       <div className="mx-auto flex max-w-[100rem] items-end justify-between gap-6 px-5 md:px-10">

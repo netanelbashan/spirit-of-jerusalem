@@ -63,6 +63,7 @@ function Checkout() {
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <a
             href={lastOrder.href}
+            data-resend
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-solid"
@@ -111,7 +112,7 @@ function Checkout() {
       [c.country, value("country")],
       [c.notes.replace(/\s*\(.*\)$/, ""), value("notes")],
     ]);
-    const order = { orderNumber, totalIls, href: openWhatsApp(message) };
+    const order = { orderNumber, totalIls, href: openWhatsApp(message, "order", totalIls) };
     saveLastOrder(order);
     setLastOrder(order);
     window.scrollTo(0, 0);

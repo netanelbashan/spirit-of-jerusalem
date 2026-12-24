@@ -49,6 +49,12 @@ export const he: Dict = {
     footerLine: "מזכרות, תכשיטים ויודאיקה משרף בעבודת יד.",
     explore: "לגלות",
     studio: "הסטודיו",
+    analyticsTitle: "אפשר לספור את הביקור שלכם?",
+    analyticsBody:
+      "Google Analytics משתמש בעוגיות כדי להראות לנו באילו עמודים מבקרים. מה שכותבים בטפסים לא נשלח אליו.",
+    analyticsYes: "כן",
+    analyticsNo: "לא",
+    analyticsChange: "בחירת עוגיות",
   },
   home: {
     metaTitle: "Spirit of Jerusalem | אמנות הנשמה",

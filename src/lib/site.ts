@@ -1,3 +1,5 @@
+import { trackLead, type Lead } from "./analytics";
+
 export type Locale = "en" | "he";
 export type Currency = "ILS" | "USD";
 
@@ -22,10 +24,14 @@ export function composeMessage(title: string, rows: Array<[label: string, value:
   return [title, "", ...lines].join("\n");
 }
 
-/** Opens WhatsApp with the message. Call it straight from the submit handler, or it is blocked. */
-export function openWhatsApp(message: string): string {
+/**
+ * Opens WhatsApp with the message. Call it straight from the submit handler, or it is blocked.
+ * Analytics counts the kind of request and an order's total, never the message.
+ */
+export function openWhatsApp(message: string, lead: Lead, totalIls?: number): string {
   const href = whatsappLink(message);
   window.open(href, "_blank", "noopener");
+  trackLead(lead, totalIls);
   return href;
 }
 

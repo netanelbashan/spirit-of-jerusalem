@@ -207,7 +207,7 @@ function InquiryForm() {
       [f.design, value("design_preferences")],
       [f.budget, value("budget")],
     ]);
-    setSent(openWhatsApp(message));
+    setSent(openWhatsApp(message, "custom"));
   }
 
   if (sent) {

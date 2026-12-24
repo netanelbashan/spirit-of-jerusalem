@@ -36,7 +36,13 @@ export function FormSent({
       </h3>
       <p className="mt-4 text-muted-foreground">{body}</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <a href={href} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
+        <a
+          href={href}
+          data-resend
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-solid"
+        >
           {t.common.openWhatsApp}
         </a>
         <button type="button" className="btn btn-line" onClick={onAgain}>

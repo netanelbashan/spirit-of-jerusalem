@@ -47,6 +47,12 @@ export const en = {
     footerLine: "Handcrafted resin keepsakes, jewelry and Judaica.",
     explore: "Explore",
     studio: "Studio",
+    analyticsTitle: "May we count your visit?",
+    analyticsBody:
+      "Google Analytics uses cookies to show us which pages people visit. What you write in our forms is never sent to it.",
+    analyticsYes: "Yes",
+    analyticsNo: "No",
+    analyticsChange: "Cookie choice",
   },
   home: {
     metaTitle: "Spirit of Jerusalem | Art of the Soul",

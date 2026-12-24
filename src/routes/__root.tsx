@@ -12,6 +12,7 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { Analytics } from "@/components/site/Analytics";
 import { PageTitle } from "@/components/site/PageTitle";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
@@ -159,6 +160,7 @@ function RootComponent() {
           </main>
           <SiteFooter />
           <WhatsAppFab />
+          <Analytics />
           <Toaster position="bottom-center" mobileOffset={{ bottom: 96 }} />
         </CartProvider>
       </I18nProvider>
