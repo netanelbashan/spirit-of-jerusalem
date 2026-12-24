@@ -10,6 +10,9 @@ const base = process.env["BASE_PATH"] ?? "/";
 
 export default defineConfig({
   base,
+  // Not the default "assets": browsers may still remember missing files there
+  // for a year (see public/_headers).
+  build: { assetsDir: "app" },
   server: { port: 8080 },
   plugins: [
     tsConfigPaths(),

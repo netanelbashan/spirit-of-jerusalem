@@ -5,8 +5,8 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
+# No long cache for the scripts in /app: the rule would also cover "not found" answers, and a browser
+# that asks for a file while a new version is going live would remember the miss for as long.
 
 /images/*
   Cache-Control: public, max-age=86400
