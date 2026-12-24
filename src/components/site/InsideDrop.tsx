@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useI18n } from "@/i18n";
-import { teardropCloseup } from "@/lib/images";
+import { teardropCloseup, teardropCloseupSmall } from "@/lib/images";
 import { isStill } from "@/lib/motion";
 
 /** Where each note points, in % of the pendant, and the side of the screen its text sits on. */
@@ -62,6 +62,8 @@ export function InsideDrop() {
         <div className="inside-piece">
           <img
             src={teardropCloseup.url}
+            srcSet={`${teardropCloseupSmall.url} ${teardropCloseupSmall.width}w, ${teardropCloseup.url} ${teardropCloseup.width}w`}
+            sizes="(min-width: 64rem) 38vw, 78vw"
             alt={c.alt}
             width={teardropCloseup.width}
             height={teardropCloseup.height}

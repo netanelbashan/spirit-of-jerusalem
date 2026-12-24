@@ -17,6 +17,7 @@ import { useI18n } from "@/i18n";
 import { useCart } from "@/lib/cart";
 import { inStockFirst, isCategory, productText } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
+import { absoluteUrl, jsonLd, ORGANIZATION, pageHead } from "@/lib/seo";
 import { pieceForPhoto } from "@/lib/pieces";
 import { cn } from "@/lib/utils";
 
@@ -25,20 +26,45 @@ export const Route = createFileRoute("/shop/$slug")({
     const products = await context.queryClient.ensureQueryData(productsQuery);
     const product = products.find((item) => item.slug === params.slug);
     if (!product) throw notFound();
-    return { name: product.name_en, description: product.description_en };
+    return {
+      slug: product.slug,
+      name: product.name_en,
+      description: product.description_en,
+      price: product.price_ils,
+      inStock: product.stock > 0,
+    };
   },
   head: ({ loaderData }) => {
     if (!loaderData)
       return { meta: [{ title: "Spirit of Jerusalem" }, { name: "robots", content: "noindex" }] };
-    const title = `${loaderData.name} | Spirit of Jerusalem`;
+    const { slug, name, description, price, inStock } = loaderData;
+    const path = `/shop/${slug}`;
+    const image = `share-${slug}.jpg`;
     return {
-      meta: [
-        { title },
-        { name: "description", content: loaderData.description },
-        { property: "og:title", content: title },
-        { property: "og:description", content: loaderData.description },
-        { property: "og:type", content: "product" },
-        { name: "twitter:card", content: "summary_large_image" },
+      ...pageHead({
+        title: `${name} | Spirit of Jerusalem`,
+        description,
+        path,
+        image,
+        imageAlt: name,
+        type: "product",
+      }),
+      scripts: [
+        jsonLd({
+          "@type": "Product",
+          name,
+          description,
+          image: absoluteUrl(`/images/${image}`),
+          brand: { "@type": "Brand", name: ORGANIZATION.name },
+          offers: {
+            "@type": "Offer",
+            url: absoluteUrl(path),
+            price,
+            priceCurrency: "ILS",
+            availability: `https://schema.org/${inStock ? "InStock" : "OutOfStock"}`,
+            seller: ORGANIZATION,
+          },
+        }),
       ],
     };
   },
@@ -75,6 +101,7 @@ function ProductPage() {
   const [zoomed, setZoomed] = useState(false);
   const [origin, setOrigin] = useState("50% 50%");
   const [lightbox, setLightbox] = useState(false);
+  const zoomRef = useRef<HTMLButtonElement>(null);
 
   const buyRef = useRef<HTMLDivElement>(null);
   const [buyBar, setBuyBar] = useState(false);
@@ -138,6 +165,7 @@ function ProductPage() {
         <div>
           {image && (
             <button
+              ref={zoomRef}
               type="button"
               aria-label={t.shop.zoom}
               className="relative block aspect-[4/5] w-full cursor-zoom-in overflow-clip"
@@ -313,7 +341,13 @@ function ProductPage() {
       )}
 
       <Dialog open={lightbox} onOpenChange={setLightbox}>
-        <DialogContent className="max-h-[92vh] max-w-[min(92vw,56rem)] overflow-auto border-0 bg-background p-2">
+        <DialogContent
+          className="max-h-[92vh] max-w-[min(92vw,56rem)] overflow-auto border-0 bg-background p-2"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            zoomRef.current?.focus();
+          }}
+        >
           <DialogTitle className="sr-only">{name}</DialogTitle>
           {pieceForPhoto(image) ? (
             <ProductImage src={image} alt={name} className="mx-auto h-[80vh] w-full" />

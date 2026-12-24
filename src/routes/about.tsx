@@ -4,18 +4,15 @@ import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: en.about.metaTitle },
-      { name: "description", content: en.about.metaDescription },
-      { property: "og:title", content: en.about.metaTitle },
-      { property: "og:description", content: en.about.metaDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: en.about.metaTitle,
+      description: en.about.metaDescription,
+      path: "/about",
+    }),
   component: About,
 });
 

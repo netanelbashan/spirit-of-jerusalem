@@ -5,30 +5,24 @@ import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { QuestionList } from "@/components/site/QuestionList";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
+import { jsonLd, pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
-    meta: [
-      { title: en.faq.metaTitle },
-      { name: "description", content: en.faq.metaDescription },
-      { property: "og:title", content: en.faq.metaTitle },
-      { property: "og:description", content: en.faq.metaDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    ...pageHead({
+      title: en.faq.metaTitle,
+      description: en.faq.metaDescription,
+      path: "/faq",
+    }),
     scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: en.faq.items.map((item) => ({
-            "@type": "Question",
-            name: item.q,
-            acceptedAnswer: { "@type": "Answer", text: item.a },
-          })),
-        }),
-      },
+      jsonLd({
+        "@type": "FAQPage",
+        mainEntity: en.faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      }),
     ],
   }),
   component: Faq,

@@ -13,23 +13,20 @@ import { Shoreline } from "@/components/site/Shoreline";
 import { useI18n } from "@/i18n";
 import { FAMILY_PIECES, type FamilyPiece } from "@/lib/catalog";
 import { en } from "@/i18n/en";
-import { composeMessage, formValue, openWhatsApp } from "@/lib/site";
+import { pageHead } from "@/lib/seo";
+import { checkAnswers, composeMessage, formValue, openWhatsApp, PHONE_PATTERN } from "@/lib/site";
 
 export const Route = createFileRoute("/custom-preservation")({
   validateSearch: (search: Record<string, unknown>): { piece?: FamilyPiece } => {
     const piece = FAMILY_PIECES.find((item) => item === search["piece"]);
     return piece ? { piece } : {};
   },
-  head: () => ({
-    meta: [
-      { title: en.custom.metaTitle },
-      { name: "description", content: en.custom.metaDescription },
-      { property: "og:title", content: en.custom.metaTitle },
-      { property: "og:description", content: en.custom.metaDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: en.custom.metaTitle,
+      description: en.custom.metaDescription,
+      path: "/custom-preservation",
+    }),
   component: CustomPreservation,
 });
 
@@ -196,6 +193,7 @@ function InquiryForm() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!checkAnswers(event.currentTarget)) return;
     const form = new FormData(event.currentTarget);
     const value = (key: string) => formValue(form, key);
     if (value("website")) return;
@@ -271,6 +269,8 @@ function InquiryForm() {
             <input
               name="phone"
               type="tel"
+              pattern={PHONE_PATTERN}
+              title={t.common.phoneHint}
               maxLength={40}
               autoComplete="tel"
               dir="ltr"

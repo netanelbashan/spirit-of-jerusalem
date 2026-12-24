@@ -6,20 +6,17 @@ import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
+import { pageHead } from "@/lib/seo";
 import { FAMILY_PIECES } from "@/lib/catalog";
 import { curingPieces, mouldsTeardrops } from "@/lib/images";
 
 export const Route = createFileRoute("/family-keepsakes")({
-  head: () => ({
-    meta: [
-      { title: en.family.metaTitle },
-      { name: "description", content: en.family.metaDescription },
-      { property: "og:title", content: en.family.metaTitle },
-      { property: "og:description", content: en.family.metaDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: en.family.metaTitle,
+      description: en.family.metaDescription,
+      path: "/family-keepsakes",
+    }),
   component: FamilyKeepsakes,
 });
 

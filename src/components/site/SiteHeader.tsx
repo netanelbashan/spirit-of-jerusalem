@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Menu, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MotionToggle } from "./MotionToggle";
-import { logo } from "@/lib/images";
+import { logoSmall } from "@/lib/images";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useI18n } from "@/i18n";
 import { useCart } from "@/lib/cart";
@@ -88,7 +88,7 @@ export function SiteHeader() {
             aria-label="Spirit of Jerusalem"
           >
             <img
-              src={logo.url}
+              src={logoSmall.url}
               alt=""
               width={96}
               height={96}
@@ -105,7 +105,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 xl:flex" aria-label="Main">
+          <nav className="hidden items-center gap-6 xl:flex" aria-label={t.common.mainMenu}>
             {links.map((link) => (
               <Link
                 key={link.to}
@@ -155,7 +155,7 @@ export function SiteHeader() {
                 className="bg-background px-8 pt-16"
               >
                 <SheetTitle className="sr-only">{t.nav.menu}</SheetTitle>
-                <nav className="flex flex-col gap-5" aria-label="Mobile">
+                <nav className="flex flex-col gap-5" aria-label={t.nav.menu}>
                   {[
                     { to: "/", label: t.nav.home } as const,
                     ...links,

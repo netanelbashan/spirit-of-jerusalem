@@ -29,6 +29,24 @@ export function openWhatsApp(message: string): string {
   return href;
 }
 
+/**
+ * Trims every text answer and checks the form again, because the browser accepts a required field
+ * that holds only spaces. Shows the browser's own message and returns false when one is missing.
+ */
+export function checkAnswers(form: HTMLFormElement): boolean {
+  for (const field of form.elements) {
+    if (
+      field instanceof HTMLTextAreaElement ||
+      (field instanceof HTMLInputElement && /^(text|tel|email)$/.test(field.type))
+    )
+      field.value = field.value.trim();
+  }
+  return form.reportValidity();
+}
+
+/** At least seven digits, however they are spaced; for a phone field's `pattern`. */
+export const PHONE_PATTERN = "(\\D*\\d){7,}\\D*";
+
 /** Reads a trimmed text answer from a submitted form. */
 export function formValue(form: FormData, key: string): string {
   const entry = form.get(key);

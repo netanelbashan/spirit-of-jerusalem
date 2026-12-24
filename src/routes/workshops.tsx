@@ -8,6 +8,7 @@ import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { WorkshopForm } from "@/components/site/WorkshopForm";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
+import { pageHead } from "@/lib/seo";
 import { KIT_SIZES, ORDER_KINDS, type OrderKind } from "@/lib/catalog";
 import { workshopTable } from "@/lib/images";
 
@@ -16,16 +17,14 @@ export const Route = createFileRoute("/workshops")({
     const order = ORDER_KINDS.find((item) => item === search["order"]);
     return order ? { order } : {};
   },
-  head: () => ({
-    meta: [
-      { title: en.workshops.metaTitle },
-      { name: "description", content: en.workshops.metaDescription },
-      { property: "og:title", content: en.workshops.metaTitle },
-      { property: "og:description", content: en.workshops.metaDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: en.workshops.metaTitle,
+      description: en.workshops.metaDescription,
+      path: "/workshops",
+      image: "share-workshops.jpg",
+      imageAlt: "Flowers, shells and sand curing in resin moulds",
+    }),
   component: Workshops,
 });
 

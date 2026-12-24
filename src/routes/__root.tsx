@@ -12,12 +12,25 @@ import {
 import type { ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { PageTitle } from "@/components/site/PageTitle";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { WhatsAppFab } from "@/components/site/WhatsApp";
 import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider, useI18n } from "@/i18n";
 import { CartProvider } from "@/lib/cart";
+
+function SkipLink() {
+  const { t } = useI18n();
+  return (
+    <a
+      href="#main"
+      className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:bg-navy focus:px-4 focus:py-2 focus:text-background"
+    >
+      {t.common.skipToContent}
+    </a>
+  );
+}
 
 function NotFoundComponent() {
   const { t } = useI18n();
@@ -114,7 +127,11 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
         {/* Without scripts, scroll reveals never run: show everything. */}
         <noscript>
-          <style>{".reveal,.reveal-img,.reveal-img img{opacity:1!important;transform:none!important;clip-path:none!important}"}</style>
+          <style>
+            {
+              ".reveal,.reveal-img,.reveal-img img{opacity:1!important;transform:none!important;clip-path:none!important}"
+            }
+          </style>
         </noscript>
       </head>
       <body>
@@ -133,12 +150,8 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <I18nProvider>
         <CartProvider>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:bg-navy focus:px-4 focus:py-2 focus:text-background"
-          >
-            Skip to content
-          </a>
+          <PageTitle />
+          <SkipLink />
           <SiteHeader />
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <main id="main" key={pathname} className="overflow-x-clip page-enter min-h-[60vh]">

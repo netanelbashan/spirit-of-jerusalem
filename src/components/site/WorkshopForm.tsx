@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useI18n } from "@/i18n";
 import { ORDER_KINDS, type OrderKind } from "@/lib/catalog";
-import { composeMessage, formValue, openWhatsApp } from "@/lib/site";
+import { checkAnswers, composeMessage, formValue, openWhatsApp, PHONE_PATTERN } from "@/lib/site";
 import { CountField, DateField } from "./Fields";
 import { FormSent } from "./FormSent";
 
@@ -24,6 +24,7 @@ export function WorkshopForm({
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!checkAnswers(event.currentTarget)) return;
     if (!order) return;
     const form = new FormData(event.currentTarget);
     const value = (key: string) => formValue(form, key);
@@ -114,6 +115,8 @@ export function WorkshopForm({
           <input
             name="phone"
             type="tel"
+            pattern={PHONE_PATTERN}
+            title={t.common.phoneHint}
             maxLength={40}
             autoComplete="tel"
             dir="ltr"

@@ -1,24 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Sprig } from "@/components/site/Botanical";
+import { focusOnArrival } from "@/components/site/FormSent";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
-import { composeMessage, formValue, openWhatsApp, WHATSAPP_DISPLAY } from "@/lib/site";
+import { pageHead } from "@/lib/seo";
+import {
+  checkAnswers,
+  composeMessage,
+  formValue,
+  openWhatsApp,
+  WHATSAPP_DISPLAY,
+} from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: en.contact.metaTitle },
-      { name: "description", content: en.contact.metaDescription },
-      { property: "og:title", content: en.contact.metaTitle },
-      { property: "og:description", content: en.contact.metaDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: en.contact.metaTitle,
+      description: en.contact.metaDescription,
+      path: "/contact",
+    }),
   component: Contact,
 });
 
@@ -29,6 +33,7 @@ function Contact() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!checkAnswers(event.currentTarget)) return;
     const form = new FormData(event.currentTarget);
     const value = (key: string) => formValue(form, key);
     if (value("website")) return;
@@ -59,7 +64,9 @@ function Contact() {
         {sent ? (
           <div role="status" className="border border-border bg-card p-10 md:p-14">
             <Sprig />
-            <h2 className="mt-6 text-4xl">{c.successTitle}</h2>
+            <h2 ref={focusOnArrival} tabIndex={-1} className="mt-6 text-4xl outline-none">
+              {c.successTitle}
+            </h2>
             <p className="mt-4 text-muted-foreground">{c.successBody}</p>
             <a href={sent} target="_blank" rel="noopener noreferrer" className="btn btn-solid mt-8">
               {t.common.openWhatsApp}

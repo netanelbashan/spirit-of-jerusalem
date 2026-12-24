@@ -369,6 +369,8 @@
  */
 .pendant-stage {
   position: relative;
+  /* It covers the hero's buttons; only the pendants themselves take clicks. */
+  pointer-events: none;
   container-type: size;
 }
 .pendant-stage-fill {

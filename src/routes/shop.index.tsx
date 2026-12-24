@@ -7,6 +7,7 @@ import { Lookbook } from "@/components/site/Lookbook";
 import { Reveal } from "@/components/site/Reveal";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
+import { pageHead } from "@/lib/seo";
 import { CATEGORIES, inStockFirst, isCategory } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
 import { cn } from "@/lib/utils";
@@ -21,16 +22,12 @@ export const Route = createFileRoute("/shop/")({
     };
   },
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),
-  head: () => ({
-    meta: [
-      { title: en.shop.metaTitle },
-      { name: "description", content: en.shop.metaDescription },
-      { property: "og:title", content: en.shop.metaTitle },
-      { property: "og:description", content: en.shop.metaDescription },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead({
+      title: en.shop.metaTitle,
+      description: en.shop.metaDescription,
+      path: "/shop",
+    }),
   component: Shop,
   errorComponent: ({ error }: ErrorComponentProps) => (
     <p className="px-5 py-32 text-center text-muted-foreground">

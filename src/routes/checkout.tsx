@@ -1,14 +1,16 @@
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Sprig } from "@/components/site/Botanical";
+import { focusOnArrival } from "@/components/site/FormSent";
 import { ProductImage } from "@/components/site/PieceDisplay";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
 import { useCart } from "@/lib/cart";
+import { readLastOrder, saveLastOrder, type LastOrder } from "@/lib/last-order";
 import { cartTotal, productText } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
-import { composeMessage, formValue, openWhatsApp } from "@/lib/site";
+import { checkAnswers, composeMessage, formValue, openWhatsApp, PHONE_PATTERN } from "@/lib/site";
 
 export const Route = createFileRoute("/checkout")({
   head: () => ({
@@ -30,34 +32,9 @@ function Checkout() {
   const c = t.checkout;
   const cart = useCart();
   const { data: products } = useQuery(productsQuery);
-  const [confirmed, setConfirmed] = useState<{
-    orderNumber: string;
-    totalIls: number;
-    href: string;
-  } | null>(null);
-
-  if (confirmed) {
-    return (
-      <div role="status" className="mx-auto max-w-2xl px-5 py-28 text-center md:px-10">
-        <Sprig className="mx-auto" />
-        <h1 className="mt-6 text-5xl md:text-6xl">{c.successTitle}</h1>
-        <p className="mt-6 leading-relaxed text-muted-foreground">
-          {c.successBody.replace("{n}", confirmed.orderNumber)}
-        </p>
-        <p className="mt-4 font-serif text-3xl">
-          <span dir="ltr">{price(confirmed.totalIls)}</span>
-        </p>
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
-          <a href={confirmed.href} target="_blank" rel="noopener noreferrer" className="btn btn-solid">
-            {t.common.openWhatsApp}
-          </a>
-          <Link to="/shop" className="btn btn-line">
-            {c.backToShop}
-          </Link>
-        </div>
-      </div>
-    );
-  }
+  // Kept until the tab closes, so a visitor who comes back from WhatsApp can still send the order.
+  const [lastOrder, setLastOrder] = useState<LastOrder | null>(null);
+  useEffect(() => setLastOrder(readLastOrder()), []);
 
   if (!cart.ready || !products) {
     return <div className="mx-auto max-w-5xl px-5 py-32 md:px-10" aria-busy="true" />;
@@ -69,6 +46,36 @@ function Checkout() {
       ? [{ product, quantity: Math.min(line.quantity, product.stock) }]
       : [];
   });
+
+  if (lines.length === 0 && lastOrder) {
+    return (
+      <div role="status" className="mx-auto max-w-2xl px-5 py-28 text-center md:px-10">
+        <Sprig className="mx-auto" />
+        <h1 ref={focusOnArrival} tabIndex={-1} className="mt-6 text-5xl outline-none md:text-6xl">
+          {c.successTitle}
+        </h1>
+        <p className="mt-6 leading-relaxed text-muted-foreground">
+          {c.successBody.replace("{n}", lastOrder.orderNumber)}
+        </p>
+        <p className="mt-4 font-serif text-3xl">
+          <span dir="ltr">{price(lastOrder.totalIls)}</span>
+        </p>
+        <div className="mt-10 flex flex-wrap justify-center gap-3">
+          <a
+            href={lastOrder.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-solid"
+          >
+            {t.common.openWhatsApp}
+          </a>
+          <Link to="/shop" className="btn btn-line">
+            {c.backToShop}
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (lines.length === 0) {
     return (
@@ -83,6 +90,7 @@ function Checkout() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!checkAnswers(event.currentTarget)) return;
     const form = new FormData(event.currentTarget);
     const value = (key: string) => formValue(form, key);
     // Short enough to read out on the phone; the studio confirms stock and price by hand.
@@ -103,7 +111,10 @@ function Checkout() {
       [c.country, value("country")],
       [c.notes.replace(/\s*\(.*\)$/, ""), value("notes")],
     ]);
-    setConfirmed({ orderNumber, totalIls, href: openWhatsApp(message) });
+    const order = { orderNumber, totalIls, href: openWhatsApp(message) };
+    saveLastOrder(order);
+    setLastOrder(order);
+    window.scrollTo(0, 0);
     cart.clear();
   }
 
@@ -139,8 +150,9 @@ function Checkout() {
                 <input
                   name="phone"
                   type="tel"
+                  pattern={PHONE_PATTERN}
+                  title={t.common.phoneHint}
                   required
-                  minLength={5}
                   maxLength={40}
                   autoComplete="tel"
                   dir="ltr"

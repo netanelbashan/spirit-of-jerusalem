@@ -7,6 +7,8 @@ export const glass = { url: `${BASE}/images/chuppah-glass.jpg` };
 export const goldenSand = { url: `${BASE}/images/golden-sand-pendant.jpg` };
 export const hero = { url: `${BASE}/images/hero-botanical-resin.jpg` };
 export const collection = { url: `${BASE}/images/jewelry-collection.jpg` };
+/** The logo at display size; the full one is for link previews and search engines. */
+export const logoSmall = { url: `${BASE}/images/logo-small.webp` };
 export const logo = { url: `${BASE}/images/logo-round.jpg` };
 export const pressedBloom = { url: `${BASE}/images/pressed-bloom-pendant.jpg` };
 export const botanicals = { url: `${BASE}/images/pressed-botanicals.jpg` };
@@ -87,11 +89,15 @@ export const cutouts = {
   plaqueSatin: { url: `${BASE}/images/keepsake-plaque-satin-cutout.webp`, width: 877, height: 628 },
   plaquePhoto: { url: `${BASE}/images/wedding-photo-plaque-cutout.webp`, width: 1200, height: 1118 },
   bowl: { url: `${BASE}/images/botanical-bowl-cutout.webp`, width: 931, height: 831 },
-  jewelryTree: { url: `${BASE}/images/jewelry-tree-cutout.webp`, width: 1400, height: 1346 },
+  jewelryTree: { url: `${BASE}/images/jewelry-tree-cutout.webp`, width: 1000, height: 961 },
   necklaces: { url: `${BASE}/images/necklace-collection-cutout.webp`, width: 1800, height: 1091 },
 };
 
 /** The same teardrop pendant at close-up size, for the home page. */
 export const teardropCloseup = { url: `${BASE}/images/teardrop-closeup.webp`, width: 1500, height: 1903 };
 
-export const siteImages = [bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, plaquePhoto, bowl, necklaces, stall, bookmarks, petalBlock, goldFlowers, roseHearts, jewelryTree, mouldsFlowers, mouldsTeardrops, shellsInMould, curingPieces, workshopTable, workshopMaterials, botanicalTeardropCutout, botanicalDiamondCutout, goldLeafCutout, seaShoreCutout, goldenSandCutout, stoneTeardropCutout, teardropCloseup, ...Object.values(cutouts)] as const;
+/** Phone-size versions of the two largest pictures. */
+export const teardropCloseupSmall = { url: `${BASE}/images/teardrop-closeup-800.webp`, width: 800 };
+export const necklacesSmall = { url: `${BASE}/images/necklace-collection-cutout-900.webp`, width: 900 };
+
+export const siteImages = [logoSmall, teardropCloseupSmall, necklacesSmall, bouquet, glass, goldenSand, hero, collection, logo, pressedBloom, botanicals, seaFoam, seaShore, hands, moulds, shells, botanicalTeardrop, shellRounds, seaShoreEarrings, sandHeart, sandEarrings, goldLeaf, pearlNecklace, pearlDrop, pearlEarrings, stoneTeardrop, botanicalDiamond, botanicalDrop, plaqueWood, plaqueSatin, plaquePhoto, bowl, necklaces, stall, bookmarks, petalBlock, goldFlowers, roseHearts, jewelryTree, mouldsFlowers, mouldsTeardrops, shellsInMould, curingPieces, workshopTable, workshopMaterials, botanicalTeardropCutout, botanicalDiamondCutout, goldLeafCutout, seaShoreCutout, goldenSandCutout, stoneTeardropCutout, teardropCloseup, ...Object.values(cutouts)] as const;

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Stamp } from "./Drop";
 import { Shoreline } from "./Shoreline";
-import { logo } from "@/lib/images";
+import { logoSmall } from "@/lib/images";
 import { useI18n } from "@/i18n";
 import { WHATSAPP_DISPLAY, whatsappLink } from "@/lib/site";
 
@@ -14,7 +14,7 @@ export function SiteFooter() {
         <div className="col-span-2 md:col-span-1">
           <div className="flex items-center gap-4">
             <img
-              src={logo.url}
+              src={logoSmall.url}
               alt=""
               width={96}
               height={96}
@@ -27,7 +27,7 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="mt-5 max-w-sm leading-relaxed text-background/70">{t.common.footerLine}</p>
-          <p className="mt-6 font-serif text-xl text-gold">Souvenir · Forever · Love</p>
+          <p className="mt-6 font-serif text-xl text-gold">{t.common.motto}</p>
         </div>
         <nav aria-label={t.common.explore} className="flex flex-col gap-3">
           <p className="mb-1 text-gold">{t.common.explore}</p>

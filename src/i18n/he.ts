@@ -17,6 +17,10 @@ export const he: Dict = {
     currency: "מטבע",
   },
   common: {
+    skipToContent: "דלגו לתוכן",
+    mainMenu: "ראשי",
+    motto: "מזכרת · לעד · אהבה",
+    phoneHint: "מספר טלפון עם 7 ספרות לפחות",
     chooseDate: "בחירת תאריך",
     nextMonth: "החודש הבא",
     previousMonth: "החודש הקודם",

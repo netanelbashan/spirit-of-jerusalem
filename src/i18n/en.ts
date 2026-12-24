@@ -15,6 +15,10 @@ export const en = {
     currency: "Currency",
   },
   common: {
+    skipToContent: "Skip to content",
+    mainMenu: "Main",
+    motto: "Souvenir · Forever · Love",
+    phoneHint: "Enter a phone number with at least 7 digits",
     chooseDate: "Choose a date",
     nextMonth: "Next month",
     previousMonth: "Previous month",

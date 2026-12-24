@@ -40,6 +40,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setLines(readStored());
     setReady(true);
+    // Another tab changed the bag: take its version, or this tab would overwrite it.
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === STORAGE_KEY || event.key === null) setLines(readStored());
+    };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   useEffect(() => {

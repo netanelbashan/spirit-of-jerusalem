@@ -2,7 +2,13 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link, type ErrorComponentProps } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 import { ArrowRight } from "lucide-react";
-import { cutouts, mouldsFlowers, mouldsTeardrops, workshopMaterials } from "@/lib/images";
+import {
+  cutouts,
+  mouldsFlowers,
+  mouldsTeardrops,
+  necklacesSmall,
+  workshopMaterials,
+} from "@/lib/images";
 import { HangingPendants } from "@/components/site/HangingPendants";
 import { InsideDrop } from "@/components/site/InsideDrop";
 import { KeepsakeDrawing } from "@/components/site/KeepsakeDrawing";
@@ -17,10 +23,11 @@ import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
 import { CATEGORIES, FAMILY_PIECES, inStockFirst } from "@/lib/catalog";
 import { productsQuery } from "@/lib/queries";
-import { SITE_URL } from "@/lib/site";
+import { absoluteUrl, jsonLd, ORGANIZATION } from "@/lib/seo";
+import { SITE_NAME } from "@/lib/site";
 
 // Link previews need a full address.
-const logoForPreviews = `${SITE_URL}/images/logo-round.jpg`;
+const logoForPreviews = absoluteUrl("/images/logo-round.jpg");
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),
@@ -31,6 +38,7 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: en.home.metaTitle },
       { property: "og:description", content: en.home.metaDescription },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: absoluteUrl("/") },
       { property: "og:image", content: logoForPreviews },
       { property: "og:image:type", content: "image/jpeg" },
       { property: "og:image:width", content: "840" },
@@ -39,6 +47,20 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: logoForPreviews },
       { name: "twitter:image:alt", content: "Spirit of Jerusalem logo" },
+    ],
+    links: [{ rel: "canonical", href: absoluteUrl("/") }],
+    scripts: [
+      jsonLd({
+        "@graph": [
+          ORGANIZATION,
+          {
+            "@type": "WebSite",
+            name: SITE_NAME,
+            url: absoluteUrl("/"),
+            publisher: { "@id": ORGANIZATION["@id"] },
+          },
+        ],
+      }),
     ],
   }),
   component: Index,
@@ -224,6 +246,8 @@ function Index() {
       <section className="overflow-clip bg-navy text-background">
         <img
           src={cutouts.necklaces.url}
+          srcSet={`${necklacesSmall.url} ${necklacesSmall.width}w, ${cutouts.necklaces.url} ${cutouts.necklaces.width}w`}
+          sizes="max(100vw, 30rem)"
           alt={t.home.necklacesAlt}
           width={cutouts.necklaces.width}
           height={cutouts.necklaces.height}

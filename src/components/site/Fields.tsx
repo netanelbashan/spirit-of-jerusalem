@@ -33,10 +33,10 @@ export function DateField({
         <PopoverTrigger asChild>
           <button
             type="button"
-            aria-describedby={id}
+            aria-labelledby={`${id} ${id}-value`}
             className="field mt-2 flex cursor-pointer items-center justify-between gap-3 text-start"
           >
-            <span className={date ? "" : "text-muted-foreground"}>
+            <span id={`${id}-value`} className={date ? "" : "text-muted-foreground"}>
               {date
                 ? date.toLocaleDateString(tag, { day: "numeric", month: "long", year: "numeric" })
                 : t.common.chooseDate}
