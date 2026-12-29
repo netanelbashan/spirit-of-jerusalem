@@ -98,20 +98,39 @@ export function PieceDisplay({
   );
 }
 
-/** A product photograph: shown as a cutout when there is one, otherwise as the uploaded photo. */
-export function ProductImage({ src, ...display }: DisplayProps & { src: string | undefined }) {
+/**
+ * A product photograph: shown as a cutout when there is one, otherwise as the uploaded photo.
+ * `whole` never crops the photo and puts nothing behind it, so an uploaded cutout works too.
+ */
+export function ProductImage({
+  src,
+  whole = false,
+  ...display
+}: DisplayProps & { src: string | undefined; whole?: boolean }) {
   const editing = useEditing();
   const piece = pieceForPhoto(src);
   if (piece) return <PieceDisplay piece={piece} {...display} />;
   return (
-    <div className={cn("overflow-hidden bg-secondary", display.className)}>
+    <div className={cn("relative overflow-hidden", !whole && "bg-secondary", display.className)}>
+      {!src && editing && display.editKey && (
+        <span
+          {...editable(editing, display.editKey)}
+          role="button"
+          className="pnx-noimg absolute inset-0"
+        >
+          להוסיף תמונה
+        </span>
+      )}
       {src && (
         <img
           {...editable(editing, display.editKey)}
           src={src}
           alt={display.alt}
           loading={display.priority ? "eager" : "lazy"}
-          className="size-full object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-105"
+          className={cn(
+            "absolute inset-0 size-full transition-transform duration-[1600ms] ease-out group-hover:scale-105",
+            whole ? "object-contain" : "object-cover",
+          )}
         />
       )}
     </div>
@@ -123,5 +142,5 @@ export type SitePlace = "doorCustom" | "doorShop" | "customHero" | `gallery${1 |
 
 export function SitePiece({ place, ...display }: DisplayProps & { place: SitePlace }) {
   const src = useText(`img.piece.${place}`);
-  return <ProductImage src={src} editKey={`c:img.piece.${place}`} {...display} />;
+  return <ProductImage whole src={src} editKey={`c:img.piece.${place}`} {...display} />;
 }

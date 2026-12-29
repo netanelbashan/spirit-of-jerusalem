@@ -149,6 +149,14 @@ export function ProductView({ product: shown }: { product: Product }) {
               </span>
             </button>
           )}
+          {!image && editing && (
+            <ProductImage
+              src=""
+              alt=""
+              className="aspect-[4/5] w-full"
+              editKey={imageKey(product, 0)}
+            />
+          )}
           {product.images.length > 1 && (
             <div className="mt-4 flex gap-3 overflow-x-auto">
               {product.images.map((src, index) => (

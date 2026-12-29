@@ -29,7 +29,8 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="stylesheet" href={FONTS} />
+        {/* crossOrigin lets the panel's page previews read this sheet. */}
+        <link rel="stylesheet" href={FONTS} crossOrigin="anonymous" />
         {/* Without scripts, scroll reveals never run: show everything. */}
         <noscript>
           <style>

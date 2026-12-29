@@ -1,23 +1,66 @@
-/* הסמל על כל רקע. מה שנעלם על צבע מסוים מקבל כאן צבע אחר */
+/* הסמל על כל רקע: הקו והפרח מקבלים את הצבע שנקרא עליו */
 .ds .mark {
-  --m-bg: var(--c-accent);
-  --m-t: #fff;
+  --m-line: #1a2d42;
+  --m-bloom: #8c5d32;
+  overflow: visible;
 }
-.ds :is(.is-accent, .ds-seal, .is-word, .is-front) .mark {
-  --m-bg: #fff;
-  --m-t: var(--c-accent);
+.ds :is(.is-dark, .is-ink, .is-accent, .ds-seal, .is-word) .mark {
+  --m-line: #f5fafb;
+  --m-bloom: #cb9a60;
 }
 .ds .ds-seal .ds-stamp .mark {
-  --m-bg: var(--c-accent);
-  --m-t: #fff;
+  --m-line: #1a2d42;
+  --m-bloom: #8c5d32;
 }
-.ds .mark .mark__bg {
-  fill: var(--m-bg);
+.ds .mark .mark__drop,
+.ds .mark .mark__stem {
+  fill: none;
+  stroke: var(--m-line);
+  stroke-width: 4;
+  stroke-linecap: round;
 }
-.ds .mark .mark__t {
-  fill: var(--m-t);
-  font-size: 62px;
-  font-weight: 700;
-  text-anchor: middle;
-  dominant-baseline: middle;
+.ds .mark .mark__bloom {
+  fill: var(--m-bloom);
+}
+
+/* השם באנגלית: נקרא משמאל לימין, וכולו נכנס לשורה אחת בכל מסך */
+.ds .ds-gate h1 {
+  direction: ltr;
+  font-size: 11.2vw;
+}
+
+/* היצירה עומדת מתחת לשם, ולא מסתירה אותו */
+@media (min-width: 761px) {
+  .ds .ds-gate__p {
+    height: min(80svh, calc(83svh - 11.6vw));
+  }
+}
+
+/* הכפתורים כמו באתר: גלולה כחולה, ובריחוף נחושת */
+.ds .ds-btn {
+  border-radius: 999px;
+  background: var(--c-ink) !important;
+}
+.ds .ds-btn:is(:hover, .is-s1) {
+  background: var(--c-accent) !important;
+}
+.ds .ds-btn.is-line {
+  background: transparent !important;
+}
+.ds .ds-chip {
+  border-radius: 999px;
+}
+
+/* המשפט האחרון בשורה אחת, והיצירה מתחתיו */
+.ds .ds-bye h2 {
+  font-size: min(13vw, 9rem);
+  white-space: nowrap;
+}
+.ds .ds-bye > img {
+  margin-top: 0;
+}
+
+/* מחירים קריאים על תכלת */
+.ds .ds-posts .is-list:not(.is-dark) li span {
+  color: var(--c-ink);
 }

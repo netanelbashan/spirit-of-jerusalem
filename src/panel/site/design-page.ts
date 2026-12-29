@@ -3,95 +3,234 @@
  * גם קלוד קורא מכאן את הגדלים, הפינות והקול לפני שהוא בונה עמוד.
  * איך ממלאים, ולאיזו רמה: references/design-system.md בסקיל. מה שריק לא מופיע.
  */
-import { PANEL } from "@/panel/site/config";
-
 /** משנים ל-true רק אחרי שהכל כאן מולא לפי האתר, וצולם ונבדק */
-export const FILLED: boolean = false;
+export const FILLED: boolean = true;
 
 /** צבע לכל תפקיד: שם מתוך COLORS, או #rrggbb */
-export const ROLE = { paper: "#f7f5f1", ink: "#1f1a1b", accent: "accent", card: "#ffffff", soft: "#ebe6df" };
+export const ROLE = {
+  paper: "#f5fafb",
+  ink: "#1a2d42",
+  accent: "copper",
+  card: "#fbfefe",
+  soft: "#eee1cc",
+};
 /** הגופנים כמו שהם כתובים ב-CSS של האתר, למשל var(--font-heading) */
-export const FONT = { title: "inherit", text: "inherit", names: ["גופן הכותרות", "גופן הטקסט"] };
+export const FONT = {
+  title: '"Bellefair", Georgia, serif',
+  text: '"Assistant", system-ui, sans-serif',
+  names: ["Bellefair", "Assistant"],
+};
 /** הקצה בין שכבות: מסכת CSS שחוזרת על עצמה (גל, שיניים, טפטוף). ריק = קו ישר */
-export const EDGE = "";
+export const EDGE =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20C50 4 90 34 150 22S250 2 300 16s70 14 100 4V40H0Z'/%3E%3C/svg%3E\")";
 
 export const DS = {
-  /** איך קוראים לשכבה בעולם של העסק: קומה, פרק, תחנה */
-  layer: "שכבה",
-  layers: "9 שכבות.",
-  gate: PANEL.name,
-  note: "מחליפים, והכל מתחלף",
-  /** טקסט מסביב לחותמת, 35-50 תווים, עם נקודה מפרידה בסוף. ריק = בלי חותמת */
-  stamp: "",
-  bye: "זהו.",
-  seal: "מדבקה",
-  footer: "",
+  /** איך קוראים לשכבה בעולם של העסק: האפוקסי נוצק שכבה אחר שכבה */
+  layer: "יציקה",
+  layers: "9 יציקות.",
+  gate: "Spirit of Jerusalem",
+  note: "מחליפים יצירה, והכל מתחלף",
+  stamp: "SPIRIT OF JERUSALEM · HANDMADE IN RESIN · ",
+  bye: "עכשיו מייבשים.",
+  seal: "מדבקה לקופסה",
+  footer: "Spirit of Jerusalem",
 };
 
 /**
  * הוריאציות: 3-5 מוצרים או שירותים של העסק. כל אחת צובעת את כל העמוד בצבע שלה.
  * image = המוצר חתוך, בלי רקע. sign = איזה סמל, אם הלוגו מתחלף.
  */
-export const THEMES: { id: string; name: string; product: string; line: string; ground: string; image: string; sign: string }[] = [
-  { id: "main", name: PANEL.name, product: PANEL.name, line: "משפט אחד על המוצר או השירות.", ground: "#e9e2d8", image: "", sign: "" },
+export const THEMES: {
+  id: string;
+  name: string;
+  product: string;
+  line: string;
+  ground: string;
+  image: string;
+  sign: string;
+}[] = [
+  {
+    id: "gold",
+    name: "ירושלים של זהב",
+    product: "תליון עגול",
+    line: "גרגירים זהובים של אבן ירושלמית, שמורים באפוקסי שקוף.",
+    ground: "#eee1cc",
+    image: "/images/golden-sand-pendant-chain.webp",
+    sign: "",
+  },
+  {
+    id: "kinneret",
+    name: "כינרת",
+    product: "תליון אובלי",
+    line: "מי הכינרת פוגשים את החוף.",
+    ground: "#a7ced6",
+    image: "/images/sea-shore-pendant-chain.webp",
+    sign: "",
+  },
+  {
+    id: "hills",
+    name: "הרי יהודה",
+    product: "תליון טיפה",
+    line: "פרחים מיובשים מעל אבנים ירושלמיות חמות.",
+    ground: "#9eb19e",
+    image: "/images/pressed-bloom-pendant-chain.webp",
+    sign: "",
+  },
+  {
+    id: "custom",
+    name: "מזכרת אישית",
+    product: "שימור אישי",
+    line: "הזר, הכוס וההזמנה, בתוך יצירה אחת.",
+    ground: "#dcb2b0",
+    image: "/images/petal-block-cutout.webp",
+    sign: "",
+  },
 ];
 
 /** כותרת לכל שכבה, הכלל שלה במשפט, וחפץ חתוך מהעולם של העסק שמרחף לידה */
 export const HEADS: { id: string; title: string; rule: string; image?: string }[] = [
-  { id: "sign", title: "הסמל", rule: "איך הוא בנוי, ואיך הוא נראה על כל רקע." },
-  { id: "colors", title: "הצבעים", rule: "לוחצים על צבע ומשנים, וכל האתר משתנה." },
-  { id: "type", title: "הפונטים", rule: "אחד לכותרות, ואחד לכל השאר." },
+  { id: "sign", title: "הסמל", rule: "הטיפה של התליון, עם פרח בפנים. אותו קו על כל רקע." },
+  {
+    id: "colors",
+    title: "הצבעים",
+    rule: "מהים אל החול. לוחצים על צבע ומשנים, וכל האתר משתנה.",
+    image: "/images/sea-foam-earrings-2.webp",
+  },
+  {
+    id: "type",
+    title: "הפונטים",
+    rule: "Bellefair לכותרות, Assistant לכל השאר. שניהם בעברית ובאנגלית.",
+  },
   { id: "icons", title: "האייקונים", rule: "קו אחד, בעובי אחד." },
-  { id: "photos", title: "התמונות", rule: "אותו אור, אותה זווית, אותה משפחה." },
-  { id: "parts", title: "הרכיבים", rule: "הכל פה עובד. נסו." },
+  { id: "photos", title: "התמונות", rule: "היצירה לבד, בלי רקע. תכשיט תמיד תלוי." },
+  {
+    id: "parts",
+    title: "הרכיבים",
+    rule: "הכל פה עובד. נסו.",
+    image: "/images/gold-leaf-pendant-cutout.webp",
+  },
   { id: "rules", title: "החוקים", rule: "כל מה שצריך כדי לבנות עוד מסך. ובסוף, הכל בקוד אחד." },
-  { id: "voice", title: "הקול", rule: "איך העסק מדבר, ואיך הוא לא." },
-  { id: "series", title: "הסדרה", rule: "אותם חוקים, כל פעם על משהו אחר." },
+  { id: "voice", title: "הקול", rule: "איך הסטודיו מדבר, ואיך הוא לא." },
+  { id: "series", title: "הסדרה", rule: "אותם חוקים, כל פעם על יצירה אחרת." },
 ];
 
 /** מילה או שתיים מהעסק, בענק. אפשר ללחוץ ולכתוב */
-export const WORDS = { type: "שלום!", typeNote: "לוחצים וכותבים" };
-export const SCALE: { name: string; use: string; sample: string; size: string; spec: string; title?: boolean; bold?: boolean }[] = [
-  { name: "ענק", use: "מילה אחת בעמוד", sample: "100", size: "clamp(64px, 10vw, 200px)", spec: "10vw / 64px", title: true, bold: true },
-  { name: "כותרת", use: "אחת בכל אזור", sample: "כותרת של אזור", size: "clamp(34px, 4vw, 72px)", spec: "4vw / 34px", title: true, bold: true },
-  { name: "משנה", use: "שם של פריט", sample: "שם של פריט", size: "clamp(19px, 1.5vw, 28px)", spec: "1.5vw / 19px", title: true, bold: true },
-  { name: "טקסט", use: "כל השאר", sample: "כך נראית פסקה רגילה באתר.", size: "clamp(16px, 1.15vw, 20px)", spec: "1.15vw / 16px" },
-  { name: "פצפון", use: "הערות ותאריכים", sample: "הערה קטנה", size: "clamp(13px, 0.85vw, 17px)", spec: "0.85vw / 13px" },
+export const WORDS = { type: "לנצח", typeNote: "לוחצים וכותבים" };
+export const SCALE: {
+  name: string;
+  use: string;
+  sample: string;
+  size: string;
+  spec: string;
+  title?: boolean;
+  bold?: boolean;
+}[] = [
+  {
+    name: "ענק",
+    use: "המילה הגדולה של אזור",
+    sample: "מזכרת",
+    size: "clamp(3.25rem, 8.4vw, 8.5rem)",
+    spec: "8.4vw / 52px",
+    title: true,
+  },
+  {
+    name: "כותרת",
+    use: "אחת בכל אזור",
+    sample: "ארבעה צעדים שקטים",
+    size: "clamp(2.25rem, 3.4vw, 3rem)",
+    spec: "48px / 36px",
+    title: true,
+  },
+  {
+    name: "משנה",
+    use: "שם של יצירה או שלב",
+    sample: "ספרו את הסיפור",
+    size: "clamp(1.5rem, 2vw, 1.875rem)",
+    spec: "30px / 24px",
+    title: true,
+  },
+  {
+    name: "טקסט",
+    use: "כל השאר",
+    sample: "כל פרט מיובש, מסודר ונוצק ביד, שכבה אחר שכבה.",
+    size: "1.0625rem",
+    spec: "17px",
+  },
+  { name: "פצפון", use: "הערות", sample: "התמונות להמחשה בלבד.", size: "0.875rem", spec: "14px" },
 ];
 
 /** 6-12 אייקונים מהעולם של העסק, בקו אחד, 24x24 */
 export const ICONS: { name: string; d: string }[] = [
-  { name: "קופסה", d: "M4 9h16v11H4zM4 9l2-4h12l2 4M12 5v15M9 9V5M15 9V5" },
-  { name: "משלוח", d: "M3 6h11v10H3zM14 9h4l3 4v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" },
-  { name: "תאריך", d: "M4 6h16v14H4zM4 10h16M8 3.500V7M16 3.500V7M12 17c-2.500-1.500-2.500-3.500-1.300-3.700.7 0 1.300.7 1.300.7s.6-.7 1.300-.7c1.200.2 1.200 2.200-1.300 3.700z" },
-  { name: "טלפון", d: "M6 3h3l1.500 5-2 1.500a12 12 0 0 0 6 6l1.500-2 5 1.500v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" },
-  { name: "עריכה", d: "M4 20h16M5 16l10.500-10.500 3 3L8 19H5zM13.500 7.500l3 3" },
-  { name: "הודעה", d: "M4 5h16v11h-9l-5 4v-4H4zM12 13c-3-1.800-3-4.200-1.500-4.500.8 0 1.500.9 1.500.9s.7-.9 1.500-.9c1.500.3 1.500 2.700-1.500 4.500z" },
+  { name: "טיפה", d: "M12 3c2 4.500 6 7 6 11a6 6 0 0 1-12 0c0-4 4-6.500 6-11z" },
+  {
+    name: "תליון",
+    d: "M4 3c1 5 4 7.500 8 7.500S19 8 20 3M12 10.500v2M12 12.500a4 4 0 1 0 0 8 4 4 0 0 0 0-8z",
+  },
+  {
+    name: "עגילים",
+    d: "M7 8V5.500a1.500 1.500 0 1 1 1.500 1.500M7 8a3 4 0 1 0 0 8 3 4 0 0 0 0-8zM16 11V8.500A1.500 1.500 0 1 1 17.500 10M16 11a3 4 0 1 0 0 8 3 4 0 0 0 0-8z",
+  },
+  {
+    name: "צדפה",
+    d: "M12 20C6 18 3 14 3 10c2-4 5-5 9-5s7 1 9 5c0 4-3 8-9 10zM12 20V5M12 20 6.500 6.500M12 20l5.500-13.500",
+  },
+  {
+    name: "פרח",
+    d: "M12 11a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM12 11v10M12 17c-3 0-5-1.500-5.500-4M12 19c3 0 5-1.500 5.500-4",
+  },
+  { name: "אבן", d: "M4 15l3-7 6-3 6 4 1 7-5 4H8zM7 8l5 4 7-3M12 12l1 8" },
+  { name: "כוס", d: "M7 3h10l-1 7a4 4 0 0 1-8 0zM12 14v6M8.500 20h7" },
+  {
+    name: "גל",
+    d: "M2 9c3.500-3 6.500-3 10 0s6.500 3 10 0M2 15c3.500-3 6.500-3 10 0s6.500 3 10 0",
+  },
 ];
 
-export const PHOTOS: { parts: { src: string; w: number }[]; partsNote: string; shots: { src: string; note: string; wide?: boolean }[]; all: string[]; allNote: string } = {
+export const PHOTOS: {
+  parts: { src: string; w: number }[];
+  partsNote: string;
+  shots: { src: string; note: string; wide?: boolean }[];
+  all: string[];
+  allNote: string;
+} = {
   /** פריט אחד מפורק לחלקים חתוכים, מלמעלה למטה. w = רוחב באחוזים */
   parts: [],
   partsNote: "",
-  /** 2-4 צילומים מהאתר, וכלל קצר על כל אחד */
-  shots: [],
-  /** 10-20 מוצרים חתוכים, באותה זווית */
-  all: [],
-  allNote: "",
+  shots: [
+    { src: "/images/studio-hands.jpg", note: "ידיים ליד השולחן. מראים איך זה נעשה.", wide: true },
+    { src: "/images/shells-in-mould.jpg", note: "מקרוב, כשרואים את החומר." },
+    { src: "/images/market-stall.jpg", note: "הדוכן כמו שהוא, באור יום." },
+  ],
+  all: [
+    "/images/golden-sand-pendant-cutout.webp",
+    "/images/sea-shore-pendant-cutout.webp",
+    "/images/botanical-teardrop-cutout.webp",
+    "/images/botanical-diamond-cutout.webp",
+    "/images/stone-teardrop-cutout.webp",
+    "/images/gold-leaf-pendant-cutout.webp",
+    "/images/botanical-drop-cutout.webp",
+    "/images/shell-sea-rounds-1.webp",
+    "/images/shell-sea-rounds-2.webp",
+    "/images/gold-flower-set-3.webp",
+    "/images/petal-block-cutout.webp",
+    "/images/rose-hearts-cutout.webp",
+  ],
+  allNote: "בלי רקע, מלפנים, ובאור רך.",
 };
 
 /** טופס שעובד, לפי מה שהלקוח של העסק באמת בוחר. price: 0 = בלי מחיר */
 export const ORDER = {
-  button: "ליצירת קשר",
-  second: "לכל השירותים",
-  sizesLabel: "מה מחפשים?",
+  button: "להוסיף לסל",
+  second: "לכל היצירות",
+  sizesLabel: "איזו שרשרת?",
   sizes: [
-    { name: "ייעוץ", add: "ייעוץ", price: 0 },
-    { name: "פרויקט", add: "פרויקט", price: 0 },
+    { name: "רגילה", add: "שרשרת רגילה", price: 0 },
+    { name: "כסף", add: "שרשרת כסף", price: 0 },
+    { name: "ציפוי זהב", add: "שרשרת בציפוי זהב", price: 0 },
   ],
   extrasLabel: "תוספות",
   extras: [] as string[],
-  field: "השם שלכם",
+  field: "שם מלא",
   sample: "נועם",
   error: "חסר רק השם.",
   thanks: "תודה!",
@@ -99,40 +238,76 @@ export const ORDER = {
 
 export const SHAPES = {
   corners: [
-    { name: "כרטיס", use: "כרטיסים ותמונות", radius: "16px" },
-    { name: "כפתור", use: "כפתורים ושדות", radius: "10px" },
-    { name: "גלולה", use: "בחירות", radius: "999px" },
+    { name: "כפתור", use: "כפתורים ובחירות", radius: "999px" },
+    { name: "טופס", use: "משטחים של טפסים והסל", radius: "14px" },
+    { name: "שדה", use: "שדות למילוי", radius: "12px" },
   ],
-  cornersNote: "",
+  cornersNote: "תמונות ואזורים נשארים בפינות ישרות.",
   spaces: [
     { name: "בין אייקון למילה", px: 10 },
-    { name: "בין כפתורים", px: 16 },
-    { name: "בין כרטיסים", px: 24 },
-    { name: "בתוך כרטיס", px: 32 },
-    { name: "שוליים בצדדים", px: 72 },
-    { name: "בין אזורים", px: 120 },
+    { name: "בין כפתורים", px: 12 },
+    { name: "בין כרטיסים", px: 32 },
+    { name: "שוליים בצדדים", px: 40 },
+    { name: "בתוך טופס", px: 48 },
+    { name: "מעל ומתחת לאזור", px: 80 },
   ],
   motion: [
-    { name: "כניסה", use: "אזור נכנס פעם אחת בגלילה", spec: "0.8s · cubic-bezier(.22,1,.36,1)", ease: "cubic-bezier(.22,1,.36,1)", ms: 800 },
-    { name: "לחיצה", use: "כפתור יורד מעט", spec: "0.12s", ease: "ease-out", ms: 120 },
+    {
+      name: "כניסה",
+      use: "אזור עולה מעט, פעם אחת",
+      spec: "0.5s · cubic-bezier(.22,.61,.36,1)",
+      ease: "cubic-bezier(.22,.61,.36,1)",
+      ms: 500,
+    },
+    {
+      name: "תליון",
+      use: "יורד על החוט ומתנדנד",
+      spec: "1.1s · cubic-bezier(.2,.9,.25,1)",
+      ease: "cubic-bezier(.2,.9,.25,1)",
+      ms: 1100,
+    },
+    { name: "ריחוף", use: "כפתור הופך לנחושת", spec: "0.2s · ease", ease: "ease", ms: 200 },
   ],
-  motionNote: "מי שביקש פחות תנועה, מקבל אפס תנועה.",
-  phone: ["עמודה אחת, והדבר החשוב ראשון.", "הכפתור הראשי ברוחב מלא.", "כל מה שלוחצים: 44 פיקסלים לפחות.", "שדה בגודל 16 ומעלה, אחרת האייפון מגדיל.", "אין ריחוף: מה שמתגלה בריחוף, גלוי תמיד."],
+  motionNote: "יש כפתור שעוצר את כל התנועה, ומי שביקש פחות תנועה במכשיר לא מקבל אותה בכלל.",
+  phone: [
+    "עמודה אחת, והכותרת ראשונה.",
+    "התליונים תלויים לצד הכותרת, לא מעליה.",
+    "כל מה שלוחצים: 44 פיקסלים לפחות.",
+    "שדות בגודל 17, כדי שהאייפון לא יגדיל.",
+    "כפתור הקנייה נשאר למטה כשגוללים.",
+  ],
 };
 
 /** 3-4 משפטים כמו שהעסק מדבר, וליד כל אחד איך לא */
 export const VOICE: { yes: string; no: string }[] = [
-  { yes: "במה אפשר לעזור?", no: "אנא בחרו קטגוריית פנייה" },
-  { yes: "חסר רק מספר טלפון.", no: "שגיאה: שדה חובה" },
+  { yes: "ספרו לנו מה תרצו לשמור, ואנחנו נמשיך משם.", no: "השאירו פרטים ונציג יחזור אליכם" },
+  { yes: "נותרה אחת.", no: "מהרו! המלאי אוזל!" },
+  { yes: "לא משלמים עכשיו.", no: "התשלום יבוצע בהתאם לתנאי ההזמנה" },
+  { yes: "הסל שלכם ריק.", no: "אין פריטים להצגה" },
 ];
 
 /** מאיפה לוקחים מחירים חיים: סוג תוכן ושדה מספר בו. הכותרת של הפריט היא השם של הוריאציה */
-export const PRICES: { type: string; field: string } | null = null;
+export const PRICES: { type: string; field: string } | null = { type: "shop", field: "price" };
 
 /** 3 או 6 פוסטים. bg: שם של צבע, #rrggbb, או theme. product לוקח את הוריאציה, list את כולן */
-export const SERIES: { kind: "product" | "photo" | "word" | "list" | "cut"; bg?: string; image?: string; big?: string; small?: string }[] = [
+export const SERIES: {
+  kind: "product" | "photo" | "word" | "list" | "cut";
+  bg?: string;
+  image?: string;
+  big?: string;
+  small?: string;
+}[] = [
   { kind: "product", bg: "theme" },
-  { kind: "word", bg: "accent", big: "שלום!" },
-  { kind: "list", bg: "#1f1a1b", big: "מה אצלנו?" },
+  { kind: "photo", image: "/images/moulds-flowers.jpg" },
+  { kind: "word", bg: "navy", big: "לנצח" },
+  {
+    kind: "cut",
+    bg: "sand",
+    image: "/images/sea-shore-earrings-1.webp",
+    big: "מהכינרת",
+    small: "צדפות, מים וחוף",
+  },
+  { kind: "photo", image: "/images/shells-in-mould.jpg" },
+  { kind: "list", bg: "aqua", big: "מה תלוי עכשיו?" },
 ];
-export const HANDLE = { name: "business.name", line: "מה העסק עושה, ואיפה" };
+export const HANDLE = { name: "spiritofjerusalem.com", line: "מזכרות ותכשיטים מאפוקסי, בעבודת יד" };

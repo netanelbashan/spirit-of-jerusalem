@@ -60,7 +60,7 @@ export function SiteShell({
 }) {
   const pathname = usePathname();
   // The design system screen of the admin panel sits in this layout, for the site's fonts and colours.
-  if (pathname.startsWith("/admin")) return children;
+  if (pathname === "/admin/design") return children;
   return (
     <SiteDataProvider data={data}>
       <I18nProvider changed={changed}>
