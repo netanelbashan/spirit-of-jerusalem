@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, type ReactNode } from "react";
 import type { FamilyPiece } from "@/lib/catalog";
 import { animateStage } from "@/lib/motion";

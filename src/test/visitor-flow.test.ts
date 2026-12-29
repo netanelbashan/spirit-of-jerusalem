@@ -43,10 +43,10 @@ describe("last order", () => {
 
 describe("page details", () => {
   it("titles pages in the visitor's language", () => {
-    expect(pageTitle("/shop", he, "he")).toBe(he.shop.metaTitle);
-    expect(pageTitle("/shop/", en, "en")).toBe(en.shop.metaTitle);
-    expect(pageTitle("/shop/golden-sand-round-pendant", he, "he")).toContain("ירושלים של זהב");
-    expect(pageTitle("/nope", he, "he")).toContain(he.common.notFoundTitle);
+    expect(pageTitle("/shop", he, "he", PRODUCTS)).toBe(he.shop.metaTitle);
+    expect(pageTitle("/shop/", en, "en", PRODUCTS)).toBe(en.shop.metaTitle);
+    expect(pageTitle("/shop/golden-sand-round-pendant", he, "he", PRODUCTS)).toContain("ירושלים של זהב");
+    expect(pageTitle("/nope", he, "he", PRODUCTS)).toContain(he.common.notFoundTitle);
   });
 
   it("has a share picture for every product", () => {

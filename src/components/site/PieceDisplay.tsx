@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef, type CSSProperties } from "react";
 import { animateStage } from "@/lib/motion";
 import { PIECES, pieceForPhoto, type Piece, type PieceName } from "@/lib/pieces";

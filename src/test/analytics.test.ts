@@ -7,7 +7,7 @@ const sent = () =>
 
 async function load(siteUrl: string) {
   vi.resetModules();
-  vi.stubEnv("VITE_SITE_URL", siteUrl);
+  vi.stubEnv("NEXT_PUBLIC_SITE_URL", siteUrl);
   return { ...(await import("@/lib/analytics")), ...(await import("@/lib/site")) };
 }
 

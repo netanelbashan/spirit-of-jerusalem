@@ -1,3 +1,5 @@
+"use client";
+
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { formatPrice, type Currency, type Locale } from "@/lib/site";
 import { en, type Dict } from "./en";

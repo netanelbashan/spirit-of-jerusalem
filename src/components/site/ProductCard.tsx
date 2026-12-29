@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { useI18n } from "@/i18n";
 import { productText, type Product } from "@/lib/catalog";
 import { ProductImage } from "./PieceDisplay";
@@ -8,7 +10,7 @@ export function ProductCard({ product }: { product: Product }) {
   const image = product.images[0];
   const soldOut = product.stock < 1;
   return (
-    <Link to="/shop/$slug" params={{ slug: product.slug }} className="group block">
+    <Link href={`/shop/${product.slug}`} className="group block">
       <div className="relative">
         <ProductImage
           src={image}

@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { AnalyticsChoice } from "./Analytics";
 import { Stamp } from "./Drop";
 import { Shoreline } from "./Shoreline";
@@ -32,31 +34,31 @@ export function SiteFooter() {
         </div>
         <nav aria-label={t.common.explore} className="flex flex-col gap-3">
           <p className="mb-1 text-gold">{t.common.explore}</p>
-          <Link to="/custom-preservation" className="link-line w-fit text-background/90">
+          <Link href="/custom-preservation" className="link-line w-fit text-background/90">
             {t.nav.custom}
           </Link>
-          <Link to="/family-keepsakes" className="link-line w-fit text-background/90">
+          <Link href="/family-keepsakes" className="link-line w-fit text-background/90">
             {t.nav.family}
           </Link>
-          <Link to="/workshops" className="link-line w-fit text-background/90">
+          <Link href="/workshops" className="link-line w-fit text-background/90">
             {t.nav.workshops}
           </Link>
-          <Link to="/shop" className="link-line w-fit text-background/90">
+          <Link href="/shop" className="link-line w-fit text-background/90">
             {t.nav.shop}
           </Link>
-          <Link to="/about" className="link-line w-fit text-background/90">
+          <Link href="/about" className="link-line w-fit text-background/90">
             {t.nav.about}
           </Link>
-          <Link to="/faq" className="link-line w-fit text-background/90">
+          <Link href="/faq" className="link-line w-fit text-background/90">
             {t.nav.faq}
           </Link>
         </nav>
         <nav aria-label={t.common.studio} className="flex flex-col gap-3">
           <p className="mb-1 text-gold">{t.common.studio}</p>
-          <Link to="/contact" className="link-line w-fit text-background/90">
+          <Link href="/contact" className="link-line w-fit text-background/90">
             {t.nav.contact}
           </Link>
-          <Link to="/shipping-returns" className="link-line w-fit text-background/90">
+          <Link href="/shipping-returns" className="link-line w-fit text-background/90">
             {t.nav.shipping}
           </Link>
           <a

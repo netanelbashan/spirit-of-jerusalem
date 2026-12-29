@@ -1,3 +1,5 @@
+"use client";
+
 import { useI18n } from "@/i18n";
 import type { Dict } from "@/i18n/en";
 import { whatsappLink } from "@/lib/site";

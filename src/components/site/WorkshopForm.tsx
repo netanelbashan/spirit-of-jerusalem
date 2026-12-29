@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, type FormEvent } from "react";
 import { useI18n } from "@/i18n";
 import { ORDER_KINDS, type OrderKind } from "@/lib/catalog";

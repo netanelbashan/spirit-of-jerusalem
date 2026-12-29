@@ -1,4 +1,7 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, ShoppingBag } from "lucide-react";
 import { useEffect, useState } from "react";
 import { MotionToggle } from "./MotionToggle";
@@ -12,6 +15,8 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const { t, locale, setLocale, currency, setCurrency } = useI18n();
   const { count } = useCart();
+  const pathname = usePathname();
+  const isHere = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -83,7 +88,7 @@ export function SiteHeader() {
           )}
         >
           <Link
-            to="/"
+            href="/"
             className="flex min-w-0 items-center gap-2 md:gap-3"
             aria-label="Spirit of Jerusalem"
           >
@@ -109,9 +114,12 @@ export function SiteHeader() {
             {links.map((link) => (
               <Link
                 key={link.to}
-                to={link.to}
-                className="link-line py-1 text-base text-foreground/80"
-                activeProps={{ className: "text-gold-deep" }}
+                href={link.to}
+                className={cn(
+                  "link-line py-1 text-base",
+                  isHere(link.to) ? "text-gold-deep" : "text-foreground/80",
+                )}
+                aria-current={isHere(link.to) ? "page" : undefined}
               >
                 {link.label}
               </Link>
@@ -129,7 +137,7 @@ export function SiteHeader() {
               {locale === "en" ? "עב" : "EN"}
             </button>
             <Link
-              to="/cart"
+              href="/cart"
               aria-label={`${t.nav.bag} (${count})`}
               className="relative flex size-10 items-center justify-center rounded-full transition-colors duration-500 hover:bg-secondary"
             >
@@ -163,11 +171,10 @@ export function SiteHeader() {
                   ].map((link) => (
                     <Link
                       key={link.to}
-                      to={link.to}
+                      href={link.to}
                       onClick={() => setOpen(false)}
-                      className="font-serif text-2xl"
-                      activeOptions={{ exact: true }}
-                      activeProps={{ className: "text-gold-deep" }}
+                      className={cn("font-serif text-2xl", pathname === link.to && "text-gold-deep")}
+                      aria-current={pathname === link.to ? "page" : undefined}
                     >
                       {link.label}
                     </Link>

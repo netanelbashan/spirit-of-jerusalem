@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useRef } from "react";
 import { useI18n } from "@/i18n";
 import { teardropCloseup, teardropCloseupSmall } from "@/lib/images";

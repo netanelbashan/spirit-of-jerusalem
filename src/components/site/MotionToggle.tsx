@@ -1,3 +1,5 @@
+"use client";
+
 import { Pause, Play } from "lucide-react";
 import { useEffect, useSyncExternalStore } from "react";
 import { useI18n } from "@/i18n";

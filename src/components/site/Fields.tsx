@@ -1,3 +1,5 @@
+"use client";
+
 import { CalendarDays, Minus, Plus } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import { Calendar } from "@/components/ui/calendar";

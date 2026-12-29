@@ -1,4 +1,6 @@
-import { useRouterState } from "@tanstack/react-router";
+"use client";
+
+import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { useI18n } from "@/i18n";
 import { en } from "@/i18n/en";
@@ -10,6 +12,7 @@ import {
   trackPage,
   trackWhatsAppLink,
 } from "@/lib/analytics";
+import { useProducts } from "@/lib/products";
 import { pageTitle } from "./PageTitle";
 
 const useConsent = () =>
@@ -21,12 +24,13 @@ export function Analytics() {
   const { t } = useI18n();
   const consent = useConsent();
   const measured = useMeasured();
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const products = useProducts();
+  const pathname = usePathname();
 
   useEffect(() => {
     // One language for the reports, so a page is not counted under two names.
-    if (consent === "granted") trackPage(pageTitle(pathname, en, "en"));
-  }, [consent, pathname]);
+    if (consent === "granted") trackPage(pageTitle(pathname, en, "en", products));
+  }, [consent, pathname, products]);
 
   useEffect(() => {
     const onClick = (event: MouseEvent) => {

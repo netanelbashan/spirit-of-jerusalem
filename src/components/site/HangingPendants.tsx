@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { useI18n } from "@/i18n";
 import { productText, type Product } from "@/lib/catalog";
@@ -172,8 +174,7 @@ export function HangingPendants({ set, products, className }: HangingPendantsPro
         return product ? (
           <Link
             key={pendant.image.url}
-            to="/shop/$slug"
-            params={{ slug: product.slug }}
+            href={`/shop/${product.slug}`}
             className={linkClass}
             style={style}
           >
@@ -182,8 +183,7 @@ export function HangingPendants({ set, products, className }: HangingPendantsPro
         ) : (
           <Link
             key={pendant.image.url}
-            to="/shop"
-            hash="more-pieces"
+            href="/shop#more-pieces"
             className={linkClass}
             style={style}
           >
