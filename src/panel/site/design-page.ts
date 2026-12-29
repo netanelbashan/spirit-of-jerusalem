@@ -16,9 +16,9 @@ export const ROLE = {
 };
 /** הגופנים כמו שהם כתובים ב-CSS של האתר, למשל var(--font-heading) */
 export const FONT = {
-  title: '"Bellefair", Georgia, serif',
-  text: '"Assistant", system-ui, sans-serif',
-  names: ["Bellefair", "Assistant"],
+  title: '"Leon Title", "Leon", sans-serif',
+  text: '"Leon", system-ui, sans-serif',
+  names: ["Leon Title", "Leon"],
 };
 /** הקצה בין שכבות: מסכת CSS שחוזרת על עצמה (גל, שיניים, טפטוף). ריק = קו ישר */
 export const EDGE =
@@ -99,7 +99,7 @@ export const HEADS: { id: string; title: string; rule: string; image?: string }[
   {
     id: "type",
     title: "הפונטים",
-    rule: "Bellefair לכותרות, Assistant לכל השאר. שניהם בעברית ובאנגלית.",
+    rule: "ליאון של הפונטיה, בכל האתר. רגיל לכותרות ולטקסט, ועבה להדגשות.",
   },
   { id: "icons", title: "האייקונים", rule: "קו אחד, בעובי אחד." },
   { id: "photos", title: "התמונות", rule: "היצירה לבד, בלי רקע. תכשיט תמיד תלוי." },

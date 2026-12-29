@@ -6,7 +6,7 @@
   --pb-ink: inherit; /* צבע הטקסט */
   --pb-accent: var(--pnx-brand); /* צבע המותג, מתוך config.ts. כפתורים והדגשות */
   --pb-on-accent: var(--background); /* הטקסט שעל הכפתור */
-  --pb-title: "Bellefair", Georgia, serif; /* הגופן של הכותרות */
+  --pb-title: "Leon Title", "Leon", sans-serif; /* הגופן של הכותרות */
   --pb-weight: 400; /* העובי של הכותרות */
   --pb-h1: clamp(2.9rem, 8.4vw, 8.5rem); /* גודל כותרת העמוד */
   --pb-h2: clamp(2.25rem, 4.6vw, 4.5rem); /* גודל כותרת של אזור */

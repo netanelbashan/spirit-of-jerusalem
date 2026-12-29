@@ -12,6 +12,7 @@
 - Google Analytics lives in `src/lib/analytics.ts`: public site only, after the visitor agrees. Its automatic "enhanced measurement" is off in Google, because it would send WhatsApp links that hold customer details. Never send it anything a visitor typed.
 - Site images are static files in `public/images`, referenced through `src/lib/images.ts`; uploads from the panel are served from `/media`.
 - The design system is `src/panel/site/design.ts` (its hex colours equal the oklch ones in `src/styles.css`) and `design-page.ts`.
+- The font is Leon (Hafontia), a paid font: `public/fonts/leon-regular.woff2` and `leon-bold.woff2` stay out of git because the repo is public. A build without them falls back to a system font.
 - `.dev.vars` and `panel-users.local.md` hold secrets. Never commit or print them.
 
 <!-- BEGIN:nextjs-agent-rules -->

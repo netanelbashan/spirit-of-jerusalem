@@ -42,3 +42,6 @@ next-env.d.ts
 .open-next/
 .dev.vars*
 panel-users.local.md
+
+# פונט בתשלום (הפונטיה): לא עולה לגיט, כי הריפו ציבורי
+public/fonts/

@@ -16,9 +16,6 @@ export const metadata: Metadata = {
   icons: { icon: { url: "/favicon.png", type: "image/png" } },
 };
 
-const FONTS =
-  "https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600&family=Bellefair&display=swap";
-
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const [data, content] = await Promise.all([getSiteData(), siteContent()]);
   const changed = Object.fromEntries(
@@ -27,10 +24,13 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
   return (
     <html lang="en" className="js" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/* crossOrigin lets the panel's page previews read this sheet. */}
-        <link rel="stylesheet" href={FONTS} crossOrigin="anonymous" />
+        <link
+          rel="preload"
+          href="/fonts/leon-regular.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         {/* Without scripts, scroll reveals never run: show everything. */}
         <noscript>
           <style>

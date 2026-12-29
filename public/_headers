@@ -8,5 +8,8 @@
 # No long cache for the scripts in /app: the rule would also cover "not found" answers, and a browser
 # that asks for a file while a new version is going live would remember the miss for as long.
 
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
 /images/*
   Cache-Control: public, max-age=86400
