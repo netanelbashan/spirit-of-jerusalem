@@ -21,12 +21,12 @@
     {
       "binding": "DB",
       "database_name": "spirit-of-jerusalem-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "e40fcec2-7bfc-4f1e-93c5-4858412c5a6c",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
-    "SITE_URL": "http://localhost:3000"
+    "SITE_URL": "https://spiritofjerusalem.com"
   },
   "observability": {
     "enabled": true

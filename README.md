@@ -31,8 +31,7 @@ panel also needs a `.dev.vars` file with `SESSION_SECRET`.
 ## Publishing
 
 Every push to `main` publishes the site to https://spiritofjerusalem.com:
-Cloudflare runs `npx opennextjs-cloudflare build`, then
-`npx opennextjs-cloudflare deploy`, with the settings in `wrangler.jsonc`.
+Cloudflare runs `npm run build`, then `npx wrangler deploy`, with the settings in `wrangler.jsonc`.
 
 The old address, https://netanelbashan.github.io/spirit-of-jerusalem/, redirects
 there from the `gh-pages` branch.
