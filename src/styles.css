@@ -13,7 +13,7 @@
 @import "tw-animate-css";
 
 /*
- * Leon, by Hafontia: a paid font. The files are in public/fonts and stay out of git (public repo).
+ * Leon, by Hafontia: a paid font. The files come from the database (src/app/fonts) and stay out of git (public repo).
  * Leon is wide, above all in Hebrew, so each script is scaled to keep the lines and sizes of the design.
  */
 @font-face {

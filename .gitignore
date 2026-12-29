@@ -44,4 +44,4 @@ next-env.d.ts
 panel-users.local.md
 
 # פונט בתשלום (הפונטיה): לא עולה לגיט, כי הריפו ציבורי
-public/fonts/
+fonts-private/
