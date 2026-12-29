@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import Link from "next/link";
 import { AnalyticsChoice } from "./Analytics";
 import { Stamp } from "./Drop";
@@ -26,40 +27,50 @@ export function SiteFooter() {
             />
             <div>
               <p className="font-serif text-2xl">Spirit of Jerusalem</p>
-              <p className="text-sm text-gold">{t.common.tagline}</p>
+              <p className="text-sm text-gold">
+                <T k="common.tagline" />
+              </p>
             </div>
           </div>
-          <p className="mt-5 max-w-sm leading-relaxed text-background/70">{t.common.footerLine}</p>
-          <p className="mt-6 font-serif text-xl text-gold">{t.common.motto}</p>
+          <p className="mt-5 max-w-sm leading-relaxed text-background/70">
+            <T k="common.footerLine" />
+          </p>
+          <p className="mt-6 font-serif text-xl text-gold">
+            <T k="common.motto" />
+          </p>
         </div>
         <nav aria-label={t.common.explore} className="flex flex-col gap-3">
-          <p className="mb-1 text-gold">{t.common.explore}</p>
+          <p className="mb-1 text-gold">
+            <T k="common.explore" />
+          </p>
           <Link href="/custom-preservation" className="link-line w-fit text-background/90">
-            {t.nav.custom}
+            <T k="nav.custom" />
           </Link>
           <Link href="/family-keepsakes" className="link-line w-fit text-background/90">
-            {t.nav.family}
+            <T k="nav.family" />
           </Link>
           <Link href="/workshops" className="link-line w-fit text-background/90">
-            {t.nav.workshops}
+            <T k="nav.workshops" />
           </Link>
           <Link href="/shop" className="link-line w-fit text-background/90">
-            {t.nav.shop}
+            <T k="nav.shop" />
           </Link>
           <Link href="/about" className="link-line w-fit text-background/90">
-            {t.nav.about}
+            <T k="nav.about" />
           </Link>
           <Link href="/faq" className="link-line w-fit text-background/90">
-            {t.nav.faq}
+            <T k="nav.faq" />
           </Link>
         </nav>
         <nav aria-label={t.common.studio} className="flex flex-col gap-3">
-          <p className="mb-1 text-gold">{t.common.studio}</p>
+          <p className="mb-1 text-gold">
+            <T k="common.studio" />
+          </p>
           <Link href="/contact" className="link-line w-fit text-background/90">
-            {t.nav.contact}
+            <T k="nav.contact" />
           </Link>
           <Link href="/shipping-returns" className="link-line w-fit text-background/90">
-            {t.nav.shipping}
+            <T k="nav.shipping" />
           </Link>
           <a
             href={whatsappLink(t.common.whatsappGreeting)}
@@ -86,7 +97,7 @@ export function SiteFooter() {
         <Stamp className="mb-4 hidden size-36 shrink-0 rotate-12 text-gold xl:block" />
       </div>
       <p className="mx-auto max-w-[100rem] px-5 pt-8 pb-6 text-background/75 md:px-10">
-        © Spirit of Jerusalem. {t.common.rights}
+        © Spirit of Jerusalem. <T k="common.rights" />
       </p>
     </footer>
   );

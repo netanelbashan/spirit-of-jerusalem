@@ -1,6 +1,7 @@
 "use client";
 
-import { useProducts } from "@/lib/products";
+import { T } from "@/components/site/T";
+import { useProducts } from "@/lib/site-data";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import { PageHero } from "@/components/site/PageHero";
@@ -18,7 +19,10 @@ export function ShopView() {
   const category = asked && isCategory(asked) ? asked : undefined;
   const q = search.get("q")?.slice(0, 80) || undefined;
   /** The filters live in the address; changing them never asks the server for the page again. */
-  const show = (next: { category?: string | undefined; q?: string | undefined }, replace = false) => {
+  const show = (
+    next: { category?: string | undefined; q?: string | undefined },
+    replace = false,
+  ) => {
     const kept = new URLSearchParams();
     if (next.category) kept.set("category", next.category);
     if (next.q) kept.set("q", next.q);
@@ -60,7 +64,7 @@ export function ShopView() {
 
   return (
     <>
-      <PageHero title={t.shop.title} lead={t.shop.lead} pendants="shop" />
+      <PageHero title={<T k="shop.title" />} lead={<T k="shop.lead" />} pendants="shop" />
       <section className="mx-auto mt-10 max-w-7xl px-5 md:mt-14 md:px-10">
         {(filters.length > 1 || searchable) && (
           <div className="flex flex-col gap-6 pb-8 lg:flex-row lg:items-center lg:justify-between">
@@ -74,11 +78,9 @@ export function ShopView() {
                   type="button"
                   aria-pressed={!category}
                   className={chip(!category)}
-                  onClick={() =>
-                    show({ q })
-                  }
+                  onClick={() => show({ q })}
                 >
-                  {t.categories.all}
+                  <T k="categories.all" />
                 </button>
                 {filters.map((item) => (
                   <button
@@ -86,18 +88,18 @@ export function ShopView() {
                     type="button"
                     aria-pressed={category === item}
                     className={chip(category === item)}
-                    onClick={() =>
-                      show({ q, category: item })
-                    }
+                    onClick={() => show({ q, category: item })}
                   >
-                    {t.categories[item].name}
+                    <T k={`categories.${item}.name`} />
                   </button>
                 ))}
               </div>
             )}
             {searchable && (
               <label className="relative block w-full lg:w-72">
-                <span className="sr-only">{t.shop.search}</span>
+                <span className="sr-only">
+                  {t.shop.search}
+                </span>
                 <Search
                   className="pointer-events-none absolute start-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                   strokeWidth={1.4}
@@ -119,14 +121,10 @@ export function ShopView() {
         {visible.length === 0 ? (
           <div className="py-20 text-center">
             <p className="mx-auto max-w-md font-serif text-2xl">
-              {term ? t.shop.noMatch : t.shop.empty}
+              {term ? <T k="shop.noMatch" /> : <T k="shop.empty" />}
             </p>
-            <button
-              type="button"
-              className="btn btn-line mt-7"
-              onClick={() => show({})}
-            >
-              {t.categories.all}
+            <button type="button" className="btn btn-line mt-7" onClick={() => show({})}>
+              <T k="categories.all" />
             </button>
           </div>
         ) : (
@@ -138,10 +136,16 @@ export function ShopView() {
             ))}
           </div>
         )}
-        <p className="mt-12 max-w-2xl leading-relaxed text-muted-foreground">{t.shop.photoNote}</p>
-        <p className="mt-6 max-w-2xl font-serif text-2xl text-gold-deep">{t.shop.comingSoon}</p>
+        <p className="mt-12 max-w-2xl leading-relaxed text-muted-foreground">
+          <T k="shop.photoNote" />
+        </p>
+        <p className="mt-6 max-w-2xl font-serif text-2xl text-gold-deep">
+          <T k="shop.comingSoon" />
+        </p>
         {currency === "USD" && (
-          <p className="mt-16 text-sm text-muted-foreground">{t.common.approxUsd}</p>
+          <p className="mt-16 text-sm text-muted-foreground">
+            <T k="common.approxUsd" />
+          </p>
         )}
       </section>
       <Lookbook />

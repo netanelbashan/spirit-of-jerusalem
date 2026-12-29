@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 import { useI18n } from "@/i18n";
@@ -12,7 +13,7 @@ import {
   trackPage,
   trackWhatsAppLink,
 } from "@/lib/analytics";
-import { useProducts } from "@/lib/products";
+import { useProducts } from "@/lib/site-data";
 import { pageTitle } from "./PageTitle";
 
 const useConsent = () =>
@@ -48,14 +49,18 @@ export function Analytics() {
       aria-label={t.common.analyticsTitle}
       className="fixed inset-x-4 bottom-4 z-[45] rounded-2xl border border-border bg-card p-5 shadow-lg shadow-navy/20 sm:inset-x-auto sm:start-5 sm:bottom-5 sm:max-w-sm"
     >
-      <p className="font-serif text-xl">{t.common.analyticsTitle}</p>
-      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t.common.analyticsBody}</p>
+      <p className="font-serif text-xl">
+        <T k="common.analyticsTitle" />
+      </p>
+      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+        <T k="common.analyticsBody" />
+      </p>
       <div className="mt-4 grid grid-cols-2 gap-3">
         <button type="button" className="btn btn-line" onClick={() => setConsent("denied")}>
-          {t.common.analyticsNo}
+          <T k="common.analyticsNo" />
         </button>
         <button type="button" className="btn btn-line" onClick={() => setConsent("granted")}>
-          {t.common.analyticsYes}
+          <T k="common.analyticsYes" />
         </button>
       </div>
     </section>
@@ -73,7 +78,7 @@ export function AnalyticsChoice() {
       onClick={() => setConsent(null)}
       className="link-line w-fit cursor-pointer text-start text-background/90"
     >
-      {t.common.analyticsChange}
+      <T k="common.analyticsChange" />
     </button>
   );
 }

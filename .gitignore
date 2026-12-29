@@ -37,3 +37,8 @@ dist-ssr
 .next/
 next-env.d.ts
 *.tsbuildinfo
+
+# פאנל הניהול: סודות, סיסמאות ותוצרי בנייה
+.open-next/
+.dev.vars*
+panel-users.local.md

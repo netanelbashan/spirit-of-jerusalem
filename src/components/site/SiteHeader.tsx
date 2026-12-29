@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, ShoppingBag } from "lucide-react";
@@ -28,13 +29,13 @@ export function SiteHeader() {
   }, []);
 
   const links = [
-    { to: "/custom-preservation", label: t.nav.custom },
-    { to: "/family-keepsakes", label: t.nav.family },
-    { to: "/workshops", label: t.nav.workshops },
-    { to: "/shop", label: t.nav.shop },
-    { to: "/about", label: t.nav.about },
-    { to: "/faq", label: t.nav.faq },
-    { to: "/contact", label: t.nav.contact },
+    { to: "/custom-preservation", label: "nav.custom" },
+    { to: "/family-keepsakes", label: "nav.family" },
+    { to: "/workshops", label: "nav.workshops" },
+    { to: "/shop", label: "nav.shop" },
+    { to: "/about", label: "nav.about" },
+    { to: "/faq", label: "nav.faq" },
+    { to: "/contact", label: "nav.contact" },
   ] as const;
 
   const toggles = (
@@ -61,15 +62,17 @@ export function SiteHeader() {
   return (
     <>
       <div className="relative bg-navy px-12 py-2 text-center text-sm text-background/90">
-        <span className="hidden sm:inline">{t.common.announcement} </span>
-        {t.common.announcementAsk}{" "}
+        <span className="hidden sm:inline">
+          <T k="common.announcement" />{" "}
+        </span>
+        <T k="common.announcementAsk" />{" "}
         <a
           href={whatsappLink(t.common.whatsappGreeting)}
           target="_blank"
           rel="noopener noreferrer"
           className="whitespace-nowrap text-background underline underline-offset-4"
         >
-          {t.common.whatsapp}
+          <T k="common.whatsapp" />
         </a>
         <MotionToggle className="absolute end-1.5 top-1/2 -translate-y-1/2 md:end-4" />
       </div>
@@ -106,7 +109,9 @@ export function SiteHeader() {
               <span className="block truncate font-serif text-lg md:text-xl">
                 Spirit of Jerusalem
               </span>
-              <span className="eyebrow block truncate text-base">{t.common.tagline}</span>
+              <span className="eyebrow block truncate text-base">
+                <T k="common.tagline" />
+              </span>
             </span>
           </Link>
 
@@ -121,7 +126,7 @@ export function SiteHeader() {
                 )}
                 aria-current={isHere(link.to) ? "page" : undefined}
               >
-                {link.label}
+                <T k={link.label} />
               </Link>
             ))}
           </nav>
@@ -162,21 +167,26 @@ export function SiteHeader() {
                 side={locale === "he" ? "left" : "right"}
                 className="bg-background px-8 pt-16"
               >
-                <SheetTitle className="sr-only">{t.nav.menu}</SheetTitle>
+                <SheetTitle className="sr-only">
+                  {t.nav.menu}
+                </SheetTitle>
                 <nav className="flex flex-col gap-5" aria-label={t.nav.menu}>
                   {[
-                    { to: "/", label: t.nav.home } as const,
+                    { to: "/", label: "nav.home" } as const,
                     ...links,
-                    { to: "/shipping-returns", label: t.nav.shipping } as const,
+                    { to: "/shipping-returns", label: "nav.shipping" } as const,
                   ].map((link) => (
                     <Link
                       key={link.to}
                       href={link.to}
                       onClick={() => setOpen(false)}
-                      className={cn("font-serif text-2xl", pathname === link.to && "text-gold-deep")}
+                      className={cn(
+                        "font-serif text-2xl",
+                        pathname === link.to && "text-gold-deep",
+                      )}
                       aria-current={pathname === link.to ? "page" : undefined}
                     >
-                      {link.label}
+                      <T k={link.label} />
                     </Link>
                   ))}
                 </nav>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { T } from "@/components/site/T";
+import { useEffect, useState, type ReactNode } from "react";
 import { useI18n } from "@/i18n";
 import { whatsappLink } from "@/lib/site";
 import { cn } from "@/lib/utils";
@@ -50,7 +51,7 @@ export function WhatsAppFab() {
     >
       <WhatsAppIcon className="size-6" />
       <span className="max-w-0 overflow-hidden text-sm font-medium whitespace-nowrap transition-[max-width] duration-300 group-hover:max-w-48">
-        {t.common.whatsapp}
+        <T k="common.whatsapp" />
       </span>
     </a>
   );
@@ -62,7 +63,7 @@ export function WhatsAppButton({
   className,
 }: {
   message: string;
-  label?: string;
+  label?: ReactNode;
   className?: string;
 }) {
   const { t } = useI18n();
@@ -74,7 +75,7 @@ export function WhatsAppButton({
       className={cn("btn", !className?.includes("btn-solid") && "btn-line", className)}
     >
       <WhatsAppIcon />
-      {label ?? t.common.whatsapp}
+      {label ?? <T k="common.whatsapp" />}
     </a>
   );
 }

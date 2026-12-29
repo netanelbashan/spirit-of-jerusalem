@@ -1,0 +1,23 @@
+/* הסמל על כל רקע. מה שנעלם על צבע מסוים מקבל כאן צבע אחר */
+.ds .mark {
+  --m-bg: var(--c-accent);
+  --m-t: #fff;
+}
+.ds :is(.is-accent, .ds-seal, .is-word, .is-front) .mark {
+  --m-bg: #fff;
+  --m-t: var(--c-accent);
+}
+.ds .ds-seal .ds-stamp .mark {
+  --m-bg: var(--c-accent);
+  --m-t: #fff;
+}
+.ds .mark .mark__bg {
+  fill: var(--m-bg);
+}
+.ds .mark .mark__t {
+  fill: var(--m-t);
+  font-size: 62px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}

@@ -103,12 +103,13 @@ export const PIECES = {
 
 export type PieceName = keyof typeof PIECES;
 
-const BY_PHOTO = new Map<string, PieceName>([
-  [images.seaShore.url, "seaShore"],
-  [images.goldenSand.url, "goldenSand"],
-  [images.pressedBloom.url, "pressedBloom"],
-  [images.seaFoam.url, "seaFoam"],
-]);
+/** A piece is found by its photograph (the picture of the same name) and by its own cutout. */
+const BY_PHOTO = new Map<string, PieceName>(
+  (Object.keys(PIECES) as PieceName[]).flatMap((name) => [
+    [images[name].url, name] as const,
+    [PIECES[name].parts[0]!.image.url, name] as const,
+  ]),
+);
 
-/** Product records point at photographs; photos uploaded in the admin have no cutout and return undefined. */
+/** Photos uploaded in the admin panel have no cutout and return undefined. */
 export const pieceForPhoto = (url: string | undefined) => (url ? BY_PHOTO.get(url) : undefined);

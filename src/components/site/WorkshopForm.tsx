@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import { useState, type FormEvent } from "react";
 import { useI18n } from "@/i18n";
 import { ORDER_KINDS, type OrderKind } from "@/lib/catalog";
@@ -22,6 +23,8 @@ export function WorkshopForm({
 
   const workshop = order === "workshop";
   const countLabel = workshop || order === "group" ? f.people : f.kits;
+  const counted =
+    workshop || order === "group" ? <T k="workshops.form.people" /> : <T k="workshops.form.kits" />;
   const placeLabel = workshop ? f.placeWorkshop : f.placeKit;
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -49,9 +52,9 @@ export function WorkshopForm({
   if (sent) {
     return (
       <FormSent
-        title={f.successTitle}
-        body={f.successBody}
-        again={f.another}
+        title={<T k="workshops.form.successTitle" />}
+        body={<T k="workshops.form.successBody" />}
+        again={<T k="workshops.form.another" />}
         href={sent}
         onAgain={() => setSent(null)}
       />
@@ -70,7 +73,9 @@ export function WorkshopForm({
       />
 
       <fieldset>
-        <legend className="font-serif text-2xl">{f.what} *</legend>
+        <legend className="font-serif text-2xl">
+          <T k="workshops.form.what" /> *
+        </legend>
         <div className="mt-4 flex flex-wrap gap-2.5">
           {ORDER_KINDS.map((kind) => (
             <label key={kind} className="choice">
@@ -83,25 +88,31 @@ export function WorkshopForm({
                 required
                 className="pointer-events-none absolute inset-0 opacity-0"
               />
-              {w.orders[kind]}
+              <T k={`workshops.orders.${kind}`} />
             </label>
           ))}
         </div>
       </fieldset>
 
       <div className="grid gap-7 sm:grid-cols-2">
-        <CountField key={countLabel} name="count" label={countLabel} max={500} />
-        <DateField name="event_date" label={workshop ? f.dateWorkshop : f.dateKit} futureOnly />
+        <CountField key={countLabel} name="count" label={countLabel} text={counted} max={500} />
+        <DateField
+          name="event_date"
+          label={
+            workshop ? <T k="workshops.form.dateWorkshop" /> : <T k="workshops.form.dateKit" />
+          }
+          futureOnly
+        />
         <label className="field-label sm:col-span-2">
-          {placeLabel}
+          {workshop ? <T k="workshops.form.placeWorkshop" /> : <T k="workshops.form.placeKit" />}
           <input name="place" maxLength={200} className="field mt-2" />
         </label>
         <label className="field-label">
-          {contact.name} *
+          <T k="custom.form.name" /> *
           <input name="name" required maxLength={120} autoComplete="name" className="field mt-2" />
         </label>
         <label className="field-label">
-          {contact.email} *
+          <T k="custom.form.email" /> *
           <input
             name="email"
             type="email"
@@ -113,7 +124,7 @@ export function WorkshopForm({
           />
         </label>
         <label className="field-label sm:col-span-2">
-          {contact.phone}
+          <T k="custom.form.phone" />
           <input
             name="phone"
             type="tel"
@@ -126,7 +137,7 @@ export function WorkshopForm({
           />
         </label>
         <label className="field-label sm:col-span-2">
-          {f.notes}
+          <T k="workshops.form.notes" />
           <textarea
             name="notes"
             rows={3}
@@ -138,7 +149,7 @@ export function WorkshopForm({
       </div>
 
       <button type="submit" className="btn btn-solid w-full sm:w-auto">
-        {f.submit}
+        <T k="workshops.form.submit" />
       </button>
     </form>
   );

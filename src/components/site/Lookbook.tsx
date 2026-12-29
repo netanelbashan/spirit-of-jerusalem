@@ -1,33 +1,17 @@
 "use client";
 
+import { ItemText, T } from "@/components/site/T";
 import { useI18n } from "@/i18n";
-import type { Dict } from "@/i18n/en";
+import { usePieces } from "@/lib/site-data";
 import { whatsappLink } from "@/lib/site";
-import { PieceDisplay } from "./PieceDisplay";
+import { ProductImage } from "./PieceDisplay";
 import { Reveal } from "./Reveal";
-
-const PIECES = [
-  "bookmarks",
-  "petalBlock",
-  "goldFlowers",
-  "roseHearts",
-  "botanicalTeardrop",
-  "goldLeaf",
-  "seaShoreEarrings",
-  "botanicalDiamond",
-  "pearlNecklace",
-  "stoneTeardrop",
-  "sandEarrings",
-  "botanicalDrop",
-  "shellRounds",
-  "pearlEarrings",
-  "sandHeart",
-  "pearlDrop",
-] as const satisfies readonly (keyof Dict["shop"]["look"])[];
 
 /** Studio pieces without a price or stock record: each one opens a WhatsApp question instead of the bag. */
 export function Lookbook() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const pieces = usePieces();
+  if (pieces.length === 0) return null;
   return (
     <section
       id="more-pieces"
@@ -37,15 +21,17 @@ export function Lookbook() {
       <div className="mx-auto max-w-7xl px-5 py-20 md:px-10 md:py-28">
         <Reveal>
           <h2 id="look-title" className="giant">
-            {t.shop.lookTitle}
+            <T k="shop.lookTitle" />
           </h2>
-          <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">{t.shop.lookBody}</p>
+          <p className="mt-5 max-w-xl leading-relaxed text-muted-foreground">
+            <T k="shop.lookBody" />
+          </p>
         </Reveal>
         <ul className="mt-12 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-8">
-          {PIECES.map((key, index) => {
-            const name = t.shop.look[key];
+          {pieces.map((piece, index) => {
+            const name = piece.title[locale] || piece.title.he || piece.title.en;
             return (
-              <li key={key}>
+              <li key={piece.item ?? index}>
                 <Reveal delay={(index % 4) * 80}>
                   <a
                     href={whatsappLink(t.shop.askMessage + name)}
@@ -53,10 +39,17 @@ export function Lookbook() {
                     rel="noopener noreferrer"
                     className="group block"
                   >
-                    <PieceDisplay piece={key} alt={name} className="aspect-[4/5]" />
-                    <h3 className="mt-4 font-serif text-xl leading-snug">{name}</h3>
+                    <ProductImage
+                      src={piece.image}
+                      alt={name}
+                      className="aspect-[4/5]"
+                      editKey={piece.item && `item:${piece.item}:image`}
+                    />
+                    <h3 className="mt-4 font-serif text-xl leading-snug">
+                      <ItemText of={piece} field="title" />
+                    </h3>
                     <span className="mt-1 inline-block text-sm text-muted-foreground underline decoration-border underline-offset-4 group-hover:text-gold-deep">
-                      {t.shop.lookAsk}
+                      <T k="shop.lookAsk" />
                     </span>
                   </a>
                 </Reveal>

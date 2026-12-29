@@ -9,8 +9,8 @@ export function PageHero({
   pendants,
   children,
 }: {
-  title: string;
-  lead?: string;
+  title: ReactNode;
+  lead?: ReactNode;
   pendants: PendantSet;
   children?: ReactNode;
 }) {

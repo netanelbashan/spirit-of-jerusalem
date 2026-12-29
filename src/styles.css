@@ -903,11 +903,13 @@ html[data-still] .reveal-img img.drift {
 }
 
 /* A last section that runs straight into the footer. */
-main:has(> [data-flush="sand"]:last-child) + footer {
+main:is(:has(> [data-flush="sand"]:last-child), :has(> .pb-build > [data-flush="sand"]:last-child))
+  + footer {
   --footer-land: var(--stone);
   margin-top: 0;
 }
-main:has(> [data-flush="sea"]:last-child) + footer {
+main:is(:has(> [data-flush="sea"]:last-child), :has(> .pb-build > [data-flush="sea"]:last-child))
+  + footer {
   --footer-land: var(--aqua);
   margin-top: 0;
 }
@@ -965,4 +967,28 @@ html[data-buybar] .wa-fab {
     transition: none;
     animation: none;
   }
+}
+
+/*
+ * The home page sits inside the admin panel's page builder, whose plain resets (margins, lists,
+ * buttons, pictures) would beat the utility classes. Inside the site's own parts they are undone.
+ */
+html
+  :where(.site-zone)
+  :is(h1, h2, h3, p, ul, ol, blockquote, figure, hr, button, img, svg, iframe) {
+  margin: revert-layer;
+}
+html :where(.site-zone) :is(ul, ol, button) {
+  padding: revert-layer;
+  list-style: revert-layer;
+}
+html :where(.site-zone) button {
+  border: revert-layer;
+  background: revert-layer;
+  font: revert-layer;
+  color: revert-layer;
+}
+html :where(.site-zone) :is(img, svg, iframe) {
+  display: revert-layer;
+  max-width: revert-layer;
 }

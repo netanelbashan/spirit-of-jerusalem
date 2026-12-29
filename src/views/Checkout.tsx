@@ -1,7 +1,8 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import Link from "next/link";
-import { useProducts } from "@/lib/products";
+import { useProducts } from "@/lib/site-data";
 import { useEffect, useState, type FormEvent } from "react";
 import { Sprig } from "@/components/site/Botanical";
 import { focusOnArrival } from "@/components/site/FormSent";
@@ -45,10 +46,10 @@ export function CheckoutView() {
       <div role="status" className="mx-auto max-w-2xl px-5 py-28 text-center md:px-10">
         <Sprig className="mx-auto" />
         <h1 ref={focusOnArrival} tabIndex={-1} className="mt-6 text-5xl outline-none md:text-6xl">
-          {c.successTitle}
+          <T k="checkout.successTitle" />
         </h1>
         <p className="mt-6 leading-relaxed text-muted-foreground">
-          {c.successBody.replace("{n}", lastOrder.orderNumber)}
+          <T k="checkout.successBody" fill={{ n: lastOrder.orderNumber }} />
         </p>
         <p className="mt-4 font-serif text-3xl">
           <span dir="ltr">{price(lastOrder.totalIls)}</span>
@@ -61,10 +62,10 @@ export function CheckoutView() {
             rel="noopener noreferrer"
             className="btn btn-solid"
           >
-            {t.common.openWhatsApp}
+            <T k="common.openWhatsApp" />
           </a>
           <Link href="/shop" className="btn btn-line">
-            {c.backToShop}
+            <T k="checkout.backToShop" />
           </Link>
         </div>
       </div>
@@ -74,9 +75,11 @@ export function CheckoutView() {
   if (lines.length === 0) {
     return (
       <div className="mx-auto max-w-4xl px-5 py-32 text-center md:px-10">
-        <p className="font-serif text-2xl text-muted-foreground">{t.cart.empty}</p>
+        <p className="font-serif text-2xl text-muted-foreground">
+          <T k="cart.empty" />
+        </p>
         <Link href="/shop" className="btn btn-solid mt-10">
-          {t.cart.continue}
+          <T k="cart.continue" />
         </Link>
       </div>
     );
@@ -117,18 +120,22 @@ export function CheckoutView() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-10 md:px-10 md:pt-14">
-      <h1 className="text-5xl md:text-6xl">{c.title}</h1>
+      <h1 className="text-5xl md:text-6xl">
+        <T k="checkout.title" />
+      </h1>
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-16">
         <form onSubmit={onSubmit} className="space-y-10">
           <fieldset className="space-y-5">
-            <legend className="mb-5 font-serif text-3xl">{c.contact}</legend>
+            <legend className="mb-5 font-serif text-3xl">
+              <T k="checkout.contact" />
+            </legend>
             <label className={label}>
-              {c.name} *
+              <T k="checkout.name" /> *
               <input name="name" required maxLength={120} autoComplete="name" className={input} />
             </label>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className={label}>
-                {c.email} *
+                <T k="checkout.email" /> *
                 <input
                   name="email"
                   type="email"
@@ -140,7 +147,7 @@ export function CheckoutView() {
                 />
               </label>
               <label className={label}>
-                {c.phone} *
+                <T k="checkout.phone" /> *
                 <input
                   name="phone"
                   type="tel"
@@ -156,9 +163,11 @@ export function CheckoutView() {
             </div>
           </fieldset>
           <fieldset className="space-y-5">
-            <legend className="mb-5 font-serif text-3xl">{c.delivery}</legend>
+            <legend className="mb-5 font-serif text-3xl">
+              <T k="checkout.delivery" />
+            </legend>
             <label className={label}>
-              {c.address} *
+              <T k="checkout.address" /> *
               <input
                 name="address_line"
                 required
@@ -169,7 +178,7 @@ export function CheckoutView() {
             </label>
             <div className="grid gap-5 sm:grid-cols-3">
               <label className={label}>
-                {c.city} *
+                <T k="checkout.city" /> *
                 <input
                   name="city"
                   required
@@ -179,7 +188,10 @@ export function CheckoutView() {
                 />
               </label>
               <label className={label}>
-                {c.postal} <span className="font-normal text-muted-foreground">({c.optional})</span>
+                <T k="checkout.postal" />{" "}
+                <span className="font-normal text-muted-foreground">
+                  (<T k="checkout.optional" />)
+                </span>
                 <input
                   name="postal_code"
                   maxLength={20}
@@ -189,7 +201,7 @@ export function CheckoutView() {
                 />
               </label>
               <label className={label}>
-                {c.country} *
+                <T k="checkout.country" /> *
                 <input
                   key={locale}
                   name="country"
@@ -202,23 +214,29 @@ export function CheckoutView() {
               </label>
             </div>
             <label className={label}>
-              {c.notes}
+              <T k="checkout.notes" />
               <textarea name="notes" rows={3} maxLength={1000} className={`${input} resize-y`} />
             </label>
           </fieldset>
 
           <div className="rounded-2xl bg-turquoise-soft/45 p-5 md:p-6">
-            <p className="font-serif text-2xl">{c.paymentNoticeTitle}</p>
-            <p className="mt-1 leading-relaxed">{c.paymentNotice}</p>
+            <p className="font-serif text-2xl">
+              <T k="checkout.paymentNoticeTitle" />
+            </p>
+            <p className="mt-1 leading-relaxed">
+              <T k="checkout.paymentNotice" />
+            </p>
           </div>
 
           <button type="submit" className="btn btn-solid w-full sm:w-auto">
-            {c.place}
+            <T k="checkout.place" />
           </button>
         </form>
 
         <aside className="order-first h-fit rounded-3xl bg-stone p-5 md:p-8 lg:sticky lg:top-24 lg:order-none">
-          <h2 className="font-serif text-2xl">{c.summary}</h2>
+          <h2 className="font-serif text-2xl">
+            <T k="checkout.summary" />
+          </h2>
           <ul className="mt-4 space-y-4">
             {lines.map(({ product, quantity, unit, fitting }) => (
               <li
@@ -236,13 +254,21 @@ export function CheckoutView() {
             ))}
           </ul>
           <p className="mt-5 flex items-baseline justify-between border-t border-foreground/20 pt-4">
-            <span className="text-lg">{c.total}</span>
+            <span className="text-lg">
+              <T k="checkout.total" />
+            </span>
             <span className="font-serif text-3xl" dir="ltr">
               {price(cartTotal(cart.lines, products))}
             </span>
           </p>
-          <p className="mt-2">{t.cart.shippingNote}</p>
-          {currency === "USD" && <p className="mt-2 text-sm">{t.common.approxUsd}</p>}
+          <p className="mt-2">
+            <T k="cart.shippingNote" />
+          </p>
+          {currency === "USD" && (
+            <p className="mt-2 text-sm">
+              <T k="common.approxUsd" />
+            </p>
+          )}
         </aside>
       </div>
     </div>

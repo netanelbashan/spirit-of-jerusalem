@@ -1,0 +1,336 @@
+{
+ "types": [
+  {
+   "slug": "shop",
+   "name": "מוצרים בחנות",
+   "singular": "מוצר",
+   "icon": "doc",
+   "has_pages": true,
+   "fields": [
+    {
+     "key": "title",
+     "label": "שם · עברית",
+     "kind": "text"
+    },
+    {
+     "key": "titleEn",
+     "label": "שם · אנגלית",
+     "kind": "text"
+    },
+    {
+     "key": "price",
+     "label": "מחיר בשקלים",
+     "kind": "number"
+    },
+    {
+     "key": "stock",
+     "label": "כמה יש במלאי (0 = אזל)",
+     "kind": "number"
+    },
+    {
+     "key": "image",
+     "label": "תמונה",
+     "kind": "image"
+    },
+    {
+     "key": "image2",
+     "label": "תמונה שנייה",
+     "kind": "image"
+    },
+    {
+     "key": "image3",
+     "label": "תמונה שלישית",
+     "kind": "image"
+    },
+    {
+     "key": "text",
+     "label": "תיאור · עברית",
+     "kind": "multi"
+    },
+    {
+     "key": "textEn",
+     "label": "תיאור · אנגלית",
+     "kind": "multi"
+    },
+    {
+     "key": "materials",
+     "label": "חומרים · עברית",
+     "kind": "multi"
+    },
+    {
+     "key": "materialsEn",
+     "label": "חומרים · אנגלית",
+     "kind": "multi"
+    },
+    {
+     "key": "care",
+     "label": "טיפול · עברית",
+     "kind": "multi"
+    },
+    {
+     "key": "careEn",
+     "label": "טיפול · אנגלית",
+     "kind": "multi"
+    },
+    {
+     "key": "category",
+     "label": "קטגוריה: תכשיטים / סימניות / תחתיות ומגשים / בית ויודאיקה / מזכרות",
+     "kind": "text"
+    },
+    {
+     "key": "kind",
+     "label": "שדרוג לכסף או זהב: שרשרת / עגילים / ריק",
+     "kind": "text"
+    },
+    {
+     "key": "featured",
+     "label": "להציג בדף הבית: כן / לא",
+     "kind": "text"
+    }
+   ],
+   "items": [
+    {
+     "slug": "golden-sand-round-pendant",
+     "title": "ירושלים של זהב",
+     "titleEn": "Jerusalem of Gold Pendant",
+     "price": 190,
+     "stock": 1,
+     "image": "/images/golden-sand-pendant.jpg",
+     "text": "תליון עגול מלא בגרגירים זהובים של אבן ירושלמית, שמורים באפוקסי שקוף. הם נראים כמו חול, וכולם אבנים מירושלים.",
+     "textEn": "A round pendant filled with golden grains of Jerusalem stone, held in clear resin. They look like sand, and every one of them is stone from Jerusalem.",
+     "materials": "אפוקסי שקוף יצוק ביד, אבן ירושלמית, שרשרת עדינה.",
+     "materialsEn": "Hand-poured clear resin, Jerusalem stone, fine chain.",
+     "care": "יש להרחיק מבושם, משמש ממושכת ומחום. לנגב בעדינות במטלית רכה ויבשה.",
+     "careEn": "Keep away from perfume, prolonged sunlight and heat. Wipe gently with a soft dry cloth.",
+     "category": "תכשיטים",
+     "kind": "שרשרת",
+     "featured": "כן"
+    },
+    {
+     "slug": "sea-and-shore-oval-pendant",
+     "title": "כינרת",
+     "titleEn": "Kinneret Pendant",
+     "price": 210,
+     "stock": 1,
+     "image": "/images/sea-shore-pendant.jpg",
+     "text": "מי הכינרת פוגשים את החוף: תליון אובלי בטורקיז עמוק, לצד גרגירים זהובים של אבן ירושלמית.",
+     "textEn": "The water of the Kinneret meeting its shore: an oval pendant in deep teal resin beside golden grains of Jerusalem stone.",
+     "materials": "אפוקסי יצוק ביד, אבן ירושלמית, שרשרת עדינה.",
+     "materialsEn": "Hand-poured resin, Jerusalem stone, fine chain.",
+     "care": "יש להרחיק מבושם, משמש ממושכת ומחום. לנגב בעדינות במטלית רכה ויבשה.",
+     "careEn": "Keep away from perfume, prolonged sunlight and heat. Wipe gently with a soft dry cloth.",
+     "category": "תכשיטים",
+     "kind": "שרשרת",
+     "featured": "כן"
+    },
+    {
+     "slug": "pressed-bloom-teardrop-pendant",
+     "title": "הרי יהודה",
+     "titleEn": "Judean Hills Pendant",
+     "price": 240,
+     "stock": 1,
+     "image": "/images/pressed-bloom-pendant.jpg",
+     "text": "פרחים מיובשים מעל אבנים ירושלמיות חמות, כמו מדרון בהרי יהודה, בתוך טיפה שקופה. מוגש בקופסת מתנה.",
+     "textEn": "Dried flowers growing above warm Jerusalem stones, like a hillside in the Judean Hills, inside a clear teardrop. Presented in a gift box.",
+     "materials": "אפוקסי שקוף יצוק ביד, פרחים מיובשים, אבנים ירושלמיות, שרשרת בגוון זהב.",
+     "materialsEn": "Hand-poured clear resin, dried flowers, Jerusalem stones, gold-tone chain.",
+     "care": "יש להרחיק מבושם, משמש ממושכת ומחום. לנגב בעדינות במטלית רכה ויבשה.",
+     "careEn": "Keep away from perfume, prolonged sunlight and heat. Wipe gently with a soft dry cloth.",
+     "category": "תכשיטים",
+     "kind": "שרשרת",
+     "featured": "כן"
+    },
+    {
+     "slug": "sea-foam-round-earrings",
+     "title": "עגילי קצף ים עגולים",
+     "titleEn": "Sea Foam Round Earrings",
+     "price": 170,
+     "stock": 0,
+     "image": "/images/sea-foam-earrings.jpg",
+     "text": "זוג עגילים עגולים תלויים בכחול ים עמוק, עם צדפות קטנות מהכינרת בתוך האפוקסי. כל זוג נוצק ביד, ולכן אין שניים זהים.",
+     "textEn": "A pair of round drop earrings in deep sea blue, with small shells from the Kinneret set in the resin. Each pair is poured by hand, so no two are quite alike.",
+     "materials": "אפוקסי יצוק ביד, צדפות מהכינרת, חרוז בגוון פנינה, ווי אוזן בגוון כסף.",
+     "materialsEn": "Hand-poured resin, shells from the Kinneret, pearl-tone bead, silver-tone ear hooks.",
+     "care": "יש להרחיק מבושם, משמש ממושכת ומחום. לנגב בעדינות במטלית רכה ויבשה.",
+     "careEn": "Keep away from perfume, prolonged sunlight and heat. Wipe gently with a soft dry cloth.",
+     "category": "תכשיטים",
+     "kind": "עגילים",
+     "featured": "כן"
+    }
+   ]
+  },
+  {
+   "slug": "pieces",
+   "name": "עוד יצירות",
+   "singular": "יצירה",
+   "icon": "doc",
+   "has_pages": false,
+   "fields": [
+    {
+     "key": "title",
+     "label": "שם · עברית",
+     "kind": "text"
+    },
+    {
+     "key": "titleEn",
+     "label": "שם · אנגלית",
+     "kind": "text"
+    },
+    {
+     "key": "image",
+     "label": "תמונה",
+     "kind": "image"
+    }
+   ],
+   "items": [
+    {
+     "title": "סימניות אפוקסי עם גדיל",
+     "titleEn": "Resin bookmarks with tassels",
+     "image": "/images/resin-bookmarks.jpg"
+    },
+    {
+     "title": "בלוק עלי כותרת ועלי זהב",
+     "titleEn": "Petal and gold leaf block",
+     "image": "/images/petal-block.jpg"
+    },
+    {
+     "title": "תכשיטי פרחים ועלי זהב",
+     "titleEn": "Flower and gold leaf jewelry",
+     "image": "/images/gold-flower-set.jpg"
+    },
+    {
+     "title": "לבבות בגוון ורוד",
+     "titleEn": "Rose-toned hearts",
+     "image": "/images/rose-hearts.jpg"
+    },
+    {
+     "title": "טיפה עם פרחי בר ואבן ירושלמית",
+     "titleEn": "Wildflower and Jerusalem stone teardrop",
+     "image": "/images/botanical-teardrop.jpg"
+    },
+    {
+     "title": "תליון עלי זהב ואבן",
+     "titleEn": "Gold leaf and stone pendant",
+     "image": "/images/gold-leaf-pendant.jpg"
+    },
+    {
+     "title": "עגילי ים וחוף",
+     "titleEn": "Sea and shore earrings",
+     "image": "/images/sea-shore-earrings.jpg"
+    },
+    {
+     "title": "מעוין פרחי בר במסגרת אבן ירושלמית",
+     "titleEn": "Wildflower diamond with a Jerusalem stone frame",
+     "image": "/images/botanical-diamond.jpg"
+    },
+    {
+     "title": "שרשרת חרוזים בגוון פנינה",
+     "titleEn": "Pearl-tone bead necklace",
+     "image": "/images/pearl-necklace.jpg"
+    },
+    {
+     "title": "שלוש אבנים ירושלמיות על כחול נוצץ",
+     "titleEn": "Three Jerusalem stones on sparkling blue",
+     "image": "/images/stone-teardrop.jpg"
+    },
+    {
+     "title": "עגילי טיפה מאבן ירושלמית",
+     "titleEn": "Jerusalem stone drop earrings",
+     "image": "/images/golden-sand-earrings.jpg"
+    },
+    {
+     "title": "טיפה עם פרחי בר ואבנים ירושלמיות",
+     "titleEn": "Wildflower and stone teardrop",
+     "image": "/images/botanical-drop.jpg"
+    },
+    {
+     "title": "עיגולי צדפות מהכינרת",
+     "titleEn": "Kinneret shell rounds",
+     "image": "/images/shell-sea-rounds.jpg"
+    },
+    {
+     "title": "עגילי שרשרת בגוון פנינה",
+     "titleEn": "Pearl-tone chain earrings",
+     "image": "/images/pearl-chain-earrings.jpg"
+    },
+    {
+     "title": "מחזיק מפתחות לב מאבן ירושלמית",
+     "titleEn": "Jerusalem stone heart keyring",
+     "image": "/images/sand-heart-keyring.jpg"
+    },
+    {
+     "title": "תליון טיפה בגוון פנינה",
+     "titleEn": "Pearl-tone drop pendant",
+     "image": "/images/pearl-drop-pendant.jpg"
+    }
+   ]
+  },
+  {
+   "slug": "faq",
+   "name": "שאלות נפוצות",
+   "singular": "שאלה",
+   "icon": "doc",
+   "has_pages": false,
+   "fields": [
+    {
+     "key": "title",
+     "label": "שאלה · עברית",
+     "kind": "text"
+    },
+    {
+     "key": "titleEn",
+     "label": "שאלה · אנגלית",
+     "kind": "text"
+    },
+    {
+     "key": "answer",
+     "label": "תשובה · עברית",
+     "kind": "multi"
+    },
+    {
+     "key": "answerEn",
+     "label": "תשובה · אנגלית",
+     "kind": "multi"
+    }
+   ],
+   "items": [
+    {
+     "title": "מה אפשר לשמר?",
+     "titleEn": "What can be preserved?",
+     "answer": "כוס החופה, זרי כלה ופרחים מיובשים, הזמנות לחתונה, תצלומים, ויסודות טבע כמו חול, צדפים ועלי כותרת. אנחנו שומרים גם מזכרות משפחה: שיער מהחלאקה, שיני חלב, תמונות אולטרסאונד וצמידים מבית החולים.",
+     "answerEn": "Chuppah glass, bridal bouquets and dried flowers, wedding invitations, photographs, and natural elements such as sand, shells and petals. We also keep family mementos: first haircut hair, baby teeth, ultrasound pictures and hospital bracelets."
+    },
+    {
+     "title": "איך מתחילה יצירה אישית?",
+     "titleEn": "How does a custom piece begin?",
+     "answer": "ספרו את הסיפור שלכם בטופס הפנייה או בוואטסאפ, שלחו את החומרים לסטודיו, ואנחנו ניצור את היצירה ביד ונשלח אותה אליכם הביתה.",
+     "answerEn": "Share your story through the inquiry form or WhatsApp, send your materials to the studio, and we will handcraft your piece and send it home to you."
+    },
+    {
+     "title": "כמה עולה שימור אישי?",
+     "titleEn": "What does custom preservation cost?",
+     "answer": "יצירות אישיות מתחילות ב־₪550, ורובן נעות בין ₪550 ל־₪1,500 לפי הגודל והמורכבות. תקבלו הצעת מחיר לפני תחילת העבודה.",
+     "answerEn": "Custom pieces begin at ₪550, and most fall between ₪550 and ₪1,500 depending on size and complexity. You will receive a quote before work begins."
+    },
+    {
+     "title": "כמה זמן זה לוקח?",
+     "titleEn": "How long does it take?",
+     "answer": "כל יצירה נעשית ביד ומתקשה לאט. ניתן לכם לוח זמנים ליצירה שלכם כשנדבר.",
+     "answerEn": "Every piece is made by hand and cured slowly. We will give you a timeline for your own piece when we speak."
+    },
+    {
+     "title": "האם היצירה שלי תיראה בדיוק כמו בתצלומים?",
+     "titleEn": "Will my piece look exactly like the photographs?",
+     "answer": "כל יצירה נוצקת ביד מחומרים טבעיים, ולכן הבדלים קטנים בצבע, במיקום ובועות זעירות הם חלק מאופייה. אין שתיים זהות.",
+     "answerEn": "Each piece is poured by hand from natural materials, so small variations in colour, placement and tiny bubbles are part of its character. No two are alike."
+    },
+    {
+     "title": "אפשר להזמין ערכת יצירה או סדנה?",
+     "titleEn": "Can we order a craft kit or a workshop?",
+     "answer": "כן. יש ערכות מוכנות ליחיד, לזוג או לקבוצה, וסדנאות בתיאום מראש. שלחו בקשה מעמוד הערכות והסדנאות, ונחזור אליכם עם הפרטים והמחיר.",
+     "answerEn": "Yes. There are ready-made kits for one, for two or for a group, and workshops by arrangement. Send a request from the Kits & Workshops page and we will reply with the details and the price."
+    }
+   ]
+  }
+ ]
+}

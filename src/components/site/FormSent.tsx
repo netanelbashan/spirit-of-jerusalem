@@ -1,6 +1,7 @@
 "use client";
 
-import { useI18n } from "@/i18n";
+import { T } from "@/components/site/T";
+import type { ReactNode } from "react";
 import { Sprig } from "./Botanical";
 
 /** For a confirmation heading: moves the keyboard and screen reader to it once, when it appears. */
@@ -19,13 +20,12 @@ export function FormSent({
   href,
   onAgain,
 }: {
-  title: string;
-  body: string;
-  again: string;
+  title: ReactNode;
+  body: ReactNode;
+  again: ReactNode;
   href: string;
   onAgain: () => void;
 }) {
-  const { t } = useI18n();
   return (
     <div
       role="status"
@@ -45,7 +45,7 @@ export function FormSent({
           rel="noopener noreferrer"
           className="btn btn-solid"
         >
-          {t.common.openWhatsApp}
+          <T k="common.openWhatsApp" />
         </a>
         <button type="button" className="btn btn-line" onClick={onAgain}>
           {again}

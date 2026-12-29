@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { useI18n } from "@/i18n";
 import type { Dict } from "@/i18n/en";
 import { productText, type Product } from "@/lib/catalog";
-import { useProducts } from "@/lib/products";
+import { useProducts } from "@/lib/site-data";
 import { SITE_NAME, type Locale } from "@/lib/site";
 
 const PAGES: Record<string, keyof Dict> = {

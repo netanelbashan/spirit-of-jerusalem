@@ -1,7 +1,8 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import { CalendarDays, Minus, Plus } from "lucide-react";
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, type ReactNode } from "react";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useI18n } from "@/i18n";
@@ -17,7 +18,7 @@ export function DateField({
   futureOnly = false,
 }: {
   name: string;
-  label: string;
+  label: ReactNode;
   futureOnly?: boolean;
 }) {
   const { t, locale, dir } = useI18n();
@@ -39,9 +40,11 @@ export function DateField({
             className="field mt-2 flex cursor-pointer items-center justify-between gap-3 text-start"
           >
             <span id={`${id}-value`} className={date ? "" : "text-muted-foreground"}>
-              {date
-                ? date.toLocaleDateString(tag, { day: "numeric", month: "long", year: "numeric" })
-                : t.common.chooseDate}
+              {date ? (
+                date.toLocaleDateString(tag, { day: "numeric", month: "long", year: "numeric" })
+              ) : (
+                <T k="common.chooseDate" />
+              )}
             </span>
             <CalendarDays className="size-5 shrink-0 text-gold-deep" strokeWidth={1.5} />
           </button>
@@ -78,7 +81,18 @@ export function DateField({
 }
 
 /** A small number: type it or step it. */
-export function CountField({ name, label, max }: { name: string; label: string; max: number }) {
+export function CountField({
+  name,
+  label,
+  text = label,
+  max,
+}: {
+  name: string;
+  label: string;
+  /** What is shown, when it is more than plain words. */
+  text?: ReactNode;
+  max: number;
+}) {
   const { t } = useI18n();
   const ref = useRef<HTMLInputElement>(null);
   const step = (by: number) => {
@@ -90,7 +104,7 @@ export function CountField({ name, label, max }: { name: string; label: string; 
     "flex size-13 shrink-0 cursor-pointer items-center justify-center rounded-full border border-navy hover:bg-navy hover:text-background";
   return (
     <fieldset>
-      <legend className="field-label">{label} *</legend>
+      <legend className="field-label">{text} *</legend>
       <div className="mt-2 flex items-center gap-2">
         <button
           type="button"

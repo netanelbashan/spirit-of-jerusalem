@@ -1,12 +1,34 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Cloudflare serves the prerendered files; there is no Worker code.
   "name": "spirit-of-jerusalem",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist/client",
-    // Pages live at /about, the way the site links to them, not /about/.
-    "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "main": ".open-next/worker.js",
+  "compatibility_flags": [
+    "nodejs_compat",
+    "global_fetch_strictly_public"
+  ],
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "spirit-of-jerusalem"
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "spirit-of-jerusalem-db",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "http://localhost:3000"
+  },
+  "observability": {
+    "enabled": true
   }
 }

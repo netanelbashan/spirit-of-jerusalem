@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import { useState, type FormEvent } from "react";
 import { Sprig } from "@/components/site/Botanical";
 import { focusOnArrival } from "@/components/site/FormSent";
@@ -39,11 +40,15 @@ export function ContactView() {
 
   return (
     <>
-      <PageHero title={c.title} lead={c.lead} pendants="contact" />
+      <PageHero title={<T k="contact.title" />} lead={<T k="contact.lead" />} pendants="contact" />
       <section className="mx-auto mt-14 grid max-w-7xl gap-14 px-5 md:mt-20 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
         <Reveal className="h-fit rounded-3xl bg-turquoise-soft/45 p-6 md:p-10">
-          <h2 className="text-4xl">{c.waTitle}</h2>
-          <p className="mt-3 text-muted-foreground">{c.waBody}</p>
+          <h2 className="text-4xl">
+            <T k="contact.waTitle" />
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            <T k="contact.waBody" />
+          </p>
           <p className="mt-6 font-serif text-3xl">
             <span dir="ltr">{WHATSAPP_DISPLAY}</span>
           </p>
@@ -54,9 +59,11 @@ export function ContactView() {
           <div role="status" className="border border-border bg-card p-10 md:p-14">
             <Sprig />
             <h2 ref={focusOnArrival} tabIndex={-1} className="mt-6 text-4xl outline-none">
-              {c.successTitle}
+              <T k="contact.successTitle" />
             </h2>
-            <p className="mt-4 text-muted-foreground">{c.successBody}</p>
+            <p className="mt-4 text-muted-foreground">
+              <T k="contact.successBody" />
+            </p>
             <a
               href={sent}
               data-resend
@@ -64,12 +71,14 @@ export function ContactView() {
               rel="noopener noreferrer"
               className="btn btn-solid mt-8"
             >
-              {t.common.openWhatsApp}
+              <T k="common.openWhatsApp" />
             </a>
           </div>
         ) : (
           <Reveal delay={120}>
-            <h2 className="text-4xl">{c.formTitle}</h2>
+            <h2 className="text-4xl">
+              <T k="contact.formTitle" />
+            </h2>
             <form onSubmit={onSubmit} className="mt-8 space-y-5">
               <input
                 type="text"
@@ -81,7 +90,7 @@ export function ContactView() {
               />
               <div className="grid gap-5 sm:grid-cols-2">
                 <label className={label}>
-                  {c.name} *
+                  <T k="contact.name" /> *
                   <input
                     name="name"
                     required
@@ -91,7 +100,7 @@ export function ContactView() {
                   />
                 </label>
                 <label className={label}>
-                  {c.email} *
+                  <T k="contact.email" /> *
                   <input
                     name="email"
                     type="email"
@@ -104,11 +113,11 @@ export function ContactView() {
                 </label>
               </div>
               <label className={label}>
-                {c.subject}
+                <T k="contact.subject" />
                 <input name="subject" maxLength={200} className={input} />
               </label>
               <label className={label}>
-                {c.message} *
+                <T k="contact.message" /> *
                 <textarea
                   name="message"
                   required
@@ -118,7 +127,7 @@ export function ContactView() {
                 />
               </label>
               <button type="submit" className="btn btn-solid">
-                {c.submit}
+                <T k="contact.submit" />
               </button>
             </form>
           </Reveal>

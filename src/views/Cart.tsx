@@ -1,7 +1,8 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import Link from "next/link";
-import { useProducts } from "@/lib/products";
+import { useProducts } from "@/lib/site-data";
 import { Minus, Plus } from "lucide-react";
 import { ProductImage } from "@/components/site/PieceDisplay";
 import { useI18n } from "@/i18n";
@@ -21,10 +22,14 @@ export function CartView() {
   if (cart.lines.length === 0) {
     return (
       <div className="mx-auto max-w-4xl px-5 py-32 text-center md:px-10">
-        <h1 className="text-5xl md:text-6xl">{t.cart.title}</h1>
-        <p className="mt-6 font-serif text-2xl text-muted-foreground">{t.cart.empty}</p>
+        <h1 className="text-5xl md:text-6xl">
+          <T k="cart.title" />
+        </h1>
+        <p className="mt-6 font-serif text-2xl text-muted-foreground">
+          <T k="cart.empty" />
+        </p>
         <Link href="/shop" className="btn btn-solid mt-10">
-          {t.cart.continue}
+          <T k="cart.continue" />
         </Link>
       </div>
     );
@@ -37,7 +42,9 @@ export function CartView() {
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-10 md:px-10 md:pt-14">
-      <h1 className="text-5xl md:text-6xl">{t.cart.title}</h1>
+      <h1 className="text-5xl md:text-6xl">
+        <T k="cart.title" />
+      </h1>
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
         <ul className="border-t border-border">
           {cart.lines.map((line) => {
@@ -49,14 +56,15 @@ export function CartView() {
                   className="flex items-center justify-between gap-4 border-b border-border py-6 text-muted-foreground"
                 >
                   <span>
-                    {product ? productText(product, "name", locale) : "—"} · {t.cart.unavailable}
+                    {product ? productText(product, "name", locale) : "—"} ·{" "}
+                    <T k="cart.unavailable" />
                   </span>
                   <button
                     type="button"
                     className="min-h-11 cursor-pointer underline underline-offset-4"
                     onClick={() => cart.remove(line.productId)}
                   >
-                    {t.cart.remove}
+                    <T k="cart.remove" />
                   </button>
                 </li>
               );
@@ -74,7 +82,9 @@ export function CartView() {
                 <div className="min-w-0">
                   <h2 className="font-serif text-2xl">{name}</h2>
                   {line.upgrade && product.kind && (
-                    <p className="mt-1">{t.shop.upgrade[product.kind][line.upgrade]}</p>
+                    <p className="mt-1">
+                      <T k={`shop.upgrade.${product.kind}.${line.upgrade}`} />
+                    </p>
                   )}
                   {quantity > 1 && (
                     <p className="mt-1 text-muted-foreground">
@@ -113,7 +123,7 @@ export function CartView() {
                       className="min-h-11 cursor-pointer underline underline-offset-4"
                       onClick={() => cart.remove(product.id)}
                     >
-                      {t.cart.remove}
+                      <T k="cart.remove" />
                     </button>
                   </div>
                 </div>
@@ -127,20 +137,28 @@ export function CartView() {
 
         <aside className="h-fit rounded-3xl bg-stone p-6 md:p-8 lg:sticky lg:top-24">
           <p className="flex items-baseline justify-between gap-6">
-            <span className="text-lg">{t.cart.subtotal}</span>
+            <span className="text-lg">
+              <T k="cart.subtotal" />
+            </span>
             <span className="font-serif text-4xl" dir="ltr" data-testid="bag-total">
               {price(total)}
             </span>
           </p>
-          <p className="mt-4 leading-relaxed">{t.shop.buyNote}</p>
-          {currency === "USD" && <p className="mt-3 text-sm">{t.common.approxUsd}</p>}
+          <p className="mt-4 leading-relaxed">
+            <T k="shop.buyNote" />
+          </p>
+          {currency === "USD" && (
+            <p className="mt-3 text-sm">
+              <T k="common.approxUsd" />
+            </p>
+          )}
           {purchasable && (
             <Link href="/checkout" className="btn btn-solid mt-6 w-full">
-              {t.cart.checkout}
+              <T k="cart.checkout" />
             </Link>
           )}
           <Link href="/shop" className="btn btn-line mt-3 w-full">
-            {t.cart.continue}
+            <T k="cart.continue" />
           </Link>
         </aside>
       </div>

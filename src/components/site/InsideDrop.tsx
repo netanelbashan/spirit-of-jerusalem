@@ -1,7 +1,9 @@
 "use client";
 
+import { EImg, T } from "@/components/site/T";
 import { useEffect, useRef } from "react";
 import { useI18n } from "@/i18n";
+import { useText } from "@/panel/edit/Content";
 import { teardropCloseup, teardropCloseupSmall } from "@/lib/images";
 import { isStill } from "@/lib/motion";
 
@@ -55,17 +57,24 @@ export function InsideDrop() {
       ref={ref}
       aria-labelledby="inside-title"
       data-notes={SPOTS.length}
-      className="inside relative bg-sea text-background"
+      className="site-zone inside relative bg-sea text-background"
     >
       <div className="inside-frame">
         <h2 id="inside-title" className="inside-title">
-          {c.title}
+          <T k="home.inside.title" />
         </h2>
-        <p className="inside-lead">{c.lead}</p>
+        <p className="inside-lead">
+          <T k="home.inside.lead" />
+        </p>
         <div className="inside-piece">
-          <img
-            src={teardropCloseup.url}
-            srcSet={`${teardropCloseupSmall.url} ${teardropCloseupSmall.width}w, ${teardropCloseup.url} ${teardropCloseup.width}w`}
+          <EImg
+            k="c:img.home.inside"
+            label="התליון הגדול"
+            srcSet={
+              useText("img.home.inside") !== teardropCloseup.url
+                ? undefined
+                : `${teardropCloseupSmall.url} ${teardropCloseupSmall.width}w, ${teardropCloseup.url} ${teardropCloseup.width}w`
+            }
             sizes="(min-width: 64rem) 38vw, 78vw"
             alt={c.alt}
             width={teardropCloseup.width}
@@ -74,11 +83,9 @@ export function InsideDrop() {
           />
           <ol className="inside-notes">
             {SPOTS.map((spot, index) => {
-              const note = c.notes[index];
-              if (!note) return null;
               return (
                 <li
-                  key={note.title}
+                  key={index}
                   data-side={spot.side === "free" ? (dir === "rtl" ? "left" : "right") : spot.side}
                   data-index={index + 1}
                   style={{ "--x": `${spot.x}%`, "--y": `${spot.y}%` } as React.CSSProperties}
@@ -87,8 +94,12 @@ export function InsideDrop() {
                     {index + 1}
                   </span>
                   <div className="inside-note">
-                    <h3 className="text-2xl lg:text-3xl">{note.title}</h3>
-                    <p className="mt-1 leading-relaxed text-background/85">{note.body}</p>
+                    <h3 className="text-2xl lg:text-3xl">
+                      <T k={`home.inside.notes.${index}.title`} />
+                    </h3>
+                    <p className="mt-1 leading-relaxed text-background/85">
+                      <T k={`home.inside.notes.${index}.body`} />
+                    </p>
                   </div>
                 </li>
               );

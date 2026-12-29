@@ -1,23 +1,28 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import { useI18n } from "@/i18n";
-import { UPGRADE_ILS, UPGRADES, type PieceKind, type Upgrade } from "@/lib/catalog";
+import { UPGRADES, type PieceKind, type Upgrade } from "@/lib/catalog";
 
 /** Regular, silver or gold-plated chain (or earring fittings), with what each one adds. */
 export function UpgradeChoice({
   kind,
+  adds,
   value,
   onChange,
 }: {
   kind: PieceKind;
+  /** In shekels, the same for silver and gold. */
+  adds: number;
   value: Upgrade | undefined;
   onChange: (value: Upgrade | undefined) => void;
 }) {
-  const { t, price } = useI18n();
-  const labels = t.shop.upgrade[kind];
+  const { price } = useI18n();
   return (
     <fieldset className="mt-7">
-      <legend className="font-semibold">{labels.title}</legend>
+      <legend className="font-semibold">
+        <T k={`shop.upgrade.${kind}.title`} />
+      </legend>
       <div className="mt-3 grid gap-2">
         {([undefined, ...UPGRADES] as const).map((option) => (
           <label
@@ -31,13 +36,11 @@ export function UpgradeChoice({
               checked={value === option}
               onChange={() => onChange(option)}
             />
-            <span className="flex-1">{labels[option ?? "base"]}</span>
+            <span className="flex-1">
+              <T k={`shop.upgrade.${kind}.${option ?? "base"}`} />
+            </span>
             <span className="text-muted-foreground">
-              {option ? (
-                <span dir="ltr">+{price(UPGRADE_ILS[kind])}</span>
-              ) : (
-                t.shop.upgrade.included
-              )}
+              {option ? <span dir="ltr">+{price(adds)}</span> : <T k="shop.upgrade.included" />}
             </span>
           </label>
         ))}

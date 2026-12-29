@@ -1,7 +1,9 @@
 "use client";
 
+import { ProductText, T } from "@/components/site/T";
+import { E, useEditing } from "@/panel/edit/Content";
 import Link from "next/link";
-import { useProducts } from "@/lib/products";
+import { useProducts } from "@/lib/site-data";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Minus, Plus, ZoomIn } from "lucide-react";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
@@ -10,11 +12,18 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { WhatsAppButton } from "@/components/site/WhatsApp";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { UpgradeChoice } from "@/components/site/UpgradeChoice";
-import { ProductImage } from "@/components/site/PieceDisplay";
+import { imageKey, ProductImage } from "@/components/site/PieceDisplay";
 import { useI18n } from "@/i18n";
 import { trackAddToBag } from "@/lib/analytics";
 import { useCart } from "@/lib/cart";
-import { inStockFirst, isCategory, productText, unitPrice, type Upgrade } from "@/lib/catalog";
+import {
+  inStockFirst,
+  isCategory,
+  productText,
+  unitPrice,
+  type Product,
+  type Upgrade,
+} from "@/lib/catalog";
 import { pieceForPhoto } from "@/lib/pieces";
 import { cn } from "@/lib/utils";
 
@@ -22,20 +31,24 @@ export function ProductNotFound() {
   const { t } = useI18n();
   return (
     <div className="px-5 py-32 text-center">
-      <p className="font-serif text-3xl">{t.shop.notFound}</p>
+      <p className="font-serif text-3xl">
+        <T k="shop.notFound" />
+      </p>
       <Link href="/shop" className="btn btn-line mt-8">
-        {t.shop.back}
+        <T k="shop.back" />
       </Link>
     </div>
   );
 }
 
-export function ProductView({ slug }: { slug: string }) {
+export function ProductView({ product: shown }: { product: Product }) {
   const { t, locale, price, currency } = useI18n();
   const cart = useCart();
   const router = useRouter();
   const products = useProducts();
-  const product = products.find((item) => item.slug === slug);
+  // The page's own piece, also when it is a draft that only the panel shows.
+  const product = products.find((item) => item.slug === shown.slug) ?? shown;
+  const editing = useEditing();
   const [active, setActive] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [picked, setPicked] = useState<Upgrade | undefined>();
@@ -46,7 +59,7 @@ export function ProductView({ slug }: { slug: string }) {
 
   const buyRef = useRef<HTMLDivElement>(null);
   const [buyBar, setBuyBar] = useState(false);
-  const purchasable = (product?.stock ?? 0) > 0;
+  const purchasable = product.stock > 0;
 
   useEffect(() => {
     const node = buyRef.current;
@@ -59,14 +72,12 @@ export function ProductView({ slug }: { slug: string }) {
       observer.disconnect();
       setBuyBar(false);
     };
-  }, [purchasable, slug]);
+  }, [purchasable, product.slug]);
 
   useEffect(() => {
     document.documentElement.toggleAttribute("data-buybar", buyBar);
     return () => document.documentElement.removeAttribute("data-buybar");
   }, [buyBar]);
-
-  if (!product) return <ProductNotFound />;
 
   const name = productText(product, "name", locale);
   const image = product.images[active] ?? product.images[0];
@@ -85,7 +96,6 @@ export function ProductView({ slug }: { slug: string }) {
     .slice(0, 3);
 
   function addToBag() {
-    if (!product) return;
     cart.add(product.id, quantity, product.stock, upgrade);
     trackAddToBag(product.slug, total, quantity);
     setQuantity(1);
@@ -106,7 +116,7 @@ export function ProductView({ slug }: { slug: string }) {
     <div className="mx-auto max-w-7xl px-5 pt-8 md:px-10">
       <Link href="/shop" className="link-line inline-flex items-center gap-2 text-sm">
         <ArrowLeft className="size-4 rtl:rotate-180" strokeWidth={1.4} />
-        {t.shop.back}
+        <T k="shop.back" />
       </Link>
 
       <div className="mt-5 grid gap-7 lg:grid-cols-2 lg:gap-16">
@@ -126,7 +136,13 @@ export function ProductView({ slug }: { slug: string }) {
                 className="size-full transition-transform duration-500 ease-out"
                 style={{ transformOrigin: origin, transform: zoomed ? "scale(2)" : "scale(1)" }}
               >
-                <ProductImage src={image} alt={name} priority className="size-full" />
+                <ProductImage
+                  src={image}
+                  alt={name}
+                  priority
+                  className="size-full"
+                  editKey={imageKey(product, active)}
+                />
               </div>
               <span className="absolute end-3 bottom-3 flex size-9 items-center justify-center rounded-full bg-background/85">
                 <ZoomIn className="size-4" strokeWidth={1.4} />
@@ -156,19 +172,32 @@ export function ProductView({ slug }: { slug: string }) {
 
         <div className="lg:pt-6">
           <p className="eyebrow">
-            {isCategory(product.category) ? t.categories[product.category].name : product.category}
+            {isCategory(product.category) ? (
+              <T k={`categories.${product.category}.name`} />
+            ) : (
+              product.category
+            )}
           </p>
-          <h1 className="mt-2 text-4xl leading-[1.05] md:text-5xl">{name}</h1>
+          <h1 className="mt-2 text-4xl leading-[1.05] md:text-5xl">
+            <ProductText product={product} field="name" />
+          </h1>
           <p className="mt-4 font-serif text-4xl text-gold-deep">
-            <span dir="ltr">{price(total)}</span>
+            <span dir="ltr">
+              {editing && product.item && !upgrade ? (
+                <E k={`item:${product.item}:price`} v={price(total)} label="מחיר בשקלים" />
+              ) : (
+                price(total)
+              )}
+            </span>
           </p>
           <p className="mt-7 leading-relaxed text-muted-foreground">
-            {productText(product, "description", locale)}
+            <ProductText product={product} field="description" />
           </p>
 
           {product.kind && (
             <UpgradeChoice
               kind={product.kind}
+              adds={unitPrice(product, "gold") - product.price_ils}
               value={upgrade}
               onChange={(next) => {
                 setPicked(next);
@@ -178,18 +207,20 @@ export function ProductView({ slug }: { slug: string }) {
           )}
 
           <p className="mt-7 font-semibold">
-            {soldOut
-              ? t.common.soldOut
-              : product.stock === 1
-                ? t.shop.onlyOne
-                : t.shop.inStock.replace("{n}", String(product.stock))}
+            {soldOut ? (
+              <T k="common.soldOut" />
+            ) : product.stock === 1 ? (
+              <T k="shop.onlyOne" />
+            ) : (
+              <T k="shop.inStock" fill={{ n: String(product.stock) }} />
+            )}
           </p>
 
           <div ref={buyRef} className="mt-4 flex flex-wrap items-center gap-3">
             {soldOut ? (
               <WhatsAppButton
                 message={`${t.shop.askMessage}${asked}`}
-                label={t.shop.askSimilar}
+                label={<T k="shop.askSimilar" />}
                 className="btn-solid w-full"
               />
             ) : (
@@ -225,7 +256,7 @@ export function ProductView({ slug }: { slug: string }) {
                 )}
                 {available > 0 && (
                   <button type="button" className="btn btn-solid flex-1" onClick={addToBag}>
-                    {t.shop.add}
+                    <T k="shop.add" />
                   </button>
                 )}
                 {inBag > 0 && (
@@ -233,29 +264,41 @@ export function ProductView({ slug }: { slug: string }) {
                     href="/cart"
                     className={cn("btn flex-1", available > 0 ? "btn-line" : "btn-solid")}
                   >
-                    {t.shop.viewBag} ({inBag})
+                    <T k="shop.viewBag" /> ({inBag})
                   </Link>
                 )}
               </>
             )}
           </div>
           {!soldOut && (
-            <p className="mt-4 leading-relaxed text-muted-foreground">{t.shop.buyNote}</p>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              <T k="shop.buyNote" />
+            </p>
           )}
 
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{t.shop.photoNote}</p>
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+            <T k="shop.photoNote" />
+          </p>
 
           <dl className="mt-10 divide-y divide-border border-y border-border">
-            {product.materials_en && (
+            {(editing || product.materials_en || product.materials_he) && (
               <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
-                <dt className="text-muted-foreground">{t.shop.materials}</dt>
-                <dd className="leading-relaxed">{productText(product, "materials", locale)}</dd>
+                <dt className="text-muted-foreground">
+                  <T k="shop.materials" />
+                </dt>
+                <dd className="leading-relaxed">
+                  <ProductText product={product} field="materials" />
+                </dd>
               </div>
             )}
-            {product.care_en && (
+            {(editing || product.care_en || product.care_he) && (
               <div className="grid gap-2 py-5 sm:grid-cols-[8rem_1fr]">
-                <dt className="text-muted-foreground">{t.shop.care}</dt>
-                <dd className="leading-relaxed">{productText(product, "care", locale)}</dd>
+                <dt className="text-muted-foreground">
+                  <T k="shop.care" />
+                </dt>
+                <dd className="leading-relaxed">
+                  <ProductText product={product} field="care" />
+                </dd>
               </div>
             )}
           </dl>
@@ -263,19 +306,23 @@ export function ProductView({ slug }: { slug: string }) {
           {!soldOut && (
             <WhatsAppButton
               message={`${t.shop.askMessage}${asked}`}
-              label={t.shop.ask}
+              label={<T k="shop.ask" />}
               className="mt-8"
             />
           )}
           {currency === "USD" && (
-            <p className="mt-6 text-sm text-muted-foreground">{t.common.approxUsd}</p>
+            <p className="mt-6 text-sm text-muted-foreground">
+              <T k="common.approxUsd" />
+            </p>
           )}
         </div>
       </div>
 
       {related.length > 0 && (
         <section className="mt-16 md:mt-24">
-          <h2 className="text-4xl">{t.shop.related}</h2>
+          <h2 className="text-4xl">
+            <T k="shop.related" />
+          </h2>
           <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-12 lg:grid-cols-3 lg:gap-x-8">
             {related.map((item) => (
               <ProductCard key={item.id} product={item} />
@@ -291,11 +338,11 @@ export function ProductView({ slug }: { slug: string }) {
           </span>
           {available > 0 ? (
             <button type="button" className="btn btn-solid" onClick={addToBag}>
-              {t.shop.add}
+              <T k="shop.add" />
             </button>
           ) : (
             <Link href="/cart" className="btn btn-solid">
-              {t.shop.viewBag} ({inBag})
+              <T k="shop.viewBag" /> ({inBag})
             </Link>
           )}
         </div>

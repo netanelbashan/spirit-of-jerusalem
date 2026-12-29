@@ -1,5 +1,6 @@
 "use client";
 
+import { T } from "@/components/site/T";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
@@ -11,8 +12,7 @@ import { WhatsAppFab } from "./WhatsApp";
 import { Toaster } from "@/components/ui/sonner";
 import { I18nProvider, useI18n } from "@/i18n";
 import { CartProvider } from "@/lib/cart";
-import type { Product } from "@/lib/catalog";
-import { ProductsProvider } from "@/lib/products";
+import { SiteDataProvider, type SiteData } from "@/lib/site-data";
 
 function SkipLink() {
   const { t } = useI18n();
@@ -30,14 +30,18 @@ export function NotFoundView() {
   const { t } = useI18n();
   return (
     <div className="mx-auto max-w-2xl px-5 py-24 text-center">
-      <h1 className="text-4xl text-balance md:text-6xl">{t.common.notFoundTitle}</h1>
-      <p className="mt-4 text-lg text-muted-foreground">{t.common.notFoundBody}</p>
+      <h1 className="text-4xl text-balance md:text-6xl">
+        <T k="common.notFoundTitle" />
+      </h1>
+      <p className="mt-4 text-lg text-muted-foreground">
+        <T k="common.notFoundBody" />
+      </p>
       <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
         <Link href="/shop" className="btn btn-solid">
-          {t.home.ctaShop}
+          <T k="home.ctaShop" />
         </Link>
         <Link href="/" className="btn btn-line">
-          {t.nav.home}
+          <T k="nav.home" />
         </Link>
       </div>
     </div>
@@ -45,11 +49,21 @@ export function NotFoundView() {
 }
 
 /** Everything around a page: header, footer, bag, language and the floating buttons. */
-export function SiteShell({ products, children }: { products: Product[]; children: ReactNode }) {
+export function SiteShell({
+  data,
+  changed,
+  children,
+}: {
+  data: SiteData;
+  changed: Record<string, string>;
+  children: ReactNode;
+}) {
   const pathname = usePathname();
+  // The design system screen of the admin panel sits in this layout, for the site's fonts and colours.
+  if (pathname.startsWith("/admin")) return children;
   return (
-    <ProductsProvider products={products}>
-      <I18nProvider>
+    <SiteDataProvider data={data}>
+      <I18nProvider changed={changed}>
         <CartProvider>
           <PageTitle />
           <SkipLink />
@@ -63,6 +77,6 @@ export function SiteShell({ products, children }: { products: Product[]; childre
           <Toaster position="bottom-center" mobileOffset={{ bottom: 96 }} />
         </CartProvider>
       </I18nProvider>
-    </ProductsProvider>
+    </SiteDataProvider>
   );
 }

@@ -26,18 +26,34 @@ export type OrderKind = (typeof ORDER_KINDS)[number];
 /** What a piece can be fitted with instead of its regular chain or hooks, and what that adds in shekels. */
 export const UPGRADES = ["silver", "gold"] as const;
 export type Upgrade = (typeof UPGRADES)[number];
+/** The panel can change these: price.necklace and price.earrings in src/panel/site/fields.ts. */
 export const UPGRADE_ILS = { necklace: 200, earrings: 70 } as const;
 export type PieceKind = keyof typeof UPGRADE_ILS;
 
-/** Where custom pieces start, and where most of them end. The FAQ and form ranges repeat these. */
+/** Where custom pieces start, and where most of them end. The panel can change these; the FAQ and form
+    ranges repeat them. */
 export const CUSTOM_PRICES = { min: 550, max: 1500 } as const;
 
+/** What the panel calls the categories and kinds; whoever adds a product writes these words. */
+export const CATEGORY_NAMES: Record<Category, string> = {
+  jewelry: "תכשיטים",
+  bookmarks: "סימניות",
+  coasters: "תחתיות ומגשים",
+  "home-judaica": "בית ויודאיקה",
+  keepsakes: "מזכרות",
+};
+export const KIND_NAMES: Record<PieceKind, string> = { necklace: "שרשרת", earrings: "עגילים" };
+
 export interface Product {
+  /** Its number in the admin panel, when it comes from there. */
+  item?: number;
   id: string;
   slug: string;
   category: string;
   /** Pieces with a kind can be upgraded. */
   kind?: PieceKind;
+  /** What silver or gold adds, in shekels. */
+  upgrade_ils?: number;
   name_en: string;
   name_he: string;
   description_en: string;
@@ -52,16 +68,14 @@ export interface Product {
   is_featured: boolean;
 }
 
-export const PRODUCT_COLUMNS =
-  "id, slug, category, name_en, name_he, description_en, description_he, materials_en, materials_he, care_en, care_he, price_ils, stock, images, is_featured";
+export type TextField = "name" | "description" | "materials" | "care";
 
-type TextField = "name" | "description" | "materials" | "care";
-
-/** Hebrew text falls back to English when a translation has not been written yet. */
+/** A text falls back to the other language when a translation has not been written yet. */
 export function productText(product: Product, field: TextField, locale: Locale): string {
   const he = product[`${field}_he`];
   const en = product[`${field}_en`];
-  return locale === "he" && he.trim() !== "" ? he : en;
+  const [mine, other] = locale === "he" ? [he, en] : [en, he];
+  return mine.trim() !== "" ? mine : other;
 }
 
 export interface CartLine {
@@ -70,16 +84,17 @@ export interface CartLine {
   upgrade?: Upgrade;
 }
 
-type Priced = Pick<Product, "price_ils" | "kind">;
+type Priced = Pick<Product, "price_ils" | "kind" | "upgrade_ils">;
 
 /** One piece with its chosen upgrade, in shekels. */
 export const unitPrice = (product: Priced, upgrade?: Upgrade) =>
-  product.price_ils + (upgrade && product.kind ? UPGRADE_ILS[product.kind] : 0);
+  product.price_ils +
+  (upgrade && product.kind ? (product.upgrade_ils ?? UPGRADE_ILS[product.kind]) : 0);
 
 /** Bag total in shekels, counting only pieces still listed and never more than the stock. */
 export function cartTotal(
   lines: CartLine[],
-  products: Pick<Product, "id" | "price_ils" | "kind" | "stock">[],
+  products: Pick<Product, "id" | "price_ils" | "kind" | "upgrade_ils" | "stock">[],
 ): number {
   return lines.reduce((sum, line) => {
     const product = products.find((p) => p.id === line.productId);

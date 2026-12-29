@@ -90,17 +90,22 @@ export const en = {
         { title: "Ready to hang", body: "The hole for the cord is part of the piece." },
         { title: "Dried flowers", body: "Dried first, then laid in place by hand." },
         { title: "Clear resin", body: "Poured by hand, layer by layer." },
-        { title: "Jerusalem stones", body: "Even the grains that look like sand are stone from Jerusalem." },
+        {
+          title: "Jerusalem stones",
+          body: "Even the grains that look like sand are stone from Jerusalem.",
+        },
       ],
     },
     pathsEyebrow: "Two ways to begin",
     pathCustomLabel: "Custom",
     pathCustomTitle: "Magical moments, kept in resin",
-    pathCustomBody: "Send us your wedding bouquet, the broken glass, the plate from your engagement, your invitation or a photograph you love, and we will preserve it in resin as a beautiful piece for your new home.",
+    pathCustomBody:
+      "Send us your wedding bouquet, the broken glass, the plate from your engagement, your invitation or a photograph you love, and we will preserve it in resin as a beautiful piece for your new home.",
     pathCustomCta: "Start a custom piece",
     pathShopLabel: "Ready to ship",
     pathShopTitle: "Handmade, one of a kind",
-    pathShopBody: "No two pieces are the same. Each one holds stones from Jerusalem, shells from the Kinneret or dried flowers. The jewelry stands for love of the water and of the Holy Land.",
+    pathShopBody:
+      "No two pieces are the same. Each one holds stones from Jerusalem, shells from the Kinneret or dried flowers. The jewelry stands for love of the water and of the Holy Land.",
     pathShopCta: "Enter the shop",
     collectionsEyebrow: "The collections",
     collectionsTitle: "Small pieces of a large story",
@@ -110,14 +115,27 @@ export const en = {
     processEyebrow: "The preservation journey",
     processTitle: "Four quiet steps",
     process: [
-      { title: "Share Your Story", body: "Tell us about the day, the people, and what you hope to keep." },
-      { title: "Send Your Memories", body: "Your flowers, glass, paper or photographs travel safely to the studio." },
-      { title: "Handcrafted With Love", body: "Each element is dried, arranged and poured by hand, layer by layer." },
-      { title: "Treasure It Forever", body: "Your keepsake comes home, to be seen, touched and passed on." },
+      {
+        title: "Share Your Story",
+        body: "Tell us about the day, the people, and what you hope to keep.",
+      },
+      {
+        title: "Send Your Memories",
+        body: "Your flowers, glass, paper or photographs travel safely to the studio.",
+      },
+      {
+        title: "Handcrafted With Love",
+        body: "Each element is dried, arranged and poured by hand, layer by layer.",
+      },
+      {
+        title: "Treasure It Forever",
+        body: "Your keepsake comes home, to be seen, touched and passed on.",
+      },
     ],
     studioEyebrow: "Inside the studio",
     studioTitle: "Stones, shells and patient hands",
-    studioBody: "Nothing here is rushed. Shells from the Kinneret are sorted one by one, Jerusalem stones are sifted by size, moulds are filled and left to cure. These are photographs from the workbench.",
+    studioBody:
+      "Nothing here is rushed. Shells from the Kinneret are sorted one by one, Jerusalem stones are sifted by size, moulds are filled and left to cure. These are photographs from the workbench.",
     finalTitle: "Some moments deserve to stay.",
     finalBody: "Tell us what you would like to keep, and we will take it from there.",
   },
@@ -237,7 +255,8 @@ export const en = {
       imagesHint: "Have photos? Attach them in WhatsApp, after your message opens.",
       submit: "Send on WhatsApp",
       successTitle: "Almost there: press send in WhatsApp.",
-      successBody: "Your inquiry is written out in WhatsApp. Once you send it, we will read it carefully and reply to you personally.",
+      successBody:
+        "Your inquiry is written out in WhatsApp. Once you send it, we will read it carefully and reply to you personally.",
       another: "Write another inquiry",
     },
   },
@@ -283,10 +302,15 @@ export const en = {
     },
     drawingNote: "The drawings show ideas. We plan the piece itself together with you.",
     benchTitle: "Made on the same workbench",
-    benchBody: "These are pieces from the studio while they are being made: shells from the Kinneret, Jerusalem stones and petals, each placed by hand before the resin sets.",
-    benchAlts: ["Dozens of small resin pieces with shells, grains of Jerusalem stone and petals laid out on paper", "Teardrop pendants with dried flowers and stones curing in a mould"],
+    benchBody:
+      "These are pieces from the studio while they are being made: shells from the Kinneret, Jerusalem stones and petals, each placed by hand before the resin sets.",
+    benchAlts: [
+      "Dozens of small resin pieces with shells, grains of Jerusalem stone and petals laid out on paper",
+      "Teardrop pendants with dried flowers and stones curing in a mould",
+    ],
     homeTitle: "Special moments together",
-    homeBody: "Stones and flowers from a family trip, an ultrasound picture, a baby tooth, and hair from the chalaka, framed and preserved.",
+    homeBody:
+      "Stones and flowers from a family trip, an ultrasound picture, a baby tooth, and hair from the chalaka, framed and preserved.",
     homeCta: "See family keepsakes",
   },
   workshops: {
@@ -309,14 +333,16 @@ export const en = {
     kits: {
       solo: "Quiet time for yourself, or a gift for someone who loves making things.",
       couple: "Something to make together on an evening at home, for partners or for two friends.",
-      group: "For family, friends or a team. Tell us how many you will be and we will match the amount.",
+      group:
+        "For family, friends or a team. Tell us how many you will be and we will match the amount.",
     },
     kitCtas: {
       solo: "Order a kit for one",
       couple: "Order a kit for two",
       group: "Order a group kit",
     },
-    drawingNote: "The drawings are illustrations. We will send you the contents of the kit before you order.",
+    drawingNote:
+      "The drawings are illustrations. We will send you the contents of the kit before you order.",
     workshopTitle: "A workshop, around one table",
     workshopBody: [
       "Shells from the Kinneret, Jerusalem stones and dried flowers on the table, and everyone makes a piece of their own.",
@@ -326,12 +352,22 @@ export const en = {
     materialsAlt: "Small stones in a sorting tray, and round metal frames for pendants",
     stepsTitle: "How it works",
     steps: [
-      { title: "You choose", body: "A kit for home or a workshop, how many people, and a date if you have one." },
-      { title: "We reply", body: "With the details, the price and the possible dates. Nothing is paid on the site." },
-      { title: "You make", body: "Once you confirm, we prepare the kit or save your workshop date." },
+      {
+        title: "You choose",
+        body: "A kit for home or a workshop, how many people, and a date if you have one.",
+      },
+      {
+        title: "We reply",
+        body: "With the details, the price and the possible dates. Nothing is paid on the site.",
+      },
+      {
+        title: "You make",
+        body: "Once you confirm, we prepare the kit or save your workshop date.",
+      },
     ],
     formTitle: "Order a kit or a workshop",
-    formIntro: "This is a request, not a payment. We will reply with the details and the price, and only then do you confirm.",
+    formIntro:
+      "This is a request, not a payment. We will reply with the details and the price, and only then do you confirm.",
     waMessage: "Hello, I would like to ask about a craft kit or a workshop.",
     form: {
       what: "What would you like to order?",
@@ -345,12 +381,16 @@ export const en = {
       notesHint: "The occasion, ages, what you would like to make…",
       submit: "Send on WhatsApp",
       successTitle: "Almost there: press send in WhatsApp.",
-      successBody: "Your request is written out in WhatsApp. Once you send it, we will reply with the details and the price.",
+      successBody:
+        "Your request is written out in WhatsApp. Once you send it, we will reply with the details and the price.",
       another: "Write another request",
     },
     home: {
       kits: { title: "A craft kit for home", body: "For one, for two or for a group" },
-      workshop: { title: "A workshop", body: "Choose a date and we will arrange the rest with you" },
+      workshop: {
+        title: "A workshop",
+        body: "Choose a date and we will arrange the rest with you",
+      },
     },
   },
   shop: {
@@ -360,11 +400,23 @@ export const en = {
     eyebrow: "Ready to ship",
     title: "The Shop",
     lead: "Every stone in these pieces is Jerusalem stone, even the grains that look like sand. Every shell was gathered at the Kinneret.",
-    photoNote: "Photos are for illustration. No two pieces are the same, so yours may differ a little from the picture.",
-    comingSoon: "Coming soon, God willing: a new collection of Holy Temple jewelry with grains of Jerusalem stone.",
+    photoNote:
+      "Photos are for illustration. No two pieces are the same, so yours may differ a little from the picture.",
+    comingSoon:
+      "Coming soon, God willing: a new collection of Holy Temple jewelry with grains of Jerusalem stone.",
     upgrade: {
-      necklace: { title: "Which chain?", base: "The regular chain", silver: "925 silver chain", gold: "Gold-plated chain" },
-      earrings: { title: "Which earring fittings?", base: "The regular fittings", silver: "925 silver", gold: "Gold-plated" },
+      necklace: {
+        title: "Which chain?",
+        base: "The regular chain",
+        silver: "925 silver chain",
+        gold: "Gold-plated chain",
+      },
+      earrings: {
+        title: "Which earring fittings?",
+        base: "The regular fittings",
+        silver: "925 silver",
+        gold: "Gold-plated",
+      },
       included: "Included",
     },
     search: "Search the shop",
@@ -373,7 +425,8 @@ export const en = {
     count: "{n} pieces",
     lookEyebrow: "From the studio",
     lookTitle: "More pieces we have made",
-    lookBody: "These are not listed in the shop. If one speaks to you, write to us and we will tell you whether it is available or can be made for you.",
+    lookBody:
+      "These are not listed in the shop. If one speaks to you, write to us and we will tell you whether it is available or can be made for you.",
     lookAsk: "Ask on WhatsApp",
     look: {
       bookmarks: "Resin bookmarks with tassels",
@@ -394,7 +447,8 @@ export const en = {
       pearlDrop: "Pearl-tone drop pendant",
     },
     onlyOne: "Only one left.",
-    buyNote: "You do not pay now. The studio contacts you to arrange payment and delivery. Delivery is not included in the price.",
+    buyNote:
+      "You do not pay now. The studio contacts you to arrange payment and delivery. Delivery is not included in the price.",
     askSimilar: "Ask for one like this",
     inStock: "{n} available",
     quantity: "Quantity",
@@ -444,7 +498,8 @@ export const en = {
     place: "Send order on WhatsApp",
     orderTitle: "New order",
     successTitle: "Almost there: press send in WhatsApp.",
-    successBody: "Your order {n} is written out in WhatsApp. Once you send it, the studio confirms the pieces and arranges payment and delivery.",
+    successBody:
+      "Your order {n} is written out in WhatsApp. Once you send it, the studio confirms the pieces and arranges payment and delivery.",
     backToShop: "Back to the shop",
   },
   about: {
@@ -459,11 +514,15 @@ export const en = {
       "Three words guide every piece that leaves the workbench: Souvenir, Forever, Love.",
     ],
     stallAlt: "The Spirit of Jerusalem stall at an outdoor fair",
-    benchAlts: ["Resin pieces with flowers, shells and grains of Jerusalem stone curing in moulds", "Shells and beads laid in a mould before pouring"],
+    benchAlts: [
+      "Resin pieces with flowers, shells and grains of Jerusalem stone curing in moulds",
+      "Shells and beads laid in a mould before pouring",
+    ],
   },
   faq: {
     metaTitle: "FAQ & Care Guide | Spirit of Jerusalem",
-    metaDescription: "Answers about custom resin preservation and how to care for your keepsake and jewelry.",
+    metaDescription:
+      "Answers about custom resin preservation and how to care for your keepsake and jewelry.",
     eyebrow: "Good to know",
     title: "FAQ & Care Guide",
     faqTitle: "Questions",
@@ -495,10 +554,22 @@ export const en = {
     ],
     careTitle: "Caring for resin",
     care: [
-      { title: "Light", body: "Display away from prolonged direct sunlight, which can warm the tone of resin over the years." },
-      { title: "Heat", body: "Keep away from heat sources. Do not place hot dishes or cups directly on resin surfaces." },
-      { title: "Cleaning", body: "Wipe with a soft, slightly damp cloth and mild soap. Avoid alcohol, solvents and abrasive sponges." },
-      { title: "Jewelry", body: "Remove before swimming, showering or applying perfume, and store each piece separately in a soft pouch." },
+      {
+        title: "Light",
+        body: "Display away from prolonged direct sunlight, which can warm the tone of resin over the years.",
+      },
+      {
+        title: "Heat",
+        body: "Keep away from heat sources. Do not place hot dishes or cups directly on resin surfaces.",
+      },
+      {
+        title: "Cleaning",
+        body: "Wipe with a soft, slightly damp cloth and mild soap. Avoid alcohol, solvents and abrasive sponges.",
+      },
+      {
+        title: "Jewelry",
+        body: "Remove before swimming, showering or applying perfume, and store each piece separately in a soft pouch.",
+      },
     ],
   },
   contact: {
@@ -516,11 +587,13 @@ export const en = {
     message: "Your message",
     submit: "Send on WhatsApp",
     successTitle: "Almost there: press send in WhatsApp.",
-    successBody: "Your message is written out in WhatsApp. Once you send it, we will reply to you personally.",
+    successBody:
+      "Your message is written out in WhatsApp. Once you send it, we will reply to you personally.",
   },
   shipping: {
     metaTitle: "Shipping & Returns | Spirit of Jerusalem",
-    metaDescription: "Shipping and returns information for Spirit of Jerusalem orders and custom pieces.",
+    metaDescription:
+      "Shipping and returns information for Spirit of Jerusalem orders and custom pieces.",
     eyebrow: "Orders",
     title: "Shipping & Returns",
     lead: "How delivery and payment work, and what to ask us before you order.",

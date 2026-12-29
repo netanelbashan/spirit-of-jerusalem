@@ -3,6 +3,8 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { animateStage } from "@/lib/motion";
 import { PIECES, pieceForPhoto, type Piece, type PieceName } from "@/lib/pieces";
+import type { Product } from "@/lib/catalog";
+import { useEditing, useText } from "@/panel/edit/Content";
 import { cn } from "@/lib/utils";
 
 interface DisplayProps {
@@ -12,7 +14,18 @@ interface DisplayProps {
   /** Small thumbnails stay put. */
   still?: boolean;
   priority?: boolean;
+  /** The admin panel's name for this picture, which makes it replaceable while editing. */
+  editKey?: string | number | undefined;
 }
+
+const editable = (editing: boolean, key: DisplayProps["editKey"]) =>
+  editing && key
+    ? { "data-k": String(key), "data-kind": "image", "data-label": "תמונה", tabIndex: 0 }
+    : {};
+
+/** The panel's name for a product's first, second or third picture. */
+export const imageKey = ({ item }: Pick<Product, "item">, index = 0) =>
+  item && `item:${item}:image${index ? index + 1 : ""}`;
 
 const ORIGIN = { float: "50% 50%", stand: "50% 100%" } as const;
 
@@ -23,8 +36,10 @@ export function PieceDisplay({
   className,
   still = false,
   priority = false,
+  editKey,
 }: DisplayProps & { piece: PieceName }) {
   const ref = useRef<HTMLDivElement>(null);
+  const editing = useEditing();
   const { move, ratio, parts }: Piece = PIECES[piece];
 
   useEffect(() => {
@@ -65,6 +80,7 @@ export function PieceDisplay({
                 </svg>
               )}
               <img
+                {...(index === 0 && editable(editing, editKey))}
                 src={image.url}
                 alt={index === 0 ? alt : ""}
                 width={image.width}
@@ -84,12 +100,14 @@ export function PieceDisplay({
 
 /** A product photograph: shown as a cutout when there is one, otherwise as the uploaded photo. */
 export function ProductImage({ src, ...display }: DisplayProps & { src: string | undefined }) {
+  const editing = useEditing();
   const piece = pieceForPhoto(src);
   if (piece) return <PieceDisplay piece={piece} {...display} />;
   return (
     <div className={cn("overflow-hidden bg-secondary", display.className)}>
       {src && (
         <img
+          {...editable(editing, display.editKey)}
           src={src}
           alt={display.alt}
           loading={display.priority ? "eager" : "lazy"}
@@ -98,4 +116,12 @@ export function ProductImage({ src, ...display }: DisplayProps & { src: string |
       )}
     </div>
   );
+}
+
+/** The places outside the lists that show one finished piece; the panel decides which. */
+export type SitePlace = "doorCustom" | "doorShop" | "customHero" | `gallery${1 | 2 | 3 | 4 | 5}`;
+
+export function SitePiece({ place, ...display }: DisplayProps & { place: SitePlace }) {
+  const src = useText(`img.piece.${place}`);
+  return <ProductImage src={src} editKey={`c:img.piece.${place}`} {...display} />;
 }

@@ -9,8 +9,8 @@ interface PageHead {
   /** A 1200 by 630 picture, shown when the page's link is shared. */
   image?: string;
   imageAlt?: string;
-  /** Other sizes than 1200 by 630. */
-  imageSize?: { width: number; height: number };
+  /** Other sizes than 1200 by 630, or null when it is not known. */
+  imageSize?: { width: number; height: number } | null;
 }
 
 /** The full public address of a page or file. */

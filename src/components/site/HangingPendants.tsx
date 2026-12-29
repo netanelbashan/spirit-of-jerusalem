@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { useI18n } from "@/i18n";
+import { usePieces } from "@/lib/site-data";
+import { pieceForPhoto } from "@/lib/pieces";
 import { productText, type Product } from "@/lib/catalog";
 import {
   botanicalDiamondCutout,
@@ -106,6 +108,7 @@ interface HangingPendantsProps {
 
 export function HangingPendants({ set, products, className }: HangingPendantsProps) {
   const { t, locale, price } = useI18n();
+  const pieces = usePieces();
   const stageRef = useRef<HTMLDivElement>(null);
   useEffect(() => (stageRef.current ? animateStage(stageRef.current) : undefined), []);
 
@@ -120,7 +123,8 @@ export function HangingPendants({ set, products, className }: HangingPendantsPro
         const name = product
           ? productText(product, "name", locale)
           : pendant.look
-            ? t.shop.look[pendant.look]
+            ? (pieces.find((piece) => pieceForPhoto(piece.image) === pendant.look)?.title[locale] ??
+              t.shop.look[pendant.look])
             : t.categories.jewelry.name;
         const [x, cord, width] = pendant.wide;
         const [nx, ncord, nwidth] = pendant.narrow ?? pendant.wide;
