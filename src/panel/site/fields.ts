@@ -123,6 +123,8 @@ export const FIELDS: Record<string, Field> = {
   "en.common.notFoundBody": f("global", "עמוד שלא נמצא", "פסקה · אנגלית", t("en.common.notFoundBody"), { kind: "multi" }),
   "he.common.rights": f("global", "תחתית האתר", "זכויות · עברית", t("he.common.rights")),
   "en.common.rights": f("global", "תחתית האתר", "זכויות · אנגלית", t("en.common.rights")),
+  "he.common.credit": f("global", "תחתית האתר", "קרדיט לבונה האתר · עברית", t("he.common.credit")),
+  "en.common.credit": f("global", "תחתית האתר", "קרדיט לבונה האתר · אנגלית", t("en.common.credit")),
   "he.common.announcement": f("global", "הפס העליון", "נוצר ביד, יצירה אחת בכל פעם. · עברית", t("he.common.announcement")),
   "en.common.announcement": f("global", "הפס העליון", "נוצר ביד, יצירה אחת בכל פעם. · אנגלית", t("en.common.announcement")),
   "he.common.announcementAsk": f("global", "הפס העליון", "יש לכם משהו לשמר? · עברית", t("he.common.announcementAsk")),

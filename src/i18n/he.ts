@@ -42,6 +42,7 @@ export const he: Dict = {
     notFoundTitle: "לא מצאנו את העמוד הזה",
     notFoundBody: "ייתכן שהקישור ישן, או שהיצירה כבר מצאה בית.",
     rights: "כל הזכויות שמורות.",
+    credit: "בניית האתר:",
     announcement: "נוצר ביד, יצירה אחת בכל פעם.",
     pauseMotion: "עצירת התנועה",
     playMotion: "הפעלת התנועה",

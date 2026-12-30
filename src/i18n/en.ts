@@ -40,6 +40,7 @@ export const en = {
     notFoundTitle: "We could not find this page",
     notFoundBody: "The link may be old, or the piece may have found a home.",
     rights: "All rights reserved.",
+    credit: "Website by",
     announcement: "Made by hand, one piece at a time.",
     pauseMotion: "Pause motion",
     playMotion: "Play motion",

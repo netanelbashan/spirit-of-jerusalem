@@ -96,9 +96,22 @@ export function SiteFooter() {
         </p>
         <Stamp className="mb-4 hidden size-36 shrink-0 rotate-12 text-gold xl:block" />
       </div>
-      <p className="mx-auto max-w-[100rem] px-5 pt-8 pb-6 text-background/75 md:px-10">
-        © Spirit of Jerusalem. <T k="common.rights" />
-      </p>
+      <div className="mx-auto flex max-w-[100rem] flex-wrap gap-x-8 gap-y-2 px-5 pt-8 pb-6 text-background/75 md:px-10">
+        <p>
+          © Spirit of Jerusalem. <T k="common.rights" />
+        </p>
+        <p>
+          <T k="common.credit" />{" "}
+          <a
+            href="https://bashandigital.com"
+            target="_blank"
+            rel="noopener"
+            className="link-line text-background"
+          >
+            Bashan Digital
+          </a>
+        </p>
+      </div>
     </footer>
   );
 }
